@@ -3271,7 +3271,7 @@ async function main(){
   await page.route('https://generativelanguage.googleapis.com/**',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));   // would answer if the browser let the request out
   await page.route('https://example.com/**',route=>route.fulfill({status:200,contentType:'text/plain',body:'reachable'}));   // would answer if the browser let the request out
   await page.goto(url);await ready();
-  assert((await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content)).includes("connect-src 'self';"));
+  assert((await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content)).includes("connect-src 'self' https://api.anthropic.com;"));
   const mark=cspViolations.length;
   const probe=await page.evaluate(async()=>{
    window.__cspExpected=true;const seen=[],out={};document.addEventListener('securitypolicyviolation',e=>seen.push(e.violatedDirective));
@@ -3280,7 +3280,7 @@ async function main(){
    await new Promise(resolve=>setTimeout(resolve,100));out.violations=seen;return out;});
   assert.deepEqual(probe,{sameOrigin:'reachable 200',aiService:'TypeError',other:'TypeError',violations:['connect-src','connect-src']});
   await pause(300);assert(cspViolations.splice(mark).length>=1,'the violation collector did not see the blocked request');   // caused on purpose; proves the suite-wide collector works
-  record('CSP: requests to this origin pass, a request to any other origin (the AI service included) is blocked by connect-src');
+  record('CSP: requests to this origin pass, a request to any other origin (another AI service included) is blocked by connect-src');
   await context.close();
  }
  assert.deepEqual(errors,[]);record('no browser JavaScript errors');

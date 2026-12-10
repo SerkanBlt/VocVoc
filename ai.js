@@ -1,10 +1,11 @@
 'use strict';
 /* AI data layer (no DOM): the inbox, the log of mistakes and the client of the AI service.
-   The app holds no API key. Every request goes to ./api/ai on this origin (functions/api/ai.js): the key lives on that server, the page only sends a task
-   and a small payload. The inbox and the mistake log are their own IndexedDB database (VOCVOC_INBOX), apart from the word data (VOCVOC_PWA) and the
+   Two ways to the model, both with the tasks of ai-tasks.js: with the user's own Anthropic API key (entered in Settings, kept only in this browser's localStorage,
+   never in the word data or a backup) the page calls api.anthropic.com itself; without one it posts the task to ./api/ai on this origin (functions/api/ai.js),
+   where a server keeps the key. The inbox and the mistake log are their own IndexedDB database (VOCVOC_INBOX), apart from the word data (VOCVOC_PWA) and the
    backup: they are never part of an export. */
 (function(root){
-  const DB_NAME='VOCVOC_INBOX',DB_VERSION=1,MSG='messages',MIS='mistakes',ENDPOINT='./api/ai',TIMEOUT_MS=45000;
+  const DB_NAME='VOCVOC_INBOX',DB_VERSION=1,MSG='messages',MIS='mistakes',ENDPOINT='./api/ai',TIMEOUT_MS=90000,KEY_NAME='VOCVOC_ANTHROPIC_KEY';
   const MAX_MESSAGES=200,MAX_MISTAKES=500,AREAS=Object.freeze(['chat','sentence','story']);
   let dbPromise=null;
   const wrap=request=>new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
@@ -74,14 +75,36 @@
   }
   async function clearMistakes(){const db=await open(),tx=db.transaction(MIS,'readwrite');tx.objectStore(MIS).clear();await done(tx);}
 
+  /* ---------- the user's own key ---------- */
+  // localStorage of this origin only. A key that does not look like an Anthropic key is still kept (the service is the judge), but trimmed.
+  const userKey=Object.freeze({
+    get(){try{return root.localStorage.getItem(KEY_NAME)||'';}catch(_){return '';}},
+    set(value){const key=String(value||'').trim();try{if(key)root.localStorage.setItem(KEY_NAME,key);else root.localStorage.removeItem(KEY_NAME);}catch(_){return false;}return true;},
+    clear(){try{root.localStorage.removeItem(KEY_NAME);}catch(_){}},
+    masked(){const key=userKey.get();return key?key.slice(0,7)+'…'+key.slice(-4):'';}
+  });
+
   /* ---------- the service ---------- */
-  // Errors carry a code the page can word: 'unavailable' (no service at this address, e.g. a plain static host), 'offline', 'busy' (rate limit),
-  // 'timeout', 'bad' (the service answered with something unusable).
+  // Errors carry a code the page can word: 'unavailable' (no key and no service at this address, e.g. a plain static host), 'key' (the key was refused),
+  // 'refused' (the model declined), 'offline', 'busy' (rate limit), 'timeout', 'bad' (an unusable answer; detail says why).
   function fail(code,detail){const error=new Error(code+(detail?': '+detail:''));error.aiCode=code;error.detail=detail||'';return error;}
   async function call(task,payload,{signal}={}){
     if(root.navigator&&root.navigator.onLine===false)throw fail('offline');
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),TIMEOUT_MS);
     signal?.addEventListener?.('abort',()=>controller.abort());
+    const key=userKey.get();
+    if(key){
+      let result;
+      try{result=await root.VocVocAITasks.handle({task,payload},{ANTHROPIC_API_KEY:key},(url,init)=>root.fetch(url,{...init,signal:controller.signal,cache:'no-store'}),{direct:true});}
+      catch(_){throw fail(controller.signal.aborted&&!signal?.aborted?'timeout':'offline');}
+      finally{clearTimeout(timer);}
+      const [status,data]=result;
+      if(status===200)return data;
+      if(status===429)throw fail('busy');
+      if(data?.upstream===401||data?.upstream===403)throw fail('key');
+      if(data?.refused)throw fail('refused');
+      throw fail('bad',data?.error||'HTTP '+status);
+    }
     let response;
     try{
       response=await root.fetch(ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task,payload}),signal:controller.signal,cache:'no-store'});
@@ -115,7 +138,7 @@
     return message;
   }
 
-  const api=Object.freeze({AREAS,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,logMistakes,listMistakes,markReported,clearMistakes,call,context,analyzeMistakes,
+  const api=Object.freeze({AREAS,userKey,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,logMistakes,listMistakes,markReported,clearMistakes,call,context,analyzeMistakes,
     available:()=>true});
   root.VocVocAI=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;

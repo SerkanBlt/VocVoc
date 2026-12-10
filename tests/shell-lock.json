@@ -1,8 +1,9 @@
 {
-  "version": "1.42.34",
-  "fingerprint": "913f105a72b8d19a9cf7cbda8c2674e43dc2aa2ebffe4d505c2123938192fa2c",
+  "version": "1.43.0",
+  "fingerprint": "28212ca3d7bd4a79854c434e029a11ca2dcd277b0298f6cef0fbc5bcd2dc0a7d",
   "files": [
     "a11y.js",
+    "ai-tasks.js",
     "ai-ui.js",
     "ai.js",
     "icons/apple-touch-icon.png",

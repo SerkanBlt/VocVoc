@@ -681,11 +681,11 @@ describe('Content Security Policy (static guards)',()=>{
     assert.equal(html.match(/http-equiv="Content-Security-Policy"/g).length,1);
     assert(html.indexOf(meta[0])<html.search(/<(?:script|style|link)\b/),'the policy must come before the first script, style or link');
   });
-  it('connect-src allows this origin and nothing else; no directive names any other origin',()=>{
-    assert.deepEqual(policy['connect-src'],["'self'"]);
+  it('connect-src allows this origin and the Anthropic API (with the user’s own key) and nothing else; no other directive names another origin',()=>{
+    assert.deepEqual(policy['connect-src'],["'self'",'https://api.anthropic.com']);
     assert.deepEqual(policy['frame-src'],['https://www.youtube-nocookie.com'],'the only frame is the privacy-enhanced YouTube player of the Watch list');
     for(const [name,sources] of Object.entries(policy))for(const source of sources){
-      assert(name==='frame-src'||!/^https?:/.test(source),`${name} allows ${source}`);
+      assert(name==='frame-src'||(name==='connect-src'&&source==='https://api.anthropic.com')||!/^https?:/.test(source),`${name} allows ${source}`);
       assert(!['*','data:','blob:',"'unsafe-eval'"].includes(source),`${name} allows ${source}`);
     }
     assert.deepEqual(policy['object-src'],["'none'"]);assert.deepEqual(policy['base-uri'],["'self'"]);assert.deepEqual(policy['form-action'],["'self'"]);
