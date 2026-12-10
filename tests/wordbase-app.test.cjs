@@ -27,6 +27,23 @@ function makeEnv({settings={},known=[]}={}){
   return {env,state,wordbase:Wordbase.create(env)};
 }
 
+/* A pair that has only a 40-word starter pack (the app still reads them; the course pairs replaced the shipped ones): German for a Turkish speaker,
+   served from tests/fixtures/starter-de-tr.json with an index that lists it as a pack instead of the course. */
+function starterEnv(settings={}){
+  const made=makeEnv({settings:{targetLanguage:'de',...settings}});
+  const fromDisk=made.env.fetchJson;
+  made.env.fetchJson=async(url,options)=>{
+    if(/\/index\.json$/.test(url)){
+      const index=await fromDisk(url,options);
+      return {...index,courses:index.courses.filter(course=>course.id!=='de-tr'),packs:[{id:'de-tr',target:'de',native:'tr',level:'A1-A2',version:2,words:40,bytes:0}]};
+    }
+    if(/\/de-tr\.json$/.test(url)){made.state.requested.push(url);return JSON.parse(fs.readFileSync(path.join(__dirname,'fixtures','starter-de-tr.json'),'utf8'));}
+    return fromDisk(url,options);
+  };
+  made.wordbase=Wordbase.create(made.env);
+  return made;
+}
+
 describe('Looking a word up (keys)',()=>{
   it('ignores case, accents and a leading article, but keeps the exact spelling first',()=>{
     assert.equal(Wordbase.foldText('École'),'ecole');
@@ -101,7 +118,7 @@ describe('The course of the app',()=>{
     assert.equal(course.nextBandOf(),'A2');
     short.state.settings.difficulty='B1';
     assert.equal(course.nextBandOf(),'B2');
-    const single=makeEnv({settings:{targetLanguage:'de'}});
+    const single=starterEnv();
     await single.wordbase.ready();
     assert.equal(single.wordbase.nextBandOf(),null);
   });
@@ -153,7 +170,7 @@ describe('The course of the app',()=>{
     assert.equal((await offline.wordbase.next(2)).length,2);
   });
   it('follows the language pair: another pair is loaded when the settings change; a pair with a single starter pack works the same way',async()=>{
-    const {wordbase,state}=makeEnv();
+    const {wordbase,state}=starterEnv({targetLanguage:'fr'});
     assert.equal(await wordbase.ready(),'ready');assert.equal(wordbase.hasCourse(),true);
     state.settings.targetLanguage='de';
     assert.equal(await wordbase.ready(),'ready');assert.equal(wordbase.hasCourse(),false,'German has one starter pack, no course');
@@ -222,7 +239,7 @@ describe('Levels: how many words of each the user has, and which level a word be
     assert.notEqual(wordbase.bandOfWord('île'),null);assert.equal(wordbase.bandOfWord('ıle'),wordbase.bandOfWord('île'),'a word typed with a Turkish ı belongs to the same group as the word');
   });
   it('a pair with only a starter pack has one level (A1); nothing is known before the words are loaded',async()=>{
-    const single=makeEnv({settings:{targetLanguage:'de'}});
+    const single=starterEnv();
     assert.equal(single.wordbase.bandOfWord('Hallo'),null);assert.deepEqual(single.wordbase.progress('A1'),{total:0,used:0});
     await single.wordbase.ready();
     const first=single.wordbase.state.pack.words[0].word;

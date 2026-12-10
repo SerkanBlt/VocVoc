@@ -84,7 +84,7 @@ describe('The packs that ship with the app',()=>{
   const load=name=>JSON.parse(fs.readFileSync(path.join(dir,name),'utf8').replace(/\r\n/g,'\n'));
   it('every single-file pack is named after a real pair, and a pair is never both a pack and a course',()=>{
     const index=JSON.parse(fs.readFileSync(path.join(dir,'index.json'),'utf8'));
-    assert(files.length>0,'there are packs');
+    for(const target of ['de','en','es','fr','it'])assert(index.courses.some(course=>course.id===`${target}-tr`),`${target}-tr has a course`);      // a Turkish speaker has a course for every other language; the 40-word starter packs are gone
     for(const name of files){
       const id=name.replace('.json','');
       assert(Packs.pairOf(id),`${name} is not a pair`);
@@ -124,7 +124,7 @@ describe('The packs that ship with the app',()=>{
         assert(words.some(word=>item.exampleText.toLowerCase().includes(word)),`${name}: the sentence of "${item.text}" does not use it`);
       }
     }
-    assert(count>=40,'a good share of the words has idioms: '+count);
+    assert(!files.length||count>=40,'a good share of the words has idioms: '+count);
   });
   it('a pack word with expressions still validates when an expression lacks its sentence translation (the checker names it)',()=>{
     const bad=sample({words:[{word:'x',meaning:'y',expressions:[{text:'t',translation:'m',exampleText:'e'}]}]});
