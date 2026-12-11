@@ -117,7 +117,7 @@
       try { const e = (await response.json()).error || {}; type = e.type || ''; message = e.message || ''; } catch (_) {}
       const status = response.status;
       return [502, { error: 'upstream ' + status + (type || message ? ': ' + clip(type + ' ' + message, 140).trim() : ''), upstream: status,
-        key: status === 401 || status === 403, credit: /credit balance/i.test(message) }];
+        key: status === 401 || status === 403, credit: /credit balance/i.test(message), overloaded: status === 529 || status === 503 || type === 'overloaded_error' }];
     }
     const data = await response.json();
     if (data.stop_reason === 'refusal') return [502, { error: 'refused', refused: true }];
@@ -141,7 +141,7 @@
       const reason = ((e.details || []).find(d => d && d.reason) || {}).reason || '';
       const status = response.status;
       return [502, { error: 'upstream ' + status + ': ' + clip((e.status || '') + ' ' + (e.message || ''), 140).trim(), upstream: status,
-        key: reason === 'API_KEY_INVALID' || status === 401 || status === 403 }];
+        key: reason === 'API_KEY_INVALID' || status === 401 || status === 403, overloaded: status === 503 || e.status === 'UNAVAILABLE' }];
     }
     const data = await response.json();
     const candidate = (data.candidates || [])[0];
@@ -150,15 +150,27 @@
     return [200, ((candidate && candidate.content && candidate.content.parts) || []).filter(part => !part.thought).map(part => part.text || '').join('')];
   }
 
+  // A provider that is overloaded for the moment (Anthropic 529, Gemini 503 "high demand") gets the same request again after a short pause; on Gemini the
+  // last try of a smart task goes to the light model, which is busy less often. Still overloaded at the end: 429 busy, worded as such by the page.
+  const RETRY_DELAYS = [1500, 4000];
+  const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+
   // body: {task, payload}. env: ANTHROPIC_API_KEY, or GEMINI_API_KEY with provider 'gemini'; AI_MOCK='1' answers with fixed examples.
-  async function handle(body, env, fetchImpl, { direct = false, provider = 'anthropic' } = {}) {
+  async function handle(body, env, fetchImpl, { direct = false, provider = 'anthropic', sleep = pause } = {}) {
     const make = TASKS[body && body.task];
     if (!make || typeof body.payload !== 'object' || body.payload === null) return [400, { error: 'bad task' }];
     if (env.AI_MOCK === '1') return [200, MOCK[body.task](body.payload)];
     const key = provider === 'gemini' ? env.GEMINI_API_KEY : env.ANTHROPIC_API_KEY;
     if (!PROVIDERS.includes(provider) || !key) return [503, { error: 'not configured' }];
     const job = make(body.payload);
-    const [status, text] = await (provider === 'gemini' ? gemini(job, key, fetchImpl) : anthropic(job, key, fetchImpl, direct));
+    const tries = [job, job, provider === 'gemini' && job.model === MODEL_SMART ? { ...job, model: MODEL_FAST } : job];
+    let status, text;
+    for (let i = 0; i < tries.length; i++) {
+      if (i) await sleep(RETRY_DELAYS[i - 1]);
+      [status, text] = await (provider === 'gemini' ? gemini(tries[i], key, fetchImpl) : anthropic(tries[i], key, fetchImpl, direct));
+      if (!(text && text.overloaded)) break;
+    }
+    if (text && text.overloaded) return [429, { error: 'busy', detail: text.error }];
     if (status !== 200) return [status, text];
     try { return [200, parseJson(text)]; }
     catch (_) { return [502, { error: 'unusable answer (the model reply was not JSON or was cut off)' }]; }

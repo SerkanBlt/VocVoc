@@ -199,3 +199,27 @@ describe('Google Gemini (the user\'s own key)',()=>{
     await assert.rejects(ai.call('spell',{}),error=>error.aiCode==='credit');
   });
 });
+
+describe('A provider overloaded for the moment',()=>{
+  const {handle}=require(path.join(root,'ai-tasks.js'));
+  const reply=(status,body)=>({status,ok:status>=200&&status<300,json:async()=>body});
+  const busy=reply(503,{error:{code:503,status:'UNAVAILABLE',message:'This model is currently experiencing high demand.'}});
+  const story='{"title":"t","text":"x","quiz":[]}';
+  it('Gemini: the request is tried again, and the last try of a smart task goes to the light model',async()=>{
+    const urls=[],pauses=[];
+    const out=await handle({task:'story',payload:{words:['a']}},{GEMINI_API_KEY:'k'},async url=>{urls.push(url);return urls.length<3?busy:reply(200,{candidates:[{finishReason:'STOP',content:{parts:[{text:story}]}}]});},
+      {provider:'gemini',sleep:async ms=>{pauses.push(ms);}});
+    assert.equal(out[0],200);assert.equal(out[1].title,'t');
+    assert.deepEqual(urls.map(u=>u.split('/models/')[1].split(':')[0]),['gemini-3.8-flash','gemini-3.8-flash','gemini-3.1-flash-lite']);
+    assert.deepEqual(pauses,[1500,4000]);
+  });
+  it('still overloaded after the last try: busy (429), not an unexpected answer; an answer on the first try does not wait',async()=>{
+    const out=await handle({task:'story',payload:{}},{GEMINI_API_KEY:'k'},async()=>busy,{provider:'gemini',sleep:async()=>{}});
+    assert.equal(out[0],429);
+    let calls=0;const pauses=[];
+    const ok=await handle({task:'spell',payload:{}},{ANTHROPIC_API_KEY:'k'},async()=>{calls++;return calls===1?reply(529,{error:{type:'overloaded_error',message:'Overloaded'}}):reply(200,{content:[{type:'text',text:'{"ok":true}'}]});},{sleep:async ms=>{pauses.push(ms);}});
+    assert.equal(ok[0],200);assert.equal(calls,2);assert.deepEqual(pauses,[1500]);
+    calls=0;await handle({task:'spell',payload:{}},{ANTHROPIC_API_KEY:'k'},async()=>{calls++;return reply(200,{content:[{type:'text',text:'{"ok":true}'}]});},{sleep:async()=>{throw new Error('no pause');}});
+    assert.equal(calls,1);
+  });
+});
