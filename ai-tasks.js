@@ -1,6 +1,7 @@
 /* The AI tasks of VocVoc, shared by the browser (ai.js, when the user has entered their own Anthropic API key) and the server (functions/api/ai.js,
    tools/ai-dev-server.js). The prompts live here: a caller names a task and sends a small payload; every field is clipped and checked.
-   handle(body, env, fetch, {direct}) returns [status, data]: env.ANTHROPIC_API_KEY is the key; env.AI_MOCK='1' answers with fixed examples (no key, no cost);
+   handle(body, env, fetch, {direct, provider}) returns [status, data]. Two providers: 'anthropic' (env.ANTHROPIC_API_KEY; the server's and the default) and
+   'gemini' (env.GEMINI_API_KEY; the user's own Google AI Studio key). env.AI_MOCK='1' answers with fixed examples (no key, no cost);
    direct=true marks a request made from a browser page. No DOM. */
 (function(root){
   'use strict';
@@ -100,34 +101,70 @@
 
   // Sonnet requests opt into the server-side refusal fallback: a declined request is run again on a fallback model inside the same call.
   const FALLBACK_BETA = 'server-side-fallback-2026-07-01';
+  // Gemini (the user's own key, free tier): the fast and the smart model of each task, and the thinking level for a task that asks for little effort.
+  const GEMINI_MODELS = { [MODEL_FAST]: 'gemini-3.1-flash-lite', [MODEL_SMART]: 'gemini-3.8-flash' };
+  const PROVIDERS = ['anthropic', 'gemini'];
 
-  async function handle(body, env, fetchImpl, { direct = false } = {}) {
-    const make = TASKS[body && body.task];
-    if (!make || typeof body.payload !== 'object' || body.payload === null) return [400, { error: 'bad task' }];
-    if (env.AI_MOCK === '1') return [200, MOCK[body.task](body.payload)];
-    if (!env.ANTHROPIC_API_KEY) return [503, { error: 'not configured' }];
-    const job = make(body.payload);
-    const headers = { 'content-type': 'application/json', 'x-api-key': env.ANTHROPIC_API_KEY, 'anthropic-version': '2023-06-01' };
+  async function anthropic(job, key, fetchImpl, direct) {
+    const headers = { 'content-type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01' };
     if (direct) headers['anthropic-dangerous-direct-browser-access'] = 'true';   // Anthropic answers a page's request only with this header
     const request = { model: job.model, max_tokens: job.max, system: job.system, messages: job.messages, output_config: { effort: job.effort } };
     if (job.model === MODEL_SMART) { headers['anthropic-beta'] = FALLBACK_BETA; request.fallbacks = 'default'; }
     const response = await fetchImpl('https://api.anthropic.com/v1/messages', { method: 'POST', headers, body: JSON.stringify(request) });
     if (response.status === 429) return [429, { error: 'busy' }];
     if (!response.ok) {
-      let detail = '';
-      try { const e = (await response.json()).error || {}; detail = ': ' + clip((e.type || '') + ' ' + (e.message || ''), 140).trim(); } catch (_) {}
-      return [502, { error: 'upstream ' + response.status + detail, upstream: response.status }];
+      let type = '', message = '';
+      try { const e = (await response.json()).error || {}; type = e.type || ''; message = e.message || ''; } catch (_) {}
+      const status = response.status;
+      return [502, { error: 'upstream ' + status + (type || message ? ': ' + clip(type + ' ' + message, 140).trim() : ''), upstream: status,
+        key: status === 401 || status === 403, credit: /credit balance/i.test(message) }];
     }
-    try {
-      const data = await response.json();
-      if (data.stop_reason === 'refusal') return [502, { error: 'refused', refused: true }];
-      return [200, parseJson((data.content || []).filter(part => part.type === 'text').map(part => part.text || '').join(''))];
-    } catch (_) {
-      return [502, { error: 'unusable answer (the model reply was not JSON or was cut off)' }];
-    }
+    const data = await response.json();
+    if (data.stop_reason === 'refusal') return [502, { error: 'refused', refused: true }];
+    return [200, (data.content || []).filter(part => part.type === 'text').map(part => part.text || '').join('')];
   }
 
-  const api = Object.freeze({ handle, tasks: Object.keys(TASKS) });
+  async function gemini(job, key, fetchImpl) {
+    const model = GEMINI_MODELS[job.model];
+    const request = {
+      systemInstruction: { parts: [{ text: job.system }] },
+      contents: job.messages.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })),
+      generationConfig: { maxOutputTokens: job.max },
+    };
+    if (model === GEMINI_MODELS[MODEL_SMART]) request.generationConfig.thinkingConfig = { thinkingLevel: job.effort === 'low' ? 'low' : 'medium' };
+    const response = await fetchImpl('https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent',
+      { method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(request) });
+    if (response.status === 429) return [429, { error: 'busy' }];
+    if (!response.ok) {
+      let e = {};
+      try { e = (await response.json()).error || {}; } catch (_) {}
+      const reason = ((e.details || []).find(d => d && d.reason) || {}).reason || '';
+      const status = response.status;
+      return [502, { error: 'upstream ' + status + ': ' + clip((e.status || '') + ' ' + (e.message || ''), 140).trim(), upstream: status,
+        key: reason === 'API_KEY_INVALID' || status === 401 || status === 403 }];
+    }
+    const data = await response.json();
+    const candidate = (data.candidates || [])[0];
+    if (data.promptFeedback && data.promptFeedback.blockReason) return [502, { error: 'refused', refused: true }];
+    if (candidate && /SAFETY|PROHIBITED|BLOCKLIST|SPII|RECITATION/.test(candidate.finishReason || '')) return [502, { error: 'refused', refused: true }];
+    return [200, ((candidate && candidate.content && candidate.content.parts) || []).filter(part => !part.thought).map(part => part.text || '').join('')];
+  }
+
+  // body: {task, payload}. env: ANTHROPIC_API_KEY, or GEMINI_API_KEY with provider 'gemini'; AI_MOCK='1' answers with fixed examples.
+  async function handle(body, env, fetchImpl, { direct = false, provider = 'anthropic' } = {}) {
+    const make = TASKS[body && body.task];
+    if (!make || typeof body.payload !== 'object' || body.payload === null) return [400, { error: 'bad task' }];
+    if (env.AI_MOCK === '1') return [200, MOCK[body.task](body.payload)];
+    const key = provider === 'gemini' ? env.GEMINI_API_KEY : env.ANTHROPIC_API_KEY;
+    if (!PROVIDERS.includes(provider) || !key) return [503, { error: 'not configured' }];
+    const job = make(body.payload);
+    const [status, text] = await (provider === 'gemini' ? gemini(job, key, fetchImpl) : anthropic(job, key, fetchImpl, direct));
+    if (status !== 200) return [status, text];
+    try { return [200, parseJson(text)]; }
+    catch (_) { return [502, { error: 'unusable answer (the model reply was not JSON or was cut off)' }]; }
+  }
+
+  const api = Object.freeze({ handle, tasks: Object.keys(TASKS), providers: PROVIDERS });
   root.VocVocAITasks = api;
   if (typeof module === 'object' && module && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : globalThis);

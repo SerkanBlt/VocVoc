@@ -129,8 +129,10 @@ describe('Service Worker cache VERSION',()=>{
 describe('No AI and no API key (static guards)',()=>{
   const wordbaseJs=read('wordbase.js');
   it('nothing talks to an AI service or asks for a key: no Gemini request, key header, key field, key loader or Daily prompt in any shipped file',()=>{
+    // The old built-in Gemini code is gone; the AI of today (the user's own key) lives in ai-tasks.js, ai.js and ai-ui.js, and the CSP names the two providers.
+    const withoutCsp=text=>text.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>/,'');
     for(const file of ['index.html','a11y.js','pwa.js','screens.js','wordbase.js','packs.js','sw.js'])
-      assert(!/generativelanguage|GEMINI_(?!API_KEY)|x-goog-api-key|apiKeyInput|apiToggleBtn|saveApiKey|getApiKey|addDailyWords|geminiControllers|responseSchema|dailyLoading/.test(read(file)),`${file} still has AI or API key code`);
+      assert(!/generativelanguage|GEMINI_(?!API_KEY)|x-goog-api-key|apiKeyInput|apiToggleBtn|saveApiKey|getApiKey|addDailyWords|geminiControllers|responseSchema|dailyLoading/.test(withoutCsp(read(file))),`${file} still has AI or API key code`);
     assert(!/id="(?:apiKeyInput|apiKeyLabel|apiKeyHint|loader|dailyLoadingOverlay)"/.test(html),'the key row, the AI loader and the Daily orb are gone from the markup');
   });
   it('no shipped file contains something that looks like an API key, and nothing logs one',()=>{
@@ -681,11 +683,11 @@ describe('Content Security Policy (static guards)',()=>{
     assert.equal(html.match(/http-equiv="Content-Security-Policy"/g).length,1);
     assert(html.indexOf(meta[0])<html.search(/<(?:script|style|link)\b/),'the policy must come before the first script, style or link');
   });
-  it('connect-src allows this origin and the Anthropic API (with the user’s own key) and nothing else; no other directive names another origin',()=>{
-    assert.deepEqual(policy['connect-src'],["'self'",'https://api.anthropic.com']);
+  it('connect-src allows this origin and the two AI providers (with the user’s own key) and nothing else; no other directive names another origin',()=>{
+    assert.deepEqual(policy['connect-src'],["'self'",'https://api.anthropic.com','https://generativelanguage.googleapis.com']);
     assert.deepEqual(policy['frame-src'],['https://www.youtube-nocookie.com'],'the only frame is the privacy-enhanced YouTube player of the Watch list');
     for(const [name,sources] of Object.entries(policy))for(const source of sources){
-      assert(name==='frame-src'||(name==='connect-src'&&source==='https://api.anthropic.com')||!/^https?:/.test(source),`${name} allows ${source}`);
+      assert(name==='frame-src'||(name==='connect-src'&&['https://api.anthropic.com','https://generativelanguage.googleapis.com'].includes(source))||!/^https?:/.test(source),`${name} allows ${source}`);
       assert(!['*','data:','blob:',"'unsafe-eval'"].includes(source),`${name} allows ${source}`);
     }
     assert.deepEqual(policy['object-src'],["'none'"]);assert.deepEqual(policy['base-uri'],["'self'"]);assert.deepEqual(policy['form-action'],["'self'"]);

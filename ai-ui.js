@@ -18,7 +18,7 @@
       quiz:'Test',quizDone:'{n}/{m} doğru',checkAnswers:'Cevapları kontrol et',
       sentenceFor:'Şu kelimeyle bir cümle yaz:',sentencePh:'Cümleni yaz…',check:'Kontrol et',nextWord:'Başka kelime',perfect:'Cümlen doğru görünüyor.',betterHint:'Daha iyisi — düzeltmek için dokun',applied:'Cümle düzeltildi.',
       checking:'Kontrol ediliyor…',
-      errUnavailable:'Yapay zekâ özellikleri için Ayarlar’a kendi Anthropic API anahtarını gir.',errKey:'Anthropic API anahtarı kabul edilmedi. Ayarlar’dan kontrol et.',errRefused:'Model bu isteği yanıtlamadı.',goSettings:'Ayarlara git',keyTitle:'Yapay zekâ anahtarı',keyHint:'Yapay zekâ özellikleri kendi Anthropic API anahtarınla çalışır (console.anthropic.com). Anahtar yalnızca bu tarayıcıda saklanır, yedeğe girmez; istekler doğrudan Anthropic’e gider ve ücreti senin hesabına yazılır. Anthropic Console’da bu anahtar için bir harcama limiti koymanı öneririz.',keyPh:'sk-ant-…',keySave:'Kaydet',keyTest:'Dene',keyRemove:'Sil',keySaved:'Anahtar kaydedildi.',keyRemoved:'Anahtar silindi.',keyTesting:'Deneniyor…',keyOk:'Anahtar çalışıyor.',keyNone:'Kayıtlı anahtar yok.',keyStored:'Kayıtlı anahtar: {k}',keyOdd:'Bu bir Anthropic anahtarına benzemiyor (sk-ant- ile başlar); yine de kaydedildi.',errOffline:'Bağlantı yok ya da servis yanıt vermedi.',errBusy:'Servis meşgul, biraz sonra tekrar dene.',errTimeout:'Servis zaman aşımına uğradı.',errBad:'Servis beklenmeyen bir yanıt verdi.',
+      errUnavailable:'Yapay zekâ özellikleri için Ayarlar’a kendi API anahtarını (Anthropic veya Google Gemini) gir.',errKey:'API anahtarı kabul edilmedi. Ayarlar’dan kontrol et.',errCredit:'Anthropic hesabında kredi kalmadı. console.anthropic.com → Plans & Billing’den kredi yükle ya da Ayarlar’da Google Gemini’ye geç.',keyProvider:'Sağlayıcı',provAnthropic:'Anthropic (Claude)',provGemini:'Google Gemini (ücretsiz katman)',keyHintGemini:'Yapay zekâ özellikleri kendi Google Gemini API anahtarınla çalışır (aistudio.google.com → Get API key). Ücretsiz katmanda günlük ve dakikalık kullanım sınırları vardır ve Google, ücretsiz katmanda gönderilen metinleri ürünlerini geliştirmek için kullanabilir. Anahtar yalnızca bu tarayıcıda saklanır, yedeğe girmez; istekler doğrudan Google’a gider.',keyPhGemini:'AIza…',errRefused:'Model bu isteği yanıtlamadı.',goSettings:'Ayarlara git',keyTitle:'Yapay zekâ anahtarı',keyHint:'Yapay zekâ özellikleri kendi Anthropic API anahtarınla çalışır (console.anthropic.com). Anahtar yalnızca bu tarayıcıda saklanır, yedeğe girmez; istekler doğrudan Anthropic’e gider ve ücreti senin hesabına yazılır. Anthropic Console’da bu anahtar için bir harcama limiti koymanı öneririz.',keyPh:'sk-ant-…',keySave:'Kaydet',keyTest:'Dene',keyRemove:'Sil',keySaved:'Anahtar kaydedildi.',keyRemoved:'Anahtar silindi.',keyTesting:'Deneniyor…',keyOk:'Anahtar çalışıyor.',keyNone:'Kayıtlı anahtar yok.',keyStored:'Kayıtlı anahtar: {k}',keyOdd:'Bu bir Anthropic anahtarına benzemiyor (sk-ant- ile başlar); yine de kaydedildi.',errOffline:'Bağlantı yok ya da servis yanıt vermedi.',errBusy:'Servis meşgul, biraz sonra tekrar dene.',errTimeout:'Servis zaman aşımına uğradı.',errBad:'Servis beklenmeyen bir yanıt verdi.',
       retry:'Tekrar dene',back:'Geri'
     },
     en:{
@@ -36,7 +36,7 @@
       quiz:'Quiz',quizDone:'{n}/{m} correct',checkAnswers:'Check answers',
       sentenceFor:'Write a sentence with:',sentencePh:'Write your sentence…',check:'Check',nextWord:'Another word',perfect:'Your sentence looks right.',betterHint:'Better — tap to apply',applied:'Sentence corrected.',
       checking:'Checking…',
-      errUnavailable:'To use the AI features, enter your own Anthropic API key in Settings.',errKey:'The Anthropic API key was not accepted. Check it in Settings.',errRefused:'The model did not answer this request.',goSettings:'Open Settings',keyTitle:'AI key',keyHint:'The AI features run on your own Anthropic API key (console.anthropic.com). The key is kept only in this browser and never goes into a backup; requests go straight to Anthropic and are billed to your account. We suggest setting a spend limit for this key in the Anthropic Console.',keyPh:'sk-ant-…',keySave:'Save',keyTest:'Test',keyRemove:'Remove',keySaved:'Key saved.',keyRemoved:'Key removed.',keyTesting:'Testing…',keyOk:'The key works.',keyNone:'No key saved.',keyStored:'Saved key: {k}',keyOdd:'This does not look like an Anthropic key (they start with sk-ant-); it was saved anyway.',errOffline:'No connection, or the service did not answer.',errBusy:'The service is busy, try again shortly.',errTimeout:'The service timed out.',errBad:'The service gave an unexpected answer.',
+      errUnavailable:'To use the AI features, enter your own API key (Anthropic or Google Gemini) in Settings.',errKey:'The API key was not accepted. Check it in Settings.',errCredit:'The Anthropic account has no credit left. Add credit at console.anthropic.com → Plans & Billing, or switch to Google Gemini in Settings.',keyProvider:'Provider',provAnthropic:'Anthropic (Claude)',provGemini:'Google Gemini (free tier)',keyHintGemini:'The AI features run on your own Google Gemini API key (aistudio.google.com → Get API key). The free tier has daily and per-minute limits, and Google may use what is sent on the free tier to improve its products. The key is kept only in this browser and never goes into a backup; requests go straight to Google.',keyPhGemini:'AIza…',errRefused:'The model did not answer this request.',goSettings:'Open Settings',keyTitle:'AI key',keyHint:'The AI features run on your own Anthropic API key (console.anthropic.com). The key is kept only in this browser and never goes into a backup; requests go straight to Anthropic and are billed to your account. We suggest setting a spend limit for this key in the Anthropic Console.',keyPh:'sk-ant-…',keySave:'Save',keyTest:'Test',keyRemove:'Remove',keySaved:'Key saved.',keyRemoved:'Key removed.',keyTesting:'Testing…',keyOk:'The key works.',keyNone:'No key saved.',keyStored:'Saved key: {k}',keyOdd:'This does not look like an Anthropic key (they start with sk-ant-); it was saved anyway.',errOffline:'No connection, or the service did not answer.',errBusy:'The service is busy, try again shortly.',errTimeout:'The service timed out.',errBad:'The service gave an unexpected answer.',
       retry:'Try again',back:'Back'
     }
   };
@@ -46,7 +46,7 @@
   const t=key=>{const l=kit?kit.lang():appLang();return (TEXT[l]||TEXT.en)[key]??TEXT.en[key]??key;};
   const fill=(text,values)=>text.replace(/\{(\w+)\}/g,(_,name)=>String(values[name]));
   const AI=()=>window.VocVocAI;
-  const errorText=error=>{const text=t({unavailable:'errUnavailable',key:'errKey',refused:'errRefused',offline:'errOffline',busy:'errBusy',timeout:'errTimeout'}[error?.aiCode]||'errBad');return error?.aiCode==='bad'&&error.detail?text+' ('+error.detail+')':text;};
+  const errorText=error=>{const text=t({unavailable:'errUnavailable',key:'errKey',credit:'errCredit',refused:'errRefused',offline:'errOffline',busy:'errBusy',timeout:'errTimeout'}[error?.aiCode]||'errBad');return error?.aiCode==='bad'&&error.detail?text+' ('+error.detail+')':text;};
   const dateText=iso=>{try{return new Date(iso).toLocaleString(kit.lang()==='tr'?'tr-TR':undefined,{dateStyle:'medium',timeStyle:'short'});}catch(_){return iso;}};
   const list=items=>Array.isArray(items)?items.filter(item=>typeof item==='string'&&item.trim()):[];
   const speechLang=()=>SPEECH_LANG[AI().context().target]||'fr-FR';
@@ -61,7 +61,7 @@
   }
   const stopSpeaking=()=>{try{window.speechSynthesis?.cancel();}catch(_){}};
   // An error on a page: its text, a retry button and, when the key is missing or refused, a way to Settings.
-  const showError=(node,error,retry)=>status(node,errorText(error),{error:true,retry,settings:['unavailable','key'].includes(error?.aiCode)});
+  const showError=(node,error,retry)=>status(node,errorText(error),{error:true,retry,settings:['unavailable','key','credit'].includes(error?.aiCode)});
   function status(node,text,{error=false,retry=null,settings=false}={}){
     node.replaceChildren();node.hidden=!text;if(!text)return;
     node.className='v2-ai-status'+(error?' v2-ai-error':'');
@@ -319,14 +319,20 @@
     if(!body||document.getElementById('aiKeyControls'))return;
     const el=(tag,props={},...kids)=>{const node=document.createElement(tag);Object.assign(node,props);node.append(...kids);return node;};
     const summary=el('summary'),hint=el('p',{className:'settings-hint'}),stored=el('p',{className:'settings-hint'});
+    const provider=el('select',{className:'ui-input',id:'aiProviderField'});
+    for(const value of AI().userKey.providers)provider.append(el('option',{value}));
+    const providerLabel=el('label',{htmlFor:'aiProviderField'});
     const input=el('input',{type:'password',className:'ui-input',autocomplete:'off',spellcheck:false,id:'aiKeyField'});
     input.setAttribute('autocapitalize','off');
     const note=el('p',{className:'settings-hint'});note.setAttribute('role','status');note.setAttribute('aria-live','polite');
     const save=el('button',{type:'button',className:'ui-button'}),test=el('button',{type:'button',className:'ui-button ui-button-secondary'}),remove=el('button',{type:'button',className:'ui-button ui-button-secondary'});
-    const section=el('details',{id:'aiKeyControls',className:'settings-row'},summary,hint,input,el('div',{className:'ui-panel-actions'},save,test,remove),stored,note);
+    const section=el('details',{id:'aiKeyControls',className:'settings-row'},summary,providerLabel,provider,hint,input,el('div',{className:'ui-panel-actions'},save,test,remove),stored,note);
     const say=text=>{note.textContent=text||'';};
     function paint(){
-      summary.textContent=t('keyTitle');hint.textContent=t('keyHint');input.placeholder=t('keyPh');input.setAttribute('aria-label',t('keyTitle'));
+      const gemini=AI().userKey.provider()==='gemini';
+      summary.textContent=t('keyTitle');providerLabel.textContent=t('keyProvider');provider.value=AI().userKey.provider();
+      for(const option of provider.options)option.textContent=t(option.value==='gemini'?'provGemini':'provAnthropic');
+      hint.textContent=t(gemini?'keyHintGemini':'keyHint');input.placeholder=t(gemini?'keyPhGemini':'keyPh');input.setAttribute('aria-label',t('keyTitle'));
       save.textContent=t('keySave');test.textContent=t('keyTest');remove.textContent=t('keyRemove');
       const masked=AI().userKey.masked();stored.textContent=masked?fill(t('keyStored'),{k:masked}):t('keyNone');
       test.disabled=remove.disabled=!masked;
@@ -334,9 +340,10 @@
     save.addEventListener('click',()=>{
       const value=input.value.trim();if(!value){input.focus();return;}
       AI().userKey.set(value);input.value='';paint();
-      say(/^sk-ant-/.test(value)?t('keySaved'):t('keyOdd'));
+      say(AI().userKey.provider()==='gemini'||/^sk-ant-/.test(value)?t('keySaved'):t('keyOdd'));
     });
     input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();save.click();}});
+    provider.addEventListener('change',()=>{AI().userKey.setProvider(provider.value);input.value='';say('');paint();});
     remove.addEventListener('click',()=>{AI().userKey.clear();paint();say(t('keyRemoved'));});
     test.addEventListener('click',async()=>{                       // the smallest task, so a test costs next to nothing
       test.disabled=true;say(t('keyTesting'));

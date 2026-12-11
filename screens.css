@@ -593,3 +593,5 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-ai-popup.better{cursor:pointer;outline:2px solid var(--v2-green)}
 .v2-ai-popup small{opacity:.75}
 @media(prefers-reduced-motion:reduce){.v2-ai-popup{transition:none}}
+#aiKeyControls label{display:block;margin:10px 0 4px;font-weight:600}
+#aiKeyControls .ui-input{display:block;width:100%;box-sizing:border-box;margin:6px 0}

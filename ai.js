@@ -5,7 +5,7 @@
    where a server keeps the key. The inbox and the mistake log are their own IndexedDB database (VOCVOC_INBOX), apart from the word data (VOCVOC_PWA) and the
    backup: they are never part of an export. */
 (function(root){
-  const DB_NAME='VOCVOC_INBOX',DB_VERSION=1,MSG='messages',MIS='mistakes',ENDPOINT='./api/ai',TIMEOUT_MS=90000,KEY_NAME='VOCVOC_ANTHROPIC_KEY';
+  const DB_NAME='VOCVOC_INBOX',DB_VERSION=1,MSG='messages',MIS='mistakes',ENDPOINT='./api/ai',TIMEOUT_MS=90000,PROVIDER_NAME='VOCVOC_AI_PROVIDER',KEY_NAMES={anthropic:'VOCVOC_ANTHROPIC_KEY',gemini:'VOCVOC_GEMINI_KEY'};
   const MAX_MESSAGES=200,MAX_MISTAKES=500,AREAS=Object.freeze(['chat','sentence','story']);
   let dbPromise=null;
   const wrap=request=>new Promise((resolve,reject)=>{request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error);});
@@ -77,15 +77,21 @@
 
   /* ---------- the user's own key ---------- */
   // localStorage of this origin only. A key that does not look like an Anthropic key is still kept (the service is the judge), but trimmed.
+  // One key per provider; the chosen provider is the one the requests go to (Anthropic unless the user picked Gemini).
+  const store={get(name){try{return root.localStorage.getItem(name)||'';}catch(_){return '';}},set(name,value){try{if(value)root.localStorage.setItem(name,value);else root.localStorage.removeItem(name);return true;}catch(_){return false;}}};
+  const known=provider=>Object.prototype.hasOwnProperty.call(KEY_NAMES,provider);
   const userKey=Object.freeze({
-    get(){try{return root.localStorage.getItem(KEY_NAME)||'';}catch(_){return '';}},
-    set(value){const key=String(value||'').trim();try{if(key)root.localStorage.setItem(KEY_NAME,key);else root.localStorage.removeItem(KEY_NAME);}catch(_){return false;}return true;},
-    clear(){try{root.localStorage.removeItem(KEY_NAME);}catch(_){}},
-    masked(){const key=userKey.get();return key?key.slice(0,7)+'…'+key.slice(-4):'';}
+    providers:Object.keys(KEY_NAMES),
+    provider(){const stored=store.get(PROVIDER_NAME);return known(stored)?stored:'anthropic';},
+    setProvider(provider){if(known(provider))store.set(PROVIDER_NAME,provider==='anthropic'?'':provider);},
+    get(provider=userKey.provider()){return known(provider)?store.get(KEY_NAMES[provider]):'';},
+    set(value,provider=userKey.provider()){return known(provider)&&store.set(KEY_NAMES[provider],String(value||'').trim());},
+    clear(provider=userKey.provider()){if(known(provider))store.set(KEY_NAMES[provider],'');},
+    masked(provider=userKey.provider()){const key=userKey.get(provider);return key?key.slice(0,7)+'…'+key.slice(-4):'';}
   });
 
   /* ---------- the service ---------- */
-  // Errors carry a code the page can word: 'unavailable' (no key and no service at this address, e.g. a plain static host), 'key' (the key was refused),
+  // Errors carry a code the page can word: 'unavailable' (no key and no service at this address, e.g. a plain static host), 'key' (the key was refused), 'credit' (the Anthropic account has no credit),
   // 'refused' (the model declined), 'offline', 'busy' (rate limit), 'timeout', 'bad' (an unusable answer; detail says why).
   function fail(code,detail){const error=new Error(code+(detail?': '+detail:''));error.aiCode=code;error.detail=detail||'';return error;}
   async function call(task,payload,{signal}={}){
@@ -95,13 +101,15 @@
     const key=userKey.get();
     if(key){
       let result;
-      try{result=await root.VocVocAITasks.handle({task,payload},{ANTHROPIC_API_KEY:key},(url,init)=>root.fetch(url,{...init,signal:controller.signal,cache:'no-store'}),{direct:true});}
+      const provider=userKey.provider(),env=provider==='gemini'?{GEMINI_API_KEY:key}:{ANTHROPIC_API_KEY:key};
+      try{result=await root.VocVocAITasks.handle({task,payload},env,(url,init)=>root.fetch(url,{...init,signal:controller.signal,cache:'no-store'}),{direct:true,provider});}
       catch(_){throw fail(controller.signal.aborted&&!signal?.aborted?'timeout':'offline');}
       finally{clearTimeout(timer);}
       const [status,data]=result;
       if(status===200)return data;
       if(status===429)throw fail('busy');
-      if(data?.upstream===401||data?.upstream===403)throw fail('key');
+      if(data?.key)throw fail('key');
+      if(data?.credit)throw fail('credit');
       if(data?.refused)throw fail('refused');
       throw fail('bad',data?.error||'HTTP '+status);
     }

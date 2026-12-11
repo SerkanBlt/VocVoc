@@ -3271,11 +3271,11 @@ async function main(){
   await page.route('https://generativelanguage.googleapis.com/**',route=>route.fulfill({status:200,contentType:'application/json',body:'{}'}));   // would answer if the browser let the request out
   await page.route('https://example.com/**',route=>route.fulfill({status:200,contentType:'text/plain',body:'reachable'}));   // would answer if the browser let the request out
   await page.goto(url);await ready();
-  assert((await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content)).includes("connect-src 'self' https://api.anthropic.com;"));
+  assert((await page.evaluate(()=>document.querySelector('meta[http-equiv="Content-Security-Policy"]').content)).includes("connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com;"));
   const mark=cspViolations.length;
   const probe=await page.evaluate(async()=>{
    window.__cspExpected=true;const seen=[],out={};document.addEventListener('securitypolicyviolation',e=>seen.push(e.violatedDirective));
-   for(const [name,target,method] of [['sameOrigin',location.href,'GET'],['aiService','https://generativelanguage.googleapis.com/v1beta/probe:generateContent','POST'],['other','https://example.com/','GET']]){
+   for(const [name,target,method] of [['sameOrigin',location.href,'GET'],['aiService','https://api.openai.com/v1/chat/completions','POST'],['other','https://example.com/','GET']]){
     try{out[name]='reachable '+(await fetch(target,{method})).status;}catch(error){out[name]=error.name;}}
    await new Promise(resolve=>setTimeout(resolve,100));out.violations=seen;return out;});
   assert.deepEqual(probe,{sameOrigin:'reachable 200',aiService:'TypeError',other:'TypeError',violations:['connect-src','connect-src']});

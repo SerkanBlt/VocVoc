@@ -7,8 +7,8 @@ const {IDBFactory}=require('fake-indexeddb');
 const root=path.resolve(__dirname,'..');
 const source=fs.readFileSync(path.join(root,'ai.js'),'utf8');
 const tasksSource=fs.readFileSync(path.join(root,'ai-tasks.js'),'utf8');
-function load({fetch,data,key}={}){
-  const events=[],store=new Map(key?[['VOCVOC_ANTHROPIC_KEY',key]]:[]);
+function load({fetch,data,key,gemini}={}){
+  const events=[],store=new Map([...(key?[['VOCVOC_ANTHROPIC_KEY',key]]:[]),...(gemini?[['VOCVOC_GEMINI_KEY',gemini],['VOCVOC_AI_PROVIDER','gemini']]:[])]);
   const ctx={indexedDB:new IDBFactory(),AbortController,setTimeout,clearTimeout,structuredClone,CustomEvent:class{constructor(type){this.type=type;}},
     dispatchEvent(event){events.push(event.type);},addEventListener(){},navigator:{onLine:true},fetch,VocVocData:data,
     localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)}};
@@ -151,5 +151,51 @@ describe('The user\'s own key',()=>{
     assert.equal(sent[0].headers['anthropic-beta'],'server-side-fallback-2026-07-01');assert.equal(sent[0].body.fallbacks,'default');assert(sent[0].body.max_tokens>=8000);
     assert.equal(sent[1].headers['anthropic-beta'],undefined);
     assert.deepEqual(sent[1].body.messages.map(m=>m.role),['user','assistant','user']);
+  });
+});
+
+describe('Google Gemini (the user\'s own key)',()=>{
+  const reply=(status,body)=>({status,ok:status>=200&&status<300,json:async()=>body});
+  const answer=text=>reply(200,{candidates:[{finishReason:'STOP',content:{role:'model',parts:[{text:'thinking…',thought:true},{text}]}}]});
+  it('calls generateContent with the key header, the system instruction and model turns; thought parts are left out',async()=>{
+    const calls=[];
+    const {ai}=load({gemini:'AIza-test',fetch:async(url,init)=>{calls.push({url,init});return answer('{"reply":"Salut"}');}});
+    assert.deepEqual({...await ai.call('chat',{mode:'turn',history:[{role:'assistant',text:'Bonjour'},{role:'user',text:'Ça va'}]})},{reply:'Salut'});
+    assert.equal(calls[0].url,'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent');
+    const body=JSON.parse(calls[0].init.body);
+    assert.equal(calls[0].init.headers['x-goog-api-key'],'AIza-test');assert.equal(calls[0].init.headers['x-api-key'],undefined);
+    assert(body.systemInstruction.parts[0].text.includes('conversation partner'));
+    assert.deepEqual(body.contents.map(c=>c.role),['user','model','user']);
+    assert.equal(body.generationConfig.thinkingConfig,undefined,'the lite model keeps its own (minimal) thinking');
+  });
+  it('the smart tasks use the stronger model with a thinking level',async()=>{
+    const bodies=[];
+    const {ai}=load({gemini:'k',fetch:async(url,init)=>{bodies.push({url,body:JSON.parse(init.body)});return answer('{"ok":true,"better":"x","mistakes":[]}');}});
+    await ai.call('improve',{sentence:'x'});
+    assert(bodies[0].url.includes('/gemini-3.8-flash:'));assert.deepEqual(bodies[0].body.generationConfig.thinkingConfig,{thinkingLevel:'low'});
+    assert(bodies[0].body.generationConfig.maxOutputTokens>=4000);
+  });
+  it('an invalid key, a quota limit and a blocked answer each get their own code',async()=>{
+    const code=async r=>{try{await load({gemini:'k',fetch:async()=>r}).ai.call('story',{words:['a']});}catch(error){return error.aiCode;}};
+    assert.equal(await code(reply(400,{error:{status:'INVALID_ARGUMENT',message:'API key not valid.',details:[{reason:'API_KEY_INVALID'}]}})),'key');
+    assert.equal(await code(reply(429,{error:{status:'RESOURCE_EXHAUSTED'}})),'busy');
+    assert.equal(await code(reply(200,{candidates:[{finishReason:'SAFETY',content:{parts:[]}}]})),'refused');
+    assert.equal(await code(reply(200,{promptFeedback:{blockReason:'SAFETY'}})),'refused');
+    assert.equal(await code(answer('{"title":')),'bad');
+  });
+  it('each provider keeps its own key; switching the provider changes where requests go',async()=>{
+    const urls=[];
+    const {ai}=load({key:'sk-ant-a',fetch:async url=>{urls.push(url);if(url==='./api/ai')return reply(404);return url.includes('anthropic')?reply(200,{content:[{type:'text',text:'{"ok":true}'}]}):answer('{"ok":true}');}});
+    assert.equal(ai.userKey.provider(),'anthropic');
+    await ai.call('spell',{});
+    ai.userKey.setProvider('gemini');assert.equal(ai.userKey.get(),'');
+    await assert.rejects(ai.call('spell',{}));                       // no Gemini key yet: the page falls back to ./api/ai
+    ai.userKey.set('AIza-b');await ai.call('spell',{});
+    assert.equal(ai.userKey.get('anthropic'),'sk-ant-a');
+    assert.deepEqual(urls.map(u=>u.startsWith('./')?u:new URL(u).host),['api.anthropic.com','./api/ai','generativelanguage.googleapis.com']);
+  });
+  it('an Anthropic account without credit is told apart from a bad key',async()=>{
+    const {ai}=load({key:'k',fetch:async()=>reply(400,{error:{type:'invalid_request_error',message:'Your credit balance is too low to access the Anthropic API.'}})});
+    await assert.rejects(ai.call('spell',{}),error=>error.aiCode==='credit');
   });
 });
