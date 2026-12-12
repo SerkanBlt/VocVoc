@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.44.2">
+  <meta name="vocvoc-shell" content="1.44.4">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2216,7 +2216,8 @@ body{
 
 
 /* Flip rotates the complete shared panel, including its border and controls. */
-#flipOverlay{z-index:600;align-items:flex-start;overflow-y:auto}
+#flipOverlay{z-index:600;align-items:flex-start;overflow-y:auto;touch-action:pan-y pinch-zoom}       /* a sideways swipe below the card is the app's own */
+.flip-sound,.flip-bottom{-webkit-user-select:none;user-select:none}
 .flip-layout{display:flex;flex-direction:column;align-self:stretch;box-sizing:border-box;width:min(620px,100%);height:100%;min-height:100%;padding-top:78px}   /* the card starts below the row of the filters and the x */
 .flip-close{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:3;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text-muted);cursor:pointer}
 .flip-close:hover{color:var(--text)}
@@ -4946,6 +4947,28 @@ document.addEventListener("keydown",e=>{
   else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==="f"||e.key==="F")){e.preventDefault();toggleFlip();}
   else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&(e.key==="m"||e.key==="M")){e.preventDefault();toggleFlipMemorized();}
 });
+
+/* A swipe in the space under the card: to the left the next card, to the right the previous one. A swipe on the card itself keeps its own meaning (memorize, or not). */
+(function wireFlipSwipeBelow(){
+  const area=document.getElementById("flipOverlay");
+  let start=null,swipedAt=0;
+  area.addEventListener("pointerdown",e=>{
+    start=null;
+    if(!flipSession||e.button>0||!e.isPrimary)return;
+    const shell=area.querySelector(".flip-shell");
+    if(!shell||e.clientY<=shell.getBoundingClientRect().bottom)return;
+    start={id:e.pointerId,x:e.clientX,y:e.clientY};
+  });
+  window.addEventListener("pointerup",e=>{
+    if(!start||e.pointerId!==start.id)return;
+    const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;
+    if(Math.abs(dx)<50||Math.abs(dx)<Math.abs(dy)*1.5)return;                       // a tap, or a move up or down
+    swipedAt=Date.now();setTimeout(()=>moveFlip(dx<0?1:-1),0);                      // after the click the release makes: it must find the button still there, to be stopped
+  });
+  window.addEventListener("pointercancel",()=>{start=null;});
+  // a swipe that began on a button does not press it
+  window.addEventListener("click",e=>{if(Date.now()-swipedAt<400&&area.contains(e.target)){e.preventDefault();e.stopPropagation();}},true);
+})();
 
 let quizSession=null;
 
