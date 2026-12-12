@@ -51,6 +51,16 @@
   async function removeMessage(id){const db=await open(),tx=db.transaction(MSG,'readwrite');tx.objectStore(MSG).delete(id);await done(tx);changed();}
   async function clearInbox(){const db=await open(),tx=db.transaction(MSG,'readwrite');tx.objectStore(MSG).clear();await done(tx);changed();}
 
+  // Restoring a backup: the inbox becomes what the file holds (the newest MAX_MESSAGES well formed messages).
+  async function restoreInbox(messages){
+    const list=(Array.isArray(messages)?messages:[]).filter(m=>m&&typeof m.id==='string'&&m.id&&typeof m.createdAt==='string')
+      .map(m=>({id:clip(m.id,80),kind:clip(m.kind,20),title:clip(m.title,120),body:m.body,createdAt:clip(m.createdAt,40),read:m.read===true}))
+      .sort((a,b)=>b.createdAt.localeCompare(a.createdAt)).slice(0,MAX_MESSAGES);
+    const db=await open(),tx=db.transaction(MSG,'readwrite'),store=tx.objectStore(MSG);
+    store.clear();for(const message of list)store.put(message);
+    await done(tx);changed();
+  }
+
   /* ---------- mistakes ---------- */
   // One record per mistake: where it was made (area), what the user wrote (said), the better form, a short note and the word it was about.
   // `reported` turns true once an analysis has taken it in, so the next report only looks at new ones.
@@ -146,7 +156,7 @@
     return message;
   }
 
-  const api=Object.freeze({AREAS,userKey,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,logMistakes,listMistakes,markReported,clearMistakes,call,context,analyzeMistakes,
+  const api=Object.freeze({AREAS,userKey,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,restoreInbox,logMistakes,listMistakes,markReported,clearMistakes,call,context,analyzeMistakes,
     available:()=>true});
   root.VocVocAI=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;

@@ -121,6 +121,13 @@ describe('Backup files (parseBackup)',()=>{
     assert.equal(storage.maxImportBytes,10*1024*1024);
     storage.parseBackup(text(good),storage.maxImportBytes);
   });
+  it('accepts the activity record and the inbox beside the data, and keeps them apart from it',()=>{
+    const extras={activity:{v:1,testsTaken:2,badges:{}},inbox:[{id:'m1',createdAt:'2026-01-01T00:00:00.000Z',kind:'chat',title:'t',body:{},read:false}]};
+    const parsed=storage.parseBackup(text({...good,extras}));
+    assert.equal(parsed.extras.inbox[0].id,'m1');assert.equal(parsed.db.extras,undefined);
+    assert.equal(storage.parseBackup(text(good)).extras,null);
+    rejects('unknown extra',text({...good,extras:{secrets:{}}}));rejects('inbox is no list',text({...good,extras:{inbox:{}}}));rejects('message without id',text({...good,extras:{inbox:[{createdAt:'x'}]}}));
+  });
   it('rejects corrupt, empty, non-object and wrongly versioned files',()=>{
     rejects('truncated JSON','{"exportVersion":1,"schemaV');rejects('empty','');rejects('null','null');rejects('array','[]');rejects('scalar','5');rejects('not a string',undefined);
     rejects('export version',text({...good,exportVersion:2}));rejects('missing export version',text(fresh()));rejects('schema version',text({...good,schemaVersion:2}));

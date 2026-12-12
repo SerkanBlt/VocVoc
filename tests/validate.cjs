@@ -216,7 +216,7 @@ describe('Tags, similar words, reset and the Profile page (static guards)',()=>{
   });
   it('resetting progress (or changing the language) also deletes the finished tests and the earned badges, with or without the new interface',()=>{
     assert(/function clearWordProgressOnly[^]*?VocVocScreens\?\.resetActivity\?\.\(\)/.test(html));
-    assert(/function resetActivity\(\)\{store\.remove\(ACTIVITY_KEY\);window\.dispatchEvent\(new CustomEvent\('vocvoc-activity-reset'\)\);\}/.test(screensJs)&&/window\.VocVocScreens=Object\.freeze\(\{TEXT,PAGES,resetActivity\}\)/.test(screensJs));
+    assert(/function resetActivity\(\)\{store\.remove\(ACTIVITY_KEY\);window\.dispatchEvent\(new CustomEvent\('vocvoc-activity-reset'\)\);\}/.test(screensJs)&&/window\.VocVocScreens=Object\.freeze\(\{TEXT,PAGES,resetActivity,exportActivity,restoreActivity\}\)/.test(screensJs));
     assert(screensJs.indexOf('function resetActivity()')<screensJs.indexOf('if(!enabled)return;'),'defined before the new interface switch');
   });
   it('the Profile page has no "back to the old interface" row any more',()=>{
@@ -590,7 +590,7 @@ describe('New interface (prototype)',()=>{
     const statsCode=read('stats.js').replace(/\/\*[^]*?\*\//g,'').replace(/\/\/.*$/gm,'');
     assert(!/\bdocument\b|\blocalStorage\b|\bsessionStorage\b|\bfetch\(|\bXMLHttpRequest\b|\bindexedDB\b/.test(statsCode),'stats.js must not touch the page, storage or the network');
     assert(html.indexOf('<script src="./stats.js"></script>')>0&&html.indexOf('./stats.js')<html.indexOf('./screens.js'));
-    assert(/const ACTIVITY_KEY='VOCVOC_ACTIVITY_V1'/.test(screensJs)&&!/ACTIVITY_KEY/.test(storage+pwa),'the activity record is the new interface\'s own, not part of the app data or the backup');
+    assert(/const ACTIVITY_KEY='VOCVOC_ACTIVITY_V1'/.test(screensJs)&&!/ACTIVITY_KEY/.test(storage+pwa),'the activity record is the new interface\'s own, not part of the app data: the backup asks screens.js for it');
   });
 });
 

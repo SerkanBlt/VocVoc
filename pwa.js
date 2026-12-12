@@ -30,7 +30,21 @@ function showStorageBootError(error,{initialization=false}={}){
 function backupDateStamp(date=new Date()){return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;}
 function downloadBackup(value){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`VocVoc-backup-${backupDateStamp()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function exportRecoveryBackup(){try{const backup=await VocVocData.recoveryExport();if(!backup){showError(pwaText('invalidData'));return;}downloadBackup(backup);}catch(error){reportStorageError(error);}}
-async function exportVocVocData(){try{downloadBackup(await VocVocData.export());}catch(error){reportStorageError(error);}}
+async function exportVocVocData(){try{downloadBackup(await withExtras(await VocVocData.export()));}catch(error){reportStorageError(error);}}
+// The backup also holds what is kept beside the app data: badges, finished tests and the counts of the statistics (the activity record) and the messages of the inbox.
+async function withExtras(backup){
+  const extras={};
+  const activity=window.VocVocScreens?.exportActivity?.();if(activity)extras.activity=activity;
+  try{const inbox=await window.VocVocAI?.listMessages?.();if(inbox)extras.inbox=inbox;}catch(error){console.warn('VocVoc could not read the inbox for the backup',error);}   // the words must not be lost for it
+  return Object.keys(extras).length?{...backup,extras}:backup;
+}
+// A backup made before these were in it says nothing about them: what is there stays.
+async function restoreExtras(extras){
+  try{
+    if(extras?.activity)window.VocVocScreens?.restoreActivity?.(extras.activity);
+    if(extras?.inbox)await window.VocVocAI?.restoreInbox?.(extras.inbox);
+  }catch(error){console.warn('VocVoc could not restore the activity or the inbox',error);}
+}
 function exportLegacyBackup(){
   try{const db=JSON.parse(LocalStorageAdapter.getRaw(VOCVOC_DB_KEY));VocVocStorage.validate(db);downloadBackup({exportVersion:1,exportedAt:new Date().toISOString(),...db});}
   catch(_){showError(pwaText('invalidData'));}
@@ -45,12 +59,13 @@ async function importVocVocData(input){
   const file=input.files?.[0];input.value='';if(!file)return;
   try{
     if(file.size>VocVocStorage.maxImportBytes)throw VocVocStorage.fail('invalidData');
-    const {backup:data}=VocVocStorage.parseBackup(await file.text(),file.size);
+    const {backup,extras}=VocVocStorage.parseBackup(await file.text(),file.size);
+    const {extras:_beside,...data}=backup;
     if(!confirm(pwaText('restore')))return;
     if(dailyBusy||VocVocData.pending){showError(pwaText('busy'));return;}
     // Prevent actions from crossing the restore boundary; publish only after commit.
     document.querySelector('.container').inert=true;document.getElementById('modalOverlay').inert=true;
-    invalidateAsyncWork();await VocVocData.import(data);location.reload();
+    invalidateAsyncWork();await VocVocData.import(data);await restoreExtras(extras);location.reload();
   }catch(error){document.querySelector('.container').inert=false;document.getElementById('modalOverlay').inert=false;reportStorageError(error?.storageCode?error:VocVocStorage.fail('invalidData'));}
 }
 const PWA_ACTIVATE_TIMEOUT_MS=8000,PWA_UPDATE_CHECK_MS=60*60*1000;

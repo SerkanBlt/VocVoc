@@ -6,13 +6,21 @@ const VocVocStorage=(()=>{
   const clone=value=>structuredClone(value);
   const fail=code=>Object.assign(new Error(code),{storageCode:code});
   const object=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
+  // Bounded depth: hostile/corrupt nesting must be rejected, not overflow the stack.
+  function scan(value,depth=0){if(!value||typeof value!=='object')return;if(depth>MAX_DEPTH)throw fail('invalidData');for(const key of Object.keys(value)){
+    if(['__proto__','prototype','constructor'].includes(key)||/^(?:apiKey|api_key|GEMINI_API_KEY|VOCVOC_SECRET_GEMINI_API_KEY|secrets?)$/i.test(key))throw fail('invalidData');scan(value[key],depth+1);}}
+  // What a backup carries beside the data: the activity record (badges, finished tests, the counts the statistics come from) and the messages of the inbox.
+  function validateExtras(extras){
+    if(!object(extras)||Object.keys(extras).some(k=>!['activity','inbox'].includes(k)))throw fail('invalidData');
+    scan(extras);
+    if(extras.activity!=null&&!object(extras.activity))throw fail('invalidData');
+    if(extras.inbox!=null&&(!Array.isArray(extras.inbox)||extras.inbox.length>1000||extras.inbox.some(m=>!object(m)||typeof m.id!=='string'||typeof m.createdAt!=='string')))throw fail('invalidData');
+    return extras;
+  }
   function validate(db){
     if(!object(db)||db.schemaVersion!==1)throw fail('invalidData');
     const allowed=new Set(['schemaVersion','meta','settings','words','aliases','progress','dailyUsage']);
     if(Object.keys(db).some(k=>!allowed.has(k)))throw fail('invalidData');
-    // Bounded depth: hostile/corrupt nesting must be rejected, not overflow the stack.
-    function scan(value,depth=0){if(!value||typeof value!=='object')return;if(depth>MAX_DEPTH)throw fail('invalidData');for(const key of Object.keys(value)){
-      if(['__proto__','prototype','constructor'].includes(key)||/^(?:apiKey|api_key|GEMINI_API_KEY|VOCVOC_SECRET_GEMINI_API_KEY|secrets?)$/i.test(key))throw fail('invalidData');scan(value[key],depth+1);}}
     scan(db);
     for(const key of ['meta','settings','words','aliases','progress','dailyUsage'])if(!object(db[key]))throw fail('invalidData');
     const m=db.meta;
@@ -51,8 +59,8 @@ const VocVocStorage=(()=>{
     if(typeof text!=='string'||!(bytes<=MAX_IMPORT_BYTES))throw fail('invalidData');
     let data;try{data=JSON.parse(text);}catch(_){throw fail('invalidData');}
     if(!object(data)||data.exportVersion!==1||(data.exportedAt!=null&&typeof data.exportedAt!=='string'))throw fail('invalidData');
-    const {exportVersion,exportedAt,...db}=data;
-    return {backup:data,db:validate(db)};
+    const {exportVersion,exportedAt,extras,...db}=data;
+    return {backup:data,db:validate(db),extras:extras===undefined?null:validateExtras(extras)};
   }
   class IndexedDBAdapter{
     constructor(){this.db=null;this.revision=0;this.initializing=null;}

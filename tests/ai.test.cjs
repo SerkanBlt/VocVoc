@@ -223,3 +223,13 @@ describe('A provider overloaded for the moment',()=>{
     assert.equal(calls,1);
   });
 });
+
+describe('Inbox restore (backup file)',()=>{
+  it('replaces the inbox with the well formed messages of the file',async()=>{
+    const {ai}=load();
+    await ai.addMessage({kind:'chat',title:'old',body:{}});
+    await ai.restoreInbox([{id:'a',createdAt:'2026-01-02T00:00:00.000Z',kind:'story',title:'kept',body:{x:1},read:true},{title:'no id'},null]);
+    const list=await ai.listMessages();
+    assert.deepEqual(list.map(m=>[m.id,m.title,m.read]),[['a','kept',true]]);
+  });
+});

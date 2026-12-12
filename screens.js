@@ -6,7 +6,7 @@
 (function(){
   const UI_KEY='VOCVOC_UI',PLAN_KEY='VOCVOC_SIM_PLAN',PROFILE_KEY='VOCVOC_PROFILE',LEGACY_PROFILE_KEY='VOCVOC_SIM_PROFILE',BILLING_KEY='VOCVOC_SIM_BILLING';
   // The record keeps what the app's data cannot say: finished tests and the day each badge was earned. It is small, bounded and lives only
-  // in this browser (not in the backup); a progress reset deletes it too (resetActivity).
+  // in this browser, and goes into the backup file (with the inbox); a progress reset deletes it (resetActivity).
   const ACTIVITY_KEY='VOCVOC_ACTIVITY_V1';
   const store={
     get(key){try{return localStorage.getItem(key);}catch(_){return null;}},
@@ -387,7 +387,10 @@
   };
   // "Reset progress" (and a change of language) wipes the words, so the finished tests and the earned badges go with them. Works whether or not the new interface is on.
   function resetActivity(){store.remove(ACTIVITY_KEY);window.dispatchEvent(new CustomEvent('vocvoc-activity-reset'));}
-  window.VocVocScreens=Object.freeze({TEXT,PAGES,resetActivity});
+  // the activity record goes into the backup file and comes back from it (pwa.js)
+  const exportActivity=()=>{try{return VocVocStats.normalizeRecord(JSON.parse(store.get(ACTIVITY_KEY)||'null'));}catch(_){return VocVocStats.normalizeRecord(null);}};
+  const restoreActivity=record=>store.set(ACTIVITY_KEY,JSON.stringify(VocVocStats.normalizeRecord(record)));
+  window.VocVocScreens=Object.freeze({TEXT,PAGES,resetActivity,exportActivity,restoreActivity});
 
   if(!enabled)return;
 
