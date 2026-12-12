@@ -2887,7 +2887,7 @@ async function main(){
    await example.click();assert.deepEqual([(await spoken())[0].text,await example.getAttribute('aria-pressed'),await example.getAttribute('data-rate')],[sentence,'true','1×']);
    await p.waitForFunction(()=>VocVocData.getWordByText('Bonjour').study?.read===true);                  // so does listening to a sentence or an idiom
    for(let press=0;press<4;press++)await example.click();
-   assert.deepEqual((await spoken()).map(call=>call.rate),[1,0.5,1,0.5,1]);                          // normal, slow, normal, slow, normal
+   assert.deepEqual((await spoken()).map(call=>call.rate),[1,0.7,1,0.7,1]);                          // normal, slow, normal, slow, normal
    assert.deepEqual([await example.getAttribute('data-rate'),await example.getAttribute('aria-label')],['1×',`Sesli oku: ${sentence} (normal)`]);
    // pressing while it is being read does not stop it, it starts again at the next speed; an older reading that ends late does not switch the new one off
    await p.evaluate(()=>window.__utterances[0].onend());
