@@ -126,6 +126,8 @@ describe('Backup files (parseBackup)',()=>{
     const parsed=storage.parseBackup(text({...good,extras}));
     assert.equal(parsed.extras.inbox[0].id,'m1');assert.equal(parsed.db.extras,undefined);
     assert.equal(storage.parseBackup(text(good)).extras,null);
+    assert.equal(storage.parseBackup(text({...good,extras:{watch:{items:[{id:'w1',url:'https://example.com/'}],seen:[]}}})).extras.watch.items.length,1);
+    rejects('watch list is no list',text({...good,extras:{watch:{items:{},seen:[]}}}));
     rejects('unknown extra',text({...good,extras:{secrets:{}}}));rejects('inbox is no list',text({...good,extras:{inbox:{}}}));rejects('message without id',text({...good,extras:{inbox:[{createdAt:'x'}]}}));
   });
   it('rejects corrupt, empty, non-object and wrongly versioned files',()=>{

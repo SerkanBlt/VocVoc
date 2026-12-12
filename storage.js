@@ -9,12 +9,13 @@ const VocVocStorage=(()=>{
   // Bounded depth: hostile/corrupt nesting must be rejected, not overflow the stack.
   function scan(value,depth=0){if(!value||typeof value!=='object')return;if(depth>MAX_DEPTH)throw fail('invalidData');for(const key of Object.keys(value)){
     if(['__proto__','prototype','constructor'].includes(key)||/^(?:apiKey|api_key|GEMINI_API_KEY|VOCVOC_SECRET_GEMINI_API_KEY|secrets?)$/i.test(key))throw fail('invalidData');scan(value[key],depth+1);}}
-  // What a backup carries beside the data: the activity record (badges, finished tests, the counts the statistics come from) and the messages of the inbox.
+  // What a backup carries beside the data: the activity record (badges, finished tests, the counts the statistics come from), the Watch/Listen list and the messages of the inbox.
   function validateExtras(extras){
-    if(!object(extras)||Object.keys(extras).some(k=>!['activity','inbox'].includes(k)))throw fail('invalidData');
+    if(!object(extras)||Object.keys(extras).some(k=>!['activity','inbox','watch'].includes(k)))throw fail('invalidData');
     scan(extras);
     if(extras.activity!=null&&!object(extras.activity))throw fail('invalidData');
     if(extras.inbox!=null&&(!Array.isArray(extras.inbox)||extras.inbox.length>1000||extras.inbox.some(m=>!object(m)||typeof m.id!=='string'||typeof m.createdAt!=='string')))throw fail('invalidData');
+    if(extras.watch!=null&&(!object(extras.watch)||!Array.isArray(extras.watch.items)||!Array.isArray(extras.watch.seen)||extras.watch.items.length>1000||extras.watch.seen.length>10000||extras.watch.items.some(item=>!object(item)||typeof item.url!=='string')))throw fail('invalidData');
     return extras;
   }
   function validate(db){

@@ -31,10 +31,11 @@ function backupDateStamp(date=new Date()){return `${date.getFullYear()}-${String
 function downloadBackup(value){const blob=new Blob([JSON.stringify(value,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`VocVoc-backup-${backupDateStamp()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 async function exportRecoveryBackup(){try{const backup=await VocVocData.recoveryExport();if(!backup){showError(pwaText('invalidData'));return;}downloadBackup(backup);}catch(error){reportStorageError(error);}}
 async function exportVocVocData(){try{downloadBackup(await withExtras(await VocVocData.export()));}catch(error){reportStorageError(error);}}
-// The backup also holds what is kept beside the app data: badges, finished tests and the counts of the statistics (the activity record) and the messages of the inbox.
+// The backup also holds what is kept beside the app data: badges, finished tests and the counts of the statistics (the activity record), the Watch/Listen list and the messages of the inbox.
 async function withExtras(backup){
   const extras={};
   const activity=window.VocVocScreens?.exportActivity?.();if(activity)extras.activity=activity;
+  const watch=window.VocVocScreens?.exportWatch?.();if(watch)extras.watch=watch;
   try{const inbox=await window.VocVocAI?.listMessages?.();if(inbox)extras.inbox=inbox;}catch(error){console.warn('VocVoc could not read the inbox for the backup',error);}   // the words must not be lost for it
   return Object.keys(extras).length?{...backup,extras}:backup;
 }
@@ -42,6 +43,7 @@ async function withExtras(backup){
 async function restoreExtras(extras){
   try{
     if(extras?.activity)window.VocVocScreens?.restoreActivity?.(extras.activity);
+    if(extras?.watch)window.VocVocScreens?.restoreWatch?.(extras.watch);
     if(extras?.inbox)await window.VocVocAI?.restoreInbox?.(extras.inbox);
   }catch(error){console.warn('VocVoc could not restore the activity or the inbox',error);}
 }

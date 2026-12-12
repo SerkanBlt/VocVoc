@@ -216,7 +216,7 @@ describe('Tags, similar words, reset and the Profile page (static guards)',()=>{
   });
   it('resetting progress (or changing the language) also deletes the finished tests and the earned badges, with or without the new interface',()=>{
     assert(/function clearWordProgressOnly[^]*?VocVocScreens\?\.resetActivity\?\.\(\)/.test(html));
-    assert(/function resetActivity\(\)\{store\.remove\(ACTIVITY_KEY\);window\.dispatchEvent\(new CustomEvent\('vocvoc-activity-reset'\)\);\}/.test(screensJs)&&/window\.VocVocScreens=Object\.freeze\(\{TEXT,PAGES,resetActivity,exportActivity,restoreActivity\}\)/.test(screensJs));
+    assert(/function resetActivity\(\)\{store\.remove\(ACTIVITY_KEY\);window\.dispatchEvent\(new CustomEvent\('vocvoc-activity-reset'\)\);\}/.test(screensJs)&&/window\.VocVocScreens=Object\.freeze\(\{TEXT,PAGES,resetActivity,exportActivity,restoreActivity,exportWatch,restoreWatch\}\)/.test(screensJs));
     assert(screensJs.indexOf('function resetActivity()')<screensJs.indexOf('if(!enabled)return;'),'defined before the new interface switch');
   });
   it('the Profile page has no "back to the old interface" row any more',()=>{
