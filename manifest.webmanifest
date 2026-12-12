@@ -1,5 +1,5 @@
 {
-  "id": "./", "name": "VocVoc", "short_name": "VocVoc", "lang": "en",
+  "id": "/VocVoc/", "name": "VocVoc", "short_name": "VocVoc", "lang": "en",
   "description": "Learn and review vocabulary with your local word collection, online or offline.",
   "start_url": "./", "scope": "./", "display": "standalone",
   "background_color": "#111111", "theme_color": "#111111",

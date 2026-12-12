@@ -35,6 +35,7 @@ describe('Web app manifest',()=>{
   it('describes an installable standalone app (name, start_url inside scope, colours)',()=>{
     for(const field of ['id','name','short_name','description'])assert.equal(typeof manifest[field],'string',`${field} is required`);
     assert.deepEqual([manifest.display,manifest.scope,manifest.start_url],['standalone','./','./']);
+    assert.equal(manifest.id,'/VocVoc/','id is resolved against the origin, not the folder: a relative one would be shared with every other app on serkanblt.github.io');
     for(const field of ['background_color','theme_color'])assert.match(manifest[field],/^#[0-9a-f]{6}$/i,field);
     assert.match(html,new RegExp(`<link rel="manifest" href="\\./manifest\\.webmanifest">`),'index.html must link the manifest');
   });
