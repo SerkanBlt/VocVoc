@@ -130,7 +130,7 @@ describe('The compact form and its content rules',()=>{
     assert.deepEqual(withRespelling('bonjur, madam'),[]);
     assert.deepEqual(withRespelling('şö, ğ, ı, ü, â'),[]);
     for(const bad of ['bɔ̃ʒuʁ','quand','wagon','taxi','bon<b>'])assert(withRespelling(bad).some(message=>/Turkish letters/.test(message)),bad);
-    assert.deepEqual(lint(compact('a',{e:[['Voici a.','bɔ̃','İşte a.'],compact('a').e[1]]}),{native:'en'}).errors,[],'only a Turkish respelling is checked for its alphabet');
+    assert.deepEqual(lint(compact('a',{e:[['Voici a.','bɔ̃','İşte a.'],compact('a').e[1]]}),{native:'de'}).errors,[],'a native language without rules here (de) has no alphabet check');
   });
   it('checks phrases: at most two, each with its sentence, respelling and translations',()=>{
     const phrase=['non, merci','non, mersi','hayır, teşekkürler','Un dessert ? Non, merci.','en deser? non, mersi','Tatlı? Hayır, teşekkürler.'];
@@ -146,6 +146,18 @@ describe('The compact form and its content rules',()=>{
     const english=(respelling)=>({w:'go',t:'fiil',m:'gitmek',e:[['I go to school.',respelling,'Okula giderim.'],['I go to a park.','ay go tu ı park','Parka giderim.']]});
     assert(lint(english('ay go tu skul'),{native:'tr',target:'en'}).warnings.some(message=>/"to" should be tı/.test(message)));
     assert(!lint(english('ay go tı skul'),{native:'tr',target:'en'}).warnings.some(message=>/"to" should be/.test(message)));
+  });
+  it('knows an English-speaking learner: English labels and a respelling of plain letters',()=>{
+    const word=(t,respelling)=>({w:'chat',t,m:'cat',e:[['Le chat dort.',respelling,'The cat sleeps.'],['Un chat noir.','en shah nwahr','A black cat.']]});
+    const fine=lint(word('noun (masculine)','luh shah dohr'),{native:'en',target:'fr'});
+    assert.deepEqual(fine.errors,[]);assert(!fine.warnings.some(message=>/type/.test(message)));
+    assert(lint(word('isim (eril)','luh shah dohr'),{native:'en',target:'fr'}).warnings.some(message=>/type "isim/.test(message)));
+    assert(lint(word('noun (masculine)','lö şa dor'),{native:'en',target:'fr'}).errors.some(message=>/plain English letters/.test(message)));
+  });
+  it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
+    const {convert}=require('../tools/respell/tr-to-en.js');
+    assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');
+    assert.equal(convert('jö vudre mua osi'),'zhuh vood-reh mwah oh-see');
   });
   it('checks synonyms and antonyms: at most four, never the word itself, never twice',()=>{
     assert.deepEqual(lint(compact('grand',{s:['énorme','vaste'],a:['petit']})).errors,[]);

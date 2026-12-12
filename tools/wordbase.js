@@ -27,6 +27,10 @@ const TYPE_PATTERN_FR=new RegExp(`^${TYPE_LABEL_FR}(?:/${TYPE_LABEL_FR})*$`);
 const RESPELLING=/^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const RESPELLING_FR=/^[a-zA-ZàâäçéèêëîïôöùûüœÀÂÇÉÈÊÎÔÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const FORBIDDEN_LETTER=/[qwxQWX]/;
+// And for an English-speaking learner (native en): labels in English, a respelling of plain English letters ("bohn-zhoor").
+const TYPE_LABEL_EN='(?:noun(?: \\((?:masculine|feminine|neuter|masculine\\/feminine)\\))?|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|interjection|numeral|phrase)';
+const TYPE_PATTERN_EN=new RegExp(`^${TYPE_LABEL_EN}(?:/${TYPE_LABEL_EN})*$`);
+const RESPELLING_EN=/^[a-zA-Z0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const BATCH_FILE=/^(A1|A2|B1|B2|C1|C2)-(\d{3})\.jsonl$/;
 
 const lf=text=>text.replace(/\r\n/g,'\n');
@@ -320,8 +324,10 @@ function lintWord(raw,{native='tr',target='fr'}={}){
     for(const message of respellingRuleProblems(source,text,{native,target}))warnings.push(`${where}: ${message}`);
     if(native==='tr'&&(!RESPELLING.test(text)||FORBIDDEN_LETTER.test(text)))errors.push(`${where}: respelling must use Turkish letters only (no IPA, q, w, x): ${text}`);
     if(native==='fr'&&(!RESPELLING_FR.test(text)||FORBIDDEN_LETTER.test(text)))errors.push(`${where}: respelling must use French letters only (no IPA, q, w, x): ${text}`);
+    if(native==='en'&&!RESPELLING_EN.test(text))errors.push(`${where}: respelling must use plain English letters (no IPA, no accents): ${text}`);
   };
   if(native==='tr'&&!TYPE_PATTERN.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
+  if(native==='en'&&!TYPE_PATTERN_EN.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='fr'&&!TYPE_PATTERN_FR.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(raw.m.length>80)warnings.push('meaning is long (over 80 characters)');
   if(!Array.isArray(raw.e)||raw.e.length!==2)errors.push('e: exactly two examples');
