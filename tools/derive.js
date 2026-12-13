@@ -6,6 +6,7 @@
 'use strict';
 const fs=require('fs'),path=require('path');
 const {convert}=require('./respell/tr-to-en.js');
+const {fillRespellings}=require('./wordbase.js');
 const root=path.resolve(__dirname,'..');
 
 // The Turkish type labels of a source, in the language of the new native
@@ -36,7 +37,8 @@ function merge(source,target,dir){
   const made=srcDir(target);fs.mkdirSync(made,{recursive:true});
   const problems=[];let files=0,words=0;
   for(const name of fs.readdirSync(dir).filter(name=>name.endsWith('.out.jsonl')).sort()){
-    const file=name.replace('.out.jsonl','.jsonl'),originals=lines(path.join(srcDir(source),file)).map(line=>JSON.parse(line));
+    const file=name.replace('.out.jsonl','.jsonl'),originals=lines(path.join(srcDir(source),file)).map(line=>{const raw=JSON.parse(line);fillRespellings(raw,source);return raw;});    // empty respellings come from the source's engine
+    const say=(text,sentence)=>RESPELL[native](text,{german:source.startsWith('de-'),source:sentence});
     let translated;
     try{translated=lines(path.join(dir,name)).map(line=>JSON.parse(line));}catch(error){problems.push(`${name}: not valid JSON (${error.message})`);continue;}
     if(translated.length!==originals.length){problems.push(`${name}: ${translated.length} lines for ${originals.length} words`);continue;}
@@ -48,8 +50,8 @@ function merge(source,target,dir){
       if(!Array.isArray(own.e)||own.e.length!==2||own.e.some(text=>typeof text!=='string'||!text.trim()))return wrong('two translations are needed');
       const phrases=raw.x||[];
       if(phrases.length&&(!Array.isArray(own.x)||own.x.length!==phrases.length||own.x.some(item=>!Array.isArray(item)||item.length!==2||item.some(text=>!String(text).trim()))))return wrong(`${phrases.length} phrases need [meaning, translation] each`);
-      const record={w:raw.w,t:typeOf(raw.t,native),m:own.m.trim(),s:raw.s||[],a:raw.a||[],e:raw.e.map((example,k)=>[example[0],RESPELL[native](example[1]),own.e[k].trim()])};
-      if(phrases.length)record.x=phrases.map((item,k)=>[item[0],RESPELL[native](item[1]),own.x[k][0].trim(),item[3],RESPELL[native](item[4]),own.x[k][1].trim()]);
+      const record={w:raw.w,t:typeOf(raw.t,native),m:own.m.trim(),s:raw.s||[],a:raw.a||[],e:raw.e.map((example,k)=>[example[0],say(example[1],example[0]),own.e[k].trim()])};
+      if(phrases.length)record.x=phrases.map((item,k)=>[item[0],say(item[1],item[0]),own.x[k][0].trim(),item[3],say(item[4],item[3]),own.x[k][1].trim()]);
       out.push(JSON.stringify(record));words++;
     });
     if(out.length===originals.length){fs.writeFileSync(path.join(made,file),out.join('\n')+'\n');files++;}
