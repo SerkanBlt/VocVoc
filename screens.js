@@ -55,7 +55,7 @@
       nav:'Ana gezinme',today:'Bugün',words:'Kelimeler',study:'Çalış',ai:'Yapay Zeka',stats:'İstatistik',profile:'Profil',back:'Geri',menu:'Menü',menuClose:'Menüyü kapat',addedWords:'Eklenen kelimeler',addedTapClose:'Kapatmak için dokun',orbNewWord:'Yeni Kelimeler',orbMemorized:'Ezberimde',photoAdd:'Fotoğraf ekle',photoChange:'Fotoğrafı değiştir',photoRemove:'Fotoğrafı kaldır',photoView:'Profil fotoğrafını büyüt',photoRemoveTitle:'Fotoğraf kaldırılsın mı?',photoRemoveText:'Profil fotoğrafın bu cihazdan silinir. İstersen sonra yeniden ekleyebilirsin.',photoRemoveYes:'Kaldır',photoTitle:'Profil fotoğrafı',photoHelp:'Sürükleyerek yerleştir, iki parmakla veya kaydırıcıyla yakınlaştır. Dairenin içinde kalan kısım kullanılır.',photoZoom:'Yakınlaştır',photoStage:'Fotoğraf alanı: oklarla kaydır, + ve - ile yakınlaştır',photoSave:'Kaydet',photoCancel:'Vazgeç',photoBad:'Bu dosya bir resim olarak açılamadı. En fazla 15 MB bir resim seç.',photoSaveFailed:'Fotoğraf kaydedilemedi: bu cihazda yeterli yer yok.',dayWordsLabel:'{day}, {kind}: {n} kelime. Kelimeleri göster',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} kelime',dayWordsMore:'ve {n} kelime daha',
       authTitle:'VocVoc',authSub:'Kelimelerini cihazında öğren ve tekrar et.',authName:'Görünen ad',authEmail:'E-posta',authContinue:'Devam et',authNameError:'Görünen adını yaz.',authEmailError:'Geçerli bir e-posta adresi yaz.',
       authNote:'Bilgilerin şimdilik yalnızca bu cihazda saklanır.',
-      studyTitle:'Çalış',studyMatch:'Eşleştirme',studyMatchSub:'{n} aktif kelimeyle 10 tur, her turda 4 eşleme',quizNeedMatch:'Eşleştirme için en az 10 aktif kelime gerekir. Şu an {n} var.',modeMatch:'Eşleştirme',studyTest:'Test',studyTestSub:'{n} aktif kelimeden 10 soru',studyRecall:'Hatırla',studyRecallSub:'{n} ezberlediğin kelimeyi sına',studyFlip:'Flip',studyFlipSub:'Kartları çevirerek tekrar et',studyCloze:'Boşluk Doldurma',studyClozeSub:'{n} kelimenin cümlesinden 10 soru',flipAuto:'Kart değişince kelimeyi otomatik oku',flipPlay:'Otomatik ilerle',flipPlayStop:'Otomatik ilerlemeyi durdur',flipAutoLocked:'Otomatik okuma (Premium)',flipMore:'Kelime panelini aç',
+      studyTitle:'Çalış',studyMatch:'Eşleştirme',studyMatchSub:'{n} aktif kelimeyle 10 tur, her turda 4 eşleme',quizNeedMatch:'Eşleştirme için en az 10 aktif kelime gerekir. Şu an {n} var.',modeMatch:'Eşleştirme',studyTest:'Test',studyTestSub:'{n} aktif kelimeden 10 soru',studyRecall:'Hatırla',studyRecallSub:'{n} ezberlediğin kelimeyi sına',studyFlip:'Flip',studyFlipSub:'Kartları çevirerek tekrar et',studyCloze:'Boşluk Doldurma',studyClozeSub:'{n} kelimenin cümlesinden 10 soru',flipAuto:'Kart değişince kelimeyi otomatik oku',flipPlay:'Otomatik ilerle',flipSentences:"Örnek cümleleri de oku",flipPlayStop:'Otomatik ilerlemeyi durdur',flipAutoLocked:'Otomatik okuma (Premium)',flipMore:'Kelime panelini aç',
       statsTitle:'İstatistikler',badgesTitle:'Rozetler',
       lockedTitle:'Premium özelliği',lockedStats:'Günlük etkinlik, test başarısı, öğrenme eğrisi ve seri gibi istatistikler Premium ile açılır.',goPremium:"Premium'a geç",
       profileTitle:'Profil',planFree:'Ücretsiz',planPremium:'Premium (simülasyon)',
@@ -87,7 +87,7 @@
       nav:'Main navigation',today:'Today',words:'Words',study:'Study',ai:'AI',stats:'Stats',profile:'Profile',back:'Back',menu:'Menu',menuClose:'Close menu',addedWords:'Added words',addedTapClose:'Tap to close',orbNewWord:'New Words',orbMemorized:'Memorized',photoAdd:'Add a photo',photoChange:'Change photo',photoRemove:'Remove photo',photoView:'Enlarge the profile photo',photoRemoveTitle:'Remove the photo?',photoRemoveText:'Your profile photo is deleted from this device. You can add it again later.',photoRemoveYes:'Remove',photoTitle:'Profile photo',photoHelp:'Drag to place it, pinch or use the slider to zoom. The part inside the circle is used.',photoZoom:'Zoom',photoStage:'Photo area: arrow keys move it, + and - zoom',photoSave:'Save',photoCancel:'Cancel',photoBad:'This file could not be opened as a picture. Choose a picture of up to 15 MB.',photoSaveFailed:'The photo could not be saved: there is not enough room on this device.',dayWordsLabel:'{day}, {kind}: {n} words. Show the words',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} words',dayWordsMore:'and {n} more',
       authTitle:'VocVoc',authSub:'Learn and review your words on your device.',authName:'Display name',authEmail:'Email',authContinue:'Continue',authNameError:'Enter your display name.',authEmailError:'Enter a valid email address.',
       authNote:'Your details are stored only on this device for now.',
-      studyTitle:'Study',studyMatch:'Matching',studyMatchSub:'10 rounds of 4 pairs from {n} active words',quizNeedMatch:'Matching needs at least 10 active words. You have {n}.',modeMatch:'Matching',studyTest:'Test',studyTestSub:'10 questions from {n} active words',studyRecall:'Recall',studyRecallSub:'Quiz yourself on {n} memorized words',studyFlip:'Flip',studyFlipSub:'Review by flipping cards',studyCloze:'Fill in the blank',studyClozeSub:'10 questions from the sentences of {n} words',flipAuto:'Read the word by itself when the card changes',flipPlay:'Auto-advance',flipPlayStop:'Stop auto-advance',flipAutoLocked:'Automatic reading (Premium)',flipMore:'Open the word panel',
+      studyTitle:'Study',studyMatch:'Matching',studyMatchSub:'10 rounds of 4 pairs from {n} active words',quizNeedMatch:'Matching needs at least 10 active words. You have {n}.',modeMatch:'Matching',studyTest:'Test',studyTestSub:'10 questions from {n} active words',studyRecall:'Recall',studyRecallSub:'Quiz yourself on {n} memorized words',studyFlip:'Flip',studyFlipSub:'Review by flipping cards',studyCloze:'Fill in the blank',studyClozeSub:'10 questions from the sentences of {n} words',flipAuto:'Read the word by itself when the card changes',flipPlay:'Auto-advance',flipSentences:"Read the example sentences too",flipPlayStop:'Stop auto-advance',flipAutoLocked:'Automatic reading (Premium)',flipMore:'Open the word panel',
       statsTitle:'Statistics',badgesTitle:'Badges',
       lockedTitle:'Premium feature',lockedStats:'Statistics such as daily activity, test accuracy, the learning curve and streaks come with Premium.',goPremium:'Go Premium',
       profileTitle:'Profile',planFree:'Free',planPremium:'Premium (simulation)',
@@ -119,7 +119,7 @@
       nav:'Navigation principale',today:'Aujourd’hui',words:'Mots',study:'Étudier',ai:'IA',stats:'Statistiques',profile:'Profil',back:'Retour',menu:'Menu',menuClose:'Fermer le menu',addedWords:'Mots ajoutés',addedTapClose:'Touchez pour fermer',orbNewWord:'Nouveaux mots',orbMemorized:'Mémorisé',photoAdd:'Ajouter une photo',photoChange:'Changer la photo',photoRemove:'Supprimer la photo',photoView:'Agrandir la photo de profil',photoRemoveTitle:'Supprimer la photo ?',photoRemoveText:'Votre photo de profil est effacée de cet appareil. Vous pourrez la rajouter plus tard.',photoRemoveYes:'Supprimer',photoTitle:'Photo de profil',photoHelp:'Faites glisser pour la placer, pincez ou utilisez le curseur pour zoomer. La partie à l’intérieur du cercle est utilisée.',photoZoom:'Zoom',photoStage:'Zone de la photo : les flèches la déplacent, + et - zooment',photoSave:'Enregistrer',photoCancel:'Annuler',photoBad:'Ce fichier n’a pas pu être ouvert comme image. Choisissez une image de 15 Mo maximum.',photoSaveFailed:'La photo n’a pas pu être enregistrée : il n’y a pas assez de place sur cet appareil.',dayWordsLabel:'{day}, {kind} : {n} mots. Afficher les mots',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} mots',dayWordsMore:'et {n} de plus',
       authTitle:'VocVoc',authSub:'Apprenez et révisez vos mots sur votre appareil.',authName:'Nom affiché',authEmail:'E-mail',authContinue:'Continuer',authNameError:'Saisissez votre nom affiché.',authEmailError:'Saisissez une adresse e-mail valide.',
       authNote:'Vos informations ne sont pour l’instant conservées que sur cet appareil.',
-      studyTitle:'Étudier',studyMatch:'Association',studyMatchSub:'10 manches de 4 paires avec {n} mots actifs',quizNeedMatch:'L’association demande au moins 10 mots actifs. Vous en avez {n}.',modeMatch:'Association',studyTest:'Test',studyTestSub:'10 questions parmi {n} mots actifs',studyRecall:'Réviser',studyRecallSub:'Testez-vous sur {n} mots mémorisés',studyFlip:'Flip',studyFlipSub:'Révisez en retournant des cartes',studyCloze:'Texte à trous',studyClozeSub:'10 questions tirées des phrases de {n} mots',flipAuto:'Lire le mot automatiquement quand la carte change',flipPlay:'Avancer automatiquement',flipPlayStop:'Arrêter l’avance automatique',flipAutoLocked:'Lecture automatique (Premium)',flipMore:'Ouvrir la fiche du mot',
+      studyTitle:'Étudier',studyMatch:'Association',studyMatchSub:'10 manches de 4 paires avec {n} mots actifs',quizNeedMatch:'L’association demande au moins 10 mots actifs. Vous en avez {n}.',modeMatch:'Association',studyTest:'Test',studyTestSub:'10 questions parmi {n} mots actifs',studyRecall:'Réviser',studyRecallSub:'Testez-vous sur {n} mots mémorisés',studyFlip:'Flip',studyFlipSub:'Révisez en retournant des cartes',studyCloze:'Texte à trous',studyClozeSub:'10 questions tirées des phrases de {n} mots',flipAuto:'Lire le mot automatiquement quand la carte change',flipPlay:'Avancer automatiquement',flipSentences:"Lire aussi les phrases d’exemple",flipPlayStop:'Arrêter l’avance automatique',flipAutoLocked:'Lecture automatique (Premium)',flipMore:'Ouvrir la fiche du mot',
       statsTitle:'Statistiques',badgesTitle:'Badges',
       lockedTitle:'Fonction Premium',lockedStats:'Les statistiques comme l’activité quotidienne, la réussite aux tests, la courbe d’apprentissage et les séries sont réservées à Premium.',goPremium:'Passer à Premium',
       profileTitle:'Profil',planFree:'Gratuit',planPremium:'Premium (simulation)',
@@ -151,7 +151,7 @@
       nav:'Hauptnavigation',today:'Heute',words:'Wörter',study:'Lernen',ai:'KI',stats:'Statistik',profile:'Profil',back:'Zurück',menu:'Menü',menuClose:'Menü schließen',addedWords:'Hinzugefügte Wörter',addedTapClose:'Zum Schließen tippen',orbNewWord:'Neue Wörter',orbMemorized:'Gelernt',photoAdd:'Foto hinzufügen',photoChange:'Foto ändern',photoRemove:'Foto entfernen',photoView:'Profilfoto vergrößern',photoRemoveTitle:'Foto entfernen?',photoRemoveText:'Ihr Profilfoto wird von diesem Gerät gelöscht. Sie können es später wieder hinzufügen.',photoRemoveYes:'Entfernen',photoTitle:'Profilfoto',photoHelp:'Zum Platzieren ziehen, zum Zoomen zwei Finger oder den Regler verwenden. Der Teil im Kreis wird verwendet.',photoZoom:'Zoom',photoStage:'Fotobereich: Pfeiltasten verschieben, + und - zoomen',photoSave:'Speichern',photoCancel:'Abbrechen',photoBad:'Diese Datei konnte nicht als Bild geöffnet werden. Wählen Sie ein Bild bis 15 MB.',photoSaveFailed:'Das Foto konnte nicht gespeichert werden: Auf diesem Gerät ist nicht genug Platz.',dayWordsLabel:'{day}, {kind}: {n} Wörter. Wörter anzeigen',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} Wörter',dayWordsMore:'und {n} weitere',
       authTitle:'VocVoc',authSub:'Lernen und wiederholen Sie Ihre Wörter auf Ihrem Gerät.',authName:'Anzeigename',authEmail:'E-Mail',authContinue:'Weiter',authNameError:'Geben Sie Ihren Anzeigenamen ein.',authEmailError:'Geben Sie eine gültige E-Mail-Adresse ein.',
       authNote:'Ihre Angaben werden vorerst nur auf diesem Gerät gespeichert.',
-      studyTitle:'Lernen',studyMatch:'Zuordnen',studyMatchSub:'10 Runden mit je 4 Paaren aus {n} aktiven Wörtern',quizNeedMatch:'Zuordnen braucht mindestens 10 aktive Wörter. Sie haben {n}.',modeMatch:'Zuordnen',studyTest:'Test',studyTestSub:'10 Fragen aus {n} aktiven Wörtern',studyRecall:'Wiederholen',studyRecallSub:'Testen Sie sich an {n} gelernten Wörtern',studyFlip:'Flip',studyFlipSub:'Mit umgedrehten Karten wiederholen',studyCloze:'Lückentext',studyClozeSub:'10 Fragen aus den Sätzen von {n} Wörtern',flipAuto:'Wort beim Kartenwechsel automatisch vorlesen',flipPlay:'Automatisch weiter',flipPlayStop:'Automatisches Weiter beenden',flipAutoLocked:'Automatisches Vorlesen (Premium)',flipMore:'Wortfenster öffnen',
+      studyTitle:'Lernen',studyMatch:'Zuordnen',studyMatchSub:'10 Runden mit je 4 Paaren aus {n} aktiven Wörtern',quizNeedMatch:'Zuordnen braucht mindestens 10 aktive Wörter. Sie haben {n}.',modeMatch:'Zuordnen',studyTest:'Test',studyTestSub:'10 Fragen aus {n} aktiven Wörtern',studyRecall:'Wiederholen',studyRecallSub:'Testen Sie sich an {n} gelernten Wörtern',studyFlip:'Flip',studyFlipSub:'Mit umgedrehten Karten wiederholen',studyCloze:'Lückentext',studyClozeSub:'10 Fragen aus den Sätzen von {n} Wörtern',flipAuto:'Wort beim Kartenwechsel automatisch vorlesen',flipPlay:'Automatisch weiter',flipSentences:"Auch die Beispielsätze vorlesen",flipPlayStop:'Automatisches Weiter beenden',flipAutoLocked:'Automatisches Vorlesen (Premium)',flipMore:'Wortfenster öffnen',
       statsTitle:'Statistik',badgesTitle:'Abzeichen',
       lockedTitle:'Premium-Funktion',lockedStats:'Statistiken wie tägliche Aktivität, Testergebnisse, Lernkurve und Serien gibt es mit Premium.',goPremium:'Premium holen',
       profileTitle:'Profil',planFree:'Kostenlos',planPremium:'Premium (Simulation)',
@@ -183,7 +183,7 @@
       nav:'Navegación principal',today:'Hoy',words:'Palabras',study:'Estudiar',ai:'IA',stats:'Estadísticas',profile:'Perfil',back:'Atrás',menu:'Menú',menuClose:'Cerrar menú',addedWords:'Palabras añadidas',addedTapClose:'Toca para cerrar',orbNewWord:'Palabras nuevas',orbMemorized:'Memorizado',photoAdd:'Añadir foto',photoChange:'Cambiar foto',photoRemove:'Quitar foto',photoView:'Ampliar la foto de perfil',photoRemoveTitle:'¿Quitar la foto?',photoRemoveText:'Tu foto de perfil se borra de este dispositivo. Puedes volver a añadirla más tarde.',photoRemoveYes:'Quitar',photoTitle:'Foto de perfil',photoHelp:'Arrastra para colocarla; pellizca o usa el control deslizante para ampliar. Se usa la parte que queda dentro del círculo.',photoZoom:'Zoom',photoStage:'Zona de la foto: las flechas la mueven, + y - amplían',photoSave:'Guardar',photoCancel:'Cancelar',photoBad:'Este archivo no se pudo abrir como imagen. Elige una imagen de hasta 15 MB.',photoSaveFailed:'No se pudo guardar la foto: no hay espacio suficiente en este dispositivo.',dayWordsLabel:'{day}, {kind}: {n} palabras. Mostrar las palabras',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} palabras',dayWordsMore:'y {n} más',
       authTitle:'VocVoc',authSub:'Aprende y repasa tus palabras en tu dispositivo.',authName:'Nombre visible',authEmail:'Correo electrónico',authContinue:'Continuar',authNameError:'Escribe tu nombre visible.',authEmailError:'Escribe un correo electrónico válido.',
       authNote:'Por ahora tu información se guarda solo en este dispositivo.',
-      studyTitle:'Estudiar',studyMatch:'Emparejar',studyMatchSub:'10 rondas de 4 parejas con {n} palabras activas',quizNeedMatch:'Emparejar necesita al menos 10 palabras activas. Tienes {n}.',modeMatch:'Emparejar',studyTest:'Test',studyTestSub:'10 preguntas de {n} palabras activas',studyRecall:'Repasar',studyRecallSub:'Ponte a prueba con {n} palabras memorizadas',studyFlip:'Flip',studyFlipSub:'Repasa dando la vuelta a las tarjetas',studyCloze:'Rellenar huecos',studyClozeSub:'10 preguntas con las frases de {n} palabras',flipAuto:'Leer la palabra sola al cambiar de tarjeta',flipPlay:'Avanzar automáticamente',flipPlayStop:'Detener el avance automático',flipAutoLocked:'Lectura automática (Premium)',flipMore:'Abrir el panel de la palabra',
+      studyTitle:'Estudiar',studyMatch:'Emparejar',studyMatchSub:'10 rondas de 4 parejas con {n} palabras activas',quizNeedMatch:'Emparejar necesita al menos 10 palabras activas. Tienes {n}.',modeMatch:'Emparejar',studyTest:'Test',studyTestSub:'10 preguntas de {n} palabras activas',studyRecall:'Repasar',studyRecallSub:'Ponte a prueba con {n} palabras memorizadas',studyFlip:'Flip',studyFlipSub:'Repasa dando la vuelta a las tarjetas',studyCloze:'Rellenar huecos',studyClozeSub:'10 preguntas con las frases de {n} palabras',flipAuto:'Leer la palabra sola al cambiar de tarjeta',flipPlay:'Avanzar automáticamente',flipSentences:"Leer también las frases de ejemplo",flipPlayStop:'Detener el avance automático',flipAutoLocked:'Lectura automática (Premium)',flipMore:'Abrir el panel de la palabra',
       statsTitle:'Estadísticas',badgesTitle:'Insignias',
       lockedTitle:'Función Premium',lockedStats:'Las estadísticas, como la actividad diaria, el acierto en los tests, la curva de aprendizaje y las rachas, llegan con Premium.',goPremium:'Pasar a Premium',
       profileTitle:'Perfil',planFree:'Gratis',planPremium:'Premium (simulación)',
@@ -215,7 +215,7 @@
       nav:'Navigazione principale',today:'Oggi',words:'Parole',study:'Studia',ai:'IA',stats:'Statistiche',profile:'Profilo',back:'Indietro',menu:'Menu',menuClose:'Chiudi il menu',addedWords:'Parole aggiunte',addedTapClose:'Tocca per chiudere',orbNewWord:'Parole nuove',orbMemorized:'Memorizzato',photoAdd:'Aggiungi una foto',photoChange:'Cambia foto',photoRemove:'Rimuovi foto',photoView:'Ingrandisci la foto del profilo',photoRemoveTitle:'Rimuovere la foto?',photoRemoveText:'La tua foto del profilo viene eliminata da questo dispositivo. Potrai aggiungerla di nuovo più tardi.',photoRemoveYes:'Rimuovi',photoTitle:'Foto del profilo',photoHelp:'Trascina per posizionarla, pizzica o usa il cursore per ingrandire. Viene usata la parte dentro il cerchio.',photoZoom:'Zoom',photoStage:'Area della foto: le frecce la spostano, + e - ingrandiscono',photoSave:'Salva',photoCancel:'Annulla',photoBad:'Questo file non si può aprire come immagine. Scegli un’immagine fino a 15 MB.',photoSaveFailed:'Non è stato possibile salvare la foto: su questo dispositivo non c’è abbastanza spazio.',dayWordsLabel:'{day}, {kind}: {n} parole. Mostra le parole',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} parole',dayWordsMore:'e altre {n}',
       authTitle:'VocVoc',authSub:'Impara e ripassa le tue parole sul tuo dispositivo.',authName:'Nome visualizzato',authEmail:'E-mail',authContinue:'Continua',authNameError:'Inserisci il tuo nome visualizzato.',authEmailError:'Inserisci un indirizzo e-mail valido.',
       authNote:'Per ora le tue informazioni restano solo su questo dispositivo.',
-      studyTitle:'Studia',studyMatch:'Abbina',studyMatchSub:'10 round da 4 coppie con {n} parole attive',quizNeedMatch:'Abbinare richiede almeno 10 parole attive. Ne hai {n}.',modeMatch:'Abbina',studyTest:'Test',studyTestSub:'10 domande da {n} parole attive',studyRecall:'Ripassa',studyRecallSub:'Mettiti alla prova su {n} parole memorizzate',studyFlip:'Flip',studyFlipSub:'Ripassa girando le carte',studyCloze:'Completa la frase',studyClozeSub:'10 domande dalle frasi di {n} parole',flipAuto:'Leggi la parola da sola quando cambia la carta',flipPlay:'Avanza automaticamente',flipPlayStop:'Ferma l’avanzamento automatico',flipAutoLocked:'Lettura automatica (Premium)',flipMore:'Apri il pannello della parola',
+      studyTitle:'Studia',studyMatch:'Abbina',studyMatchSub:'10 round da 4 coppie con {n} parole attive',quizNeedMatch:'Abbinare richiede almeno 10 parole attive. Ne hai {n}.',modeMatch:'Abbina',studyTest:'Test',studyTestSub:'10 domande da {n} parole attive',studyRecall:'Ripassa',studyRecallSub:'Mettiti alla prova su {n} parole memorizzate',studyFlip:'Flip',studyFlipSub:'Ripassa girando le carte',studyCloze:'Completa la frase',studyClozeSub:'10 domande dalle frasi di {n} parole',flipAuto:'Leggi la parola da sola quando cambia la carta',flipPlay:'Avanza automaticamente',flipSentences:"Leggi anche le frasi di esempio",flipPlayStop:'Ferma l’avanzamento automatico',flipAutoLocked:'Lettura automatica (Premium)',flipMore:'Apri il pannello della parola',
       statsTitle:'Statistiche',badgesTitle:'Badge',
       lockedTitle:'Funzione Premium',lockedStats:'Statistiche come attività giornaliera, risultati dei test, curva di apprendimento e serie sono incluse in Premium.',goPremium:'Passa a Premium',
       profileTitle:'Profilo',planFree:'Gratuito',planPremium:'Premium (simulazione)',
@@ -437,6 +437,7 @@
     doc:'<path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8l-5-5z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
     help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 015 .5c0 1.5-2.5 2-2.5 3.5"/><path d="M12 17h.01"/>',
     plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',
+    sentences:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/>',
     pause:'<path d="M8 5v14"/><path d="M16 5v14"/>',
     close:'<path d="M6 6l12 12"/><path d="M18 6L6 18"/>',
     resize:'<path d="M20 14v6h-6"/><path d="M4 10V4h6"/><path d="M20 20L14 14"/><path d="M4 4l6 6"/>',
@@ -961,6 +962,7 @@
   function onSpeak(button){
     if(!VocVocPlan.has('speech')){toast(t('speakLocked'));return;}
     const text=speakText(button);
+    if(flipSentences&&button.closest('.flip-sound')){readFlipCard(button);announceSpoken(button);return;}
     if(text&&speak(button,text))announceSpoken(button);
   }
   /* ---------- reading on a tap: the example sentences of Flip; and for index.html (the sound button of the tests) the voice that reads a word or a sentence before the next question ---------- */
@@ -974,14 +976,16 @@
     warnLocked:()=>toast(t('speakLocked')),
     stop:()=>stopSpeaking(),
     // reads the text and answers when it has been read (at once when there is no voice, no Premium or nothing to read; after 20 s at the latest)
-    say(text){return new Promise(resolve=>{
-      let over=false;const end=()=>{if(!over){over=true;resolve();}};
-      // an engine may report the end early or for a reading that was only replaced: it is over when nothing is being spoken any more
-      const finish=()=>{const synth=window.speechSynthesis;if(!over&&synth&&synth.speaking)setTimeout(finish,120);else end();};
-      if(!VocVocPlan.has('speech')||!String(text||'').trim()||!speak(plainSpeaker(),String(text).trim(),finish)){end();return;}
-      setTimeout(end,30000);
-    });}
+    say(text){return VocVocPlan.has('speech')&&String(text||'').trim()?readOut(plainSpeaker(),String(text).trim()).then(()=>{}):Promise.resolve();}
   });
+  // Reads the text and answers when it has been read: false when nothing could be read (no voice); after 30 s at the latest.
+  function readOut(button,text){return new Promise(resolve=>{
+    let over=false;const end=(read=true)=>{if(!over){over=true;resolve(read);}};
+    // an engine may report the end early or for a reading that was only replaced: it is over when nothing is being spoken any more
+    const finish=()=>{const synth=window.speechSynthesis;if(!over&&synth&&synth.speaking)setTimeout(finish,120);else end();};
+    if(!speak(button,text,finish)){end(false);return;}
+    setTimeout(end,30000);
+  });}
   // small settings of the other pages of the app (which groups of the History list are closed ...), kept in this browser
   window.VocVocPrefs=Object.freeze({
     get(name,fallback){try{const value=JSON.parse(store.get('VOCVOC_PREF_'+name)||'null');return value===null?fallback:value;}catch(_){return fallback;}},
@@ -1004,6 +1008,43 @@
     button.classList.toggle('v2-speak-free',locked);
     button.setAttribute('aria-pressed',String(flipAuto&&!locked));
     button.setAttribute('aria-label',locked?t('flipAutoLocked'):t('flipAuto'));
+  }
+  /* With the sentences button on, a card is read as the word and then its example sentences; auto-advance waits until the reading is over. */
+  let flipSentences=false,flipReading=false,flipReadId=0;
+  const flipExamples=()=>{try{return flipSession.cards[flipSession.index].examples||[];}catch(_){return [];}};
+  async function readFlipCard(button){
+    const word=flipWord();if(!word)return false;
+    const id=++flipReadId,examples=flipExamples();
+    let first=true;flipReading=true;
+    for(const text of [word,...examples]){
+      const reading=readOut(button,text),token=speakToken;
+      if(!first&&text)window.dispatchEvent(new CustomEvent('vocvoc-spoken',{detail:{word,kind:'sentence'}}));
+      first=false;
+      if(!await reading||id!==flipReadId||token!==speakToken)break;                    // no voice, another card, or something else is being read now
+    }
+    if(id===flipReadId)flipReading=false;
+    return true;
+  }
+  function stopFlipReading(){flipReadId++;if(flipReading){flipReading=false;stopSpeaking();}}
+  function syncSentencesButton(button){
+    const locked=!VocVocPlan.has('speech');
+    button.classList.toggle('v2-speak-free',locked);
+    button.setAttribute('aria-pressed',String(flipSentences&&!locked));
+    button.setAttribute('aria-label',locked?t('speakLockedLabel'):t('flipSentences'));
+    button.title=t('flipSentences');
+  }
+  function sentencesButton(){
+    const button=h('button',{type:'button',class:'v2-flip-sentences','aria-pressed':'false',onclick:event=>{
+      event.stopPropagation();
+      if(!VocVocPlan.has('speech')){toast(t('speakLocked'));return;}
+      flipSentences=!flipSentences;
+      document.querySelectorAll('.v2-flip-sentences').forEach(syncSentencesButton);
+      if(!flipSentences){stopFlipReading();return;}
+      flipAuto=true;document.querySelectorAll('.v2-flip-auto').forEach(syncAutoButton);   // new cards are read by themselves; the lock still turns that off
+      const sound=document.querySelector('#flipOverlay .flip-sound .v2-speak');if(sound)readFlipCard(sound);
+    }},icon('sentences'));
+    syncSentencesButton(button);
+    return button;
   }
   function autoReadButton(){
     const shut=icon('lock'),open=icon('unlock');shut.classList.add('v2-icon-on');open.classList.add('v2-icon-off');                  // shut = on, open = off
@@ -1029,6 +1070,7 @@
     if(!flipSession){stopFlipPlay();return;}
     const session=flipSession,card=session.cards[session.index];if(!card)return;
     const key=card.word+'|'+session.flipped,now=Date.now();
+    if(flipReading){flipPlaySince=now;return;}                                        // the sentences are being read: the card stays
     if(key!==flipPlayKey||session.sliding||session.dragging||document.querySelector('#historyDetails.open,#relatedWordPopup.open')){flipPlayKey=key;flipPlaySince=now;return;}   // something changed (or a panel is open): wait again
     if(now-flipPlaySince<(isMemorizedCard(card.word)?1000:2000))return;
     flipPlaySince=now;
@@ -1054,12 +1096,13 @@
     if(!overlay)return;
     new MutationObserver(()=>{
       const word=flipWord();
-      if(!word){flipLastWord=null;flipAuto=false;stopFlipPlay();return;}
+      if(!word){flipLastWord=null;flipAuto=false;flipSentences=false;stopFlipReading();stopFlipPlay();return;}
       if(word===flipLastWord)return;                                                                // the same card drawn again (a filter, memorizing)
       const first=flipLastWord===null;flipLastWord=word;
+      stopFlipReading();                                                            // the sentences of the card before are not read over this one
       if(first||!flipAuto||!VocVocPlan.has('speech'))return;
       const button=overlay.querySelector('.flip-sound .v2-speak');
-      if(button&&speak(button,word))announceSpoken(button);
+      if(button&&(flipSentences?!!window.speechSynthesis&&(readFlipCard(button),true):speak(button,word)))announceSpoken(button);
       else if(button){flipAuto=false;document.querySelectorAll('.v2-flip-auto').forEach(syncAutoButton);}   // no voice: stop trying on every card
     }).observe(overlay,{childList:true});
   }
@@ -1072,7 +1115,7 @@
     ['#flipOverlay .flip-panel',host=>host.append(moreButton())],
     ['#flipOverlay .flip-layout',host=>host.append(
       h('div',{class:'flip-sound'},speakButton(()=>document.querySelector('#flipOverlay [data-flip-face="front"] .flip-word-text')?.textContent||'',{kind:'word',word:()=>flipWord()})),
-      h('div',{class:'flip-bottom'},autoReadButton(),playButton()))]
+      h('div',{class:'flip-bottom'},autoReadButton(),sentencesButton(),playButton()))]
   ];
   function decorateSpeech(node){
     for(const [selector,decorate] of SPEECH_TARGETS){

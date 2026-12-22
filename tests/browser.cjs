@@ -2997,6 +2997,17 @@ async function main(){
    await p.keyboard.press('ArrowRight');await pause(400);assert.equal(await flipText(),current);                                       // the Flip behind did not move
    await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#historyDetails.open'));
    assert.deepEqual(await p.evaluate(()=>[!!document.querySelector('#flipOverlay.open'),location.hash]),[true,'#/flip']);              // only the panel closed
+   // the sentences button: the word, then its example sentences (it turns the lock on), and auto-advance waits until the reading is over
+   await p.evaluate(()=>{window.__speech.length=0;window.__ends=[];window.speechSynthesis.speak=function(utterance){window.__speech.push({text:utterance.text});window.__ends.push(()=>utterance.onend());};});
+   const card=await p.evaluate(()=>flipSession.cards[flipSession.index]);
+   await p.locator('#flipOverlay .v2-flip-sentences').click();
+   assert.deepEqual([await p.locator('#flipOverlay .v2-flip-sentences').getAttribute('aria-pressed'),await lock.getAttribute('aria-pressed')],['true','true']);
+   await p.locator('#flipOverlay .v2-flip-play').click();
+   await pause(2600);assert.equal(await p.evaluate(()=>!!flipSession.flipped),false,'the card stays while it is read');
+   for(let read=0;read<=card.examples.length;read++){await p.waitForFunction(count=>window.__speech.filter(call=>call.text).length>count,read);await p.evaluate(index=>window.__ends[index](),read);}
+   assert.deepEqual((await spoken()).map(call=>call.text),[await said(card.word),...card.examples]);
+   await p.waitForFunction(()=>!!flipSession.flipped);                                                        // then it goes on by itself
+   await p.locator('#flipOverlay .v2-flip-play').click();await p.locator('#flipOverlay .v2-flip-sentences').click();await lock.click();
    // closing the Flip and opening it again: the lock is off again at its first card
    await lock.click();assert.equal(await p.locator('#flipOverlay .v2-flip-auto').getAttribute('aria-pressed'),'true');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>location.hash==='#/study');
