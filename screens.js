@@ -994,9 +994,12 @@
   /* The meaning of a Flip sentence: a small balloon on mouse hover, keyboard focus or a long press (a tap still reads the sentence). */
   let meaningBalloon=null,holdTimer=0,held=false,holdAt=null;
   const sentenceAt=event=>event.target.closest?.('.flip-examples p[data-meaning]');
-  function hideMeaning(){clearTimeout(holdTimer);meaningBalloon?.remove();meaningBalloon=null;}
-  function showMeaning(sentence){
-    hideMeaning();const text=sentence.dataset.meaning;if(!text)return;
+  function hideMeaning(){
+    clearTimeout(holdTimer);const balloon=meaningBalloon;meaningBalloon=null;
+    if(balloon){balloon.classList.add('gone');setTimeout(()=>balloon.remove(),260);}           // fades away
+  }
+  function showMeaning(sentence,text=sentence.dataset.meaning){
+    hideMeaning();document.querySelectorAll('.v2-meaning-balloon').forEach(old=>old.remove());if(!text)return;
     meaningBalloon=h('div',{class:'v2-meaning-balloon',role:'tooltip',text});
     (sentence.closest('#flipOverlay')||document.body).append(meaningBalloon);
     const at=sentence.getBoundingClientRect(),box=meaningBalloon.getBoundingClientRect();
@@ -1016,6 +1019,7 @@
   for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{clearTimeout(holdTimer);holdAt=null;},true);
   document.addEventListener('contextmenu',event=>{if(sentenceAt(event))event.preventDefault();},true);
   window.addEventListener('hashchange',hideMeaning);
+  window.VocVocBalloon=Object.freeze({show:showMeaning,hide:hideMeaning});                    // the story uses the same balloon
   function readTapped(event){
     const target=event.target.closest?.('.flip-examples p');                                  // the words of the tests are read by index.html when the sound button is on
     if(!target)return;

@@ -303,16 +303,34 @@
       busy=false;paintWords();
     }
     const button=h('button',{type:'button',class:'ui-button',onclick:make},t('makeStory'));
+    // The model's own word list knows the forms as they stand in the story; a word it left out is looked up in the list and the ready-made words.
+    let glossary=new Map();
+    async function meaningOf(key){
+      if(glossary.has(key))return glossary.get(key);
+      let meaning=getHistoryWordData(key)?.meaning;
+      if(!meaning){try{const found=await window.VocVocWordbase?.find(key);if(found?.status==='found')meaning=found.entry.meaning;}catch(_){}}
+      glossary.set(key,meaning||'');return meaning||'';
+    }
     function textNodes(text,words){               // the words of the story are bold: the ones the model marked with **, and exact matches of single words                    // every word is a button that opens the app's own word window, where it can be added to the list
       const fold=word=>word.replace(/^['’-]+|['’-]+$/g,'').toLocaleLowerCase(ctx.target),wanted=new Set(words.map(fold));
       const pieces=(part,marked)=>part.split(/([\p{L}\p{M}'’-]+)/u).map(piece=>{
         if(!/^[\p{L}\p{M}'’-]+$/u.test(piece))return piece;
-        const word=h('button',{type:'button',class:'v2-ai-word',onclick:()=>window.openRelatedWordPopup?.(fold(piece))},piece);
+        const word=h('button',{type:'button',class:'v2-ai-word',onclick:()=>{window.VocVocBalloon?.hide();window.openRelatedWordPopup?.(fold(piece));}},piece);
+        // the meaning while the mouse rests on the word or the keyboard is on it
+        let over=false;
+        const show=async()=>{over=true;const meaning=await meaningOf(fold(piece));if(over&&meaning&&word.isConnected)window.VocVocBalloon?.show(word,meaning);};
+        const hide=()=>{over=false;window.VocVocBalloon?.hide();};
+        word.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse')show();});
+        word.addEventListener('pointerleave',hide);
+        word.addEventListener('focus',()=>{if(word.matches(':focus-visible'))show();});
+        word.addEventListener('blur',hide);
         return marked||wanted.has(fold(piece))?h('strong',{},word):word;
       });
       return text.split(/\n{2,}/).map(par=>h('p',{lang:ctx.target,class:'v2-ai-par'},par.split('**').map((part,index)=>pieces(part,index%2===1))));
     }
     function storyView(story,words){
+      glossary=new Map((Array.isArray(story.glossary)?story.glossary:[]).filter(item=>item&&item.w&&item.m)
+        .map(item=>[String(item.w).replace(/^['’-]+|['’-]+$/g,'').toLocaleLowerCase(ctx.target),String(item.m)]));
       let showTr=false;const tr=h('div',{class:'v2-ai-translation',hidden:true},String(story.translation||'').split(/\n{2,}/).map(p=>h('p',{text:p})));
       const trBtn=h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>{showTr=!showTr;tr.hidden=!showTr;trBtn.textContent=t(showTr?'hideTranslation':'showTranslation');}},t('showTranslation'));
       const listenBtn=h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>{

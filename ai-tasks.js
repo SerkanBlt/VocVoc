@@ -68,7 +68,7 @@
       return {
         model: MODEL_SMART, max: 12000, effort: 'medium',
         system: `You write short stories for language learners. Write a story of about 120-180 words in ${target} at CEFR level ${level} that uses every one of these words at least once: ${list.join(', ')}. In "text" only, wrap every occurrence of those words, in whatever form it takes there, in **double asterisks**. Then write 4 multiple-choice comprehension questions about it, in ${target}, with 3 options each.
-  Reply with ONE JSON object only: {"title": string, "text": string (paragraphs separated by \\n\\n), "translation": string (the story in ${native}), "used": [string] (target words that appear, as given above), "quiz": [{"q": string, "options": [string, string, string], "answer": integer index of the right option}]}.`,
+  Reply with ONE JSON object only: {"title": string, "text": string (paragraphs separated by \\n\\n), "translation": string (the story in ${native}), "used": [string] (target words that appear, as given above), "glossary": [{"w": string, "m": string}] (every different word of "text" once, spelled as it stands there but in lower case and split at apostrophes the way the text is read, with its short meaning in ${native} in this context), "quiz": [{"q": string, "options": [string, string, string], "answer": integer index of the right option}]}.`,
         messages: [{ role: 'user', content: 'Write the story.' }],
       };
     },

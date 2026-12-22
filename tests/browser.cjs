@@ -1200,7 +1200,7 @@ async function main(){
    assert.equal(await page.evaluate(()=>document.getElementById('v2Drawer').classList.contains('v2-open')),false);  // choosing an entry closes the menu
   }
   await goTo(page,'Kelimeler');                                                                          // the existing home screen takes over
-  assert.deepEqual(await page.evaluate(()=>[document.getElementById('v2Screen').hidden,document.querySelector('.container').classList.contains('v2-away'),!!document.getElementById('searchInput').offsetParent,!!document.getElementById('allWordsLink').offsetParent,document.querySelector('.v2-nav-item[aria-current="page"]').textContent]),[true,false,true,true,'Kelimeler']);
+  assert.deepEqual(await page.evaluate(()=>[document.getElementById('v2Screen').hidden,document.querySelector('.container').classList.contains('v2-away'),!!document.getElementById('searchInput').offsetParent,!![...document.querySelectorAll('.all-words-link')].find(node=>node.offsetParent),document.querySelector('.v2-nav-item[aria-current="page"]').textContent]),[true,false,true,true,'Kelimeler']);
   await goTo(page,'Bugün');
   record('new interface: the menu has the six pages and Settings, Words is the existing home screen, Today and the others are full pages, the heading takes focus, one entry is current');
 
@@ -3020,7 +3020,7 @@ async function main(){
    const {c,p}=await openPage({init:speechMock,initArg:[FRENCH]});
    await goTo(p,'Kelimeler');
    assert.equal(await p.locator('#historyPanel').isVisible(),false);                              // the list is not on the page any more
-   await p.locator('#allWordsLink').click();
+   await p.locator('.all-words-link:visible').click();
    await p.locator('#historyArea .history-chip').first().waitFor({state:'visible'});
    await p.locator('#historyArea .history-chip[data-history-word]').first().click();await p.waitForSelector('#historyDetails.open .word-title');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#historyDetails.open'));

@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.10">
+  <meta name="vocvoc-shell" content="1.45.11">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2317,7 +2317,7 @@ body{
   </div><!-- /topChrome -->
 
   <div id="errorArea"></div>
-  <div id="wordsLinkRow"><button type="button" id="allWordsLink" aria-haspopup="dialog" onclick="openWordsPanel()"></button></div>
+  <div id="wordsLinkRow"><button type="button" id="allWordsLink" class="all-words-link" aria-haspopup="dialog" onclick="openWordsPanel()"></button></div>
   <div id="contentSwipeViewport"><div id="contentSwipeStage"><div id="contentArea"></div>
 
 </div></div>
@@ -4578,7 +4578,12 @@ function renderAllLocal(){
   const shown=eligible.slice(0,mainCardsShown),rest=eligible.length-shown.length;
   let html="",group=-1;
   for(const entry of shown){
-    if(entry.group!==group){group=entry.group;html+=`<div class="section-title card-group-label" role="heading" aria-level="2" data-card-group="${CARD_GROUP_KEYS[group]}">${esc(t(CARD_GROUP_KEYS[group]))}</div>`;}
+    if(entry.group!==group){
+      group=entry.group;
+      const label=`<div class="section-title card-group-label" role="heading" aria-level="2" data-card-group="${CARD_GROUP_KEYS[group]}">${esc(t(CARD_GROUP_KEYS[group]))}</div>`;
+      // the first heading shares its row with the link to all words
+      html+=html?label:`<div class="card-group-row">${label}<button type="button" class="all-words-link" aria-haspopup="dialog" onclick="openWordsPanel()">${esc(t("allWords"))}</button></div>`;
+    }
     html+=renderWordCard(entry.data);
   }
   area.innerHTML=html+showMoreButton("cards",rest);
@@ -6025,7 +6030,7 @@ function closeWordsPanel(){
   const panel=document.getElementById("historyPanel");if(!panel?.classList.contains("words-open"))return;
   panel.classList.remove("words-open");document.body.classList.remove("words-panel-open");
   panel.removeAttribute("role");panel.removeAttribute("aria-labelledby");
-  document.getElementById("allWordsLink")?.focus({preventScroll:true});
+  [...document.querySelectorAll(".all-words-link")].find(link=>link.getClientRects().length)?.focus({preventScroll:true});
 }
 window.addEventListener("hashchange",closeWordsPanel);
 document.addEventListener("keydown",event=>{

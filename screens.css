@@ -596,7 +596,7 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 @media(max-width:520px){.v2-ai-picker .history-toolbar{grid-template-columns:1fr 1fr!important}.v2-ai-picker .history-toolbar>input{grid-column:1/-1}.v2-ai-picker .history-toolbar>.ui-dropdown{grid-row:2}}
 .v2-ai-picker .ui-panel-actions{align-items:center;flex-wrap:wrap}
 .v2-ai-picker .ui-panel-actions>span{margin-inline-end:auto}
-.v2-ai-word{margin:0;padding:0;border:0;border-bottom:1px dotted var(--text-muted);background:none;color:inherit;font:inherit;cursor:pointer}
+.v2-ai-word{margin:0;padding:0;border:0;background:none;color:inherit;font:inherit;cursor:pointer}
 .v2-ai-word:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .v2-ai-par{line-height:1.8;font-size:1.05rem}
 .v2-ai-translation{margin-top:12px;padding-top:8px;border-top:1px solid var(--border);color:var(--text-muted)}
@@ -619,7 +619,9 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .ex-word{display:inline;margin:0;padding:0;min-width:0;min-height:0;border:0;border-radius:3px;background:none;box-shadow:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:inherit;text-transform:none;cursor:pointer}
 .ex-word:focus-visible{outline:2px solid var(--primary);outline-offset:1px}
 /* Flip: the meaning of a sentence */
-.v2-meaning-balloon{position:fixed;z-index:5;box-sizing:border-box;max-width:min(92vw,420px);padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:var(--font-sm);line-height:1.4;text-align:center;pointer-events:none}
+.v2-meaning-balloon.gone{opacity:0;animation:none}
+@keyframes v2-fade-in{from{opacity:0}to{opacity:1}}
+.v2-meaning-balloon{animation:v2-fade-in .25s ease;transition:opacity .25s ease;position:fixed;z-index:700;box-sizing:border-box;max-width:min(92vw,420px);padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:var(--card-bg);color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.3);font-size:var(--font-sm);line-height:1.4;text-align:center;pointer-events:none}
 /* word cards: sound and open/close are faint until the card is pointed at, focused or open; no ring around the speaker */
 body.v2 .main-word-card>.v2-speak-corner{border-color:transparent;background:transparent}
 body.v2 .main-word-card>.v2-speak-corner[aria-pressed="true"]{background:var(--primary)}
@@ -629,8 +631,12 @@ body.v2 .main-word-card:not(.open):not(:hover):not(:focus-within) .main-card-che
 #wordsLinkRow,#wordsPanelHead{display:none}
 body.v2 #wordsLinkRow{display:flex;justify-content:flex-end;padding:2px 4px 6px}
 body.v2 #wordsLinkRow.history-empty-hidden{display:none}
-#allWordsLink{margin:0;padding:4px 2px;border:0;background:none;box-shadow:none;color:var(--primary);font:inherit;font-size:var(--font-sm);font-weight:700;cursor:pointer}
-#allWordsLink:hover{text-decoration:underline}
+body.v2:has(#contentArea .card-group-row) #wordsLinkRow{display:none}
+.card-group-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.card-group-row>.card-group-label{flex:1;min-width:0}
+body:not(.v2) .card-group-row>.all-words-link{display:none}
+.all-words-link{flex:none;margin:0;padding:4px 2px;border:0;background:none;box-shadow:none;color:var(--primary);font:inherit;font-size:var(--font-sm);font-weight:700;cursor:pointer}
+.all-words-link:hover{text-decoration:underline}
 body.v2 #historyPanel:not(.words-open){display:none!important}
 body.v2 #historyPanel.words-open{position:fixed!important;inset:0;z-index:600!important;box-sizing:border-box;margin:0!important;padding:0 max(12px,calc((100vw - 760px)/2)) env(safe-area-inset-bottom,0px);overflow-y:auto!important;overscroll-behavior:contain;background:var(--bg);border:0!important}
 body.v2 #historyPanel.words-open #wordsPanelHead{display:flex;flex:none;align-items:center;justify-content:space-between;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 8px}
@@ -641,3 +647,5 @@ body.words-panel-open .container{isolation:auto!important}      /* or the app ba
 /* a long word type must not run under the speaker */
 body.v2 .main-word-card.v2-has-speak .main-word-toggle .word-header{padding-right:48px!important}
 @media(max-width:520px){body.v2 #historyPanel.words-open .history-toolbar{grid-template-columns:1fr 1fr!important}body.v2 #historyPanel.words-open .history-toolbar>input{grid-column:1/-1;width:100%}body.v2 #historyPanel.words-open .history-toolbar>.ui-dropdown{grid-row:2}}
+/* Flip: the three dots barely tint the card */
+.flip-panel>.v2-flip-more{background:color-mix(in srgb,var(--card-bg) 18%,transparent);border-color:color-mix(in srgb,var(--border) 45%,transparent)}
