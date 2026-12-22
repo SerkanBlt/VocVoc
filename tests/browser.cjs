@@ -2257,7 +2257,7 @@ async function main(){
   });
   const order=()=>page.evaluate(()=>[...document.querySelectorAll('#contentArea .main-word-card .word-title')].map(node=>node.textContent.trim()).filter(word=>/^w\d+$/.test(word)));
   // the labels and the words under each of them, in the order of the page
-  const lists=()=>page.evaluate(()=>{const out=[];for(const node of document.querySelectorAll('#contentArea > *')){
+  const lists=()=>page.evaluate(()=>{const out=[];for(const child of document.querySelectorAll('#contentArea > *')){const node=child.classList.contains('card-group-row')?child.firstElementChild:child;   // the first heading shares its row with the All words link
    if(node.classList.contains('card-group-label'))out.push({group:node.dataset.cardGroup,label:node.textContent.trim(),role:node.getAttribute('role'),words:[]});
    else{const title=node.querySelector('.word-title');if(title&&out.length)out[out.length-1].words.push(title.textContent.trim());}}
    return out;});

@@ -30,18 +30,20 @@
     chat(p) {
       const { level, target, native } = common(p);
       const list = words(p.words);
+      const topic = clip(p.topic, 80).replace(/\s+/g, ' ').trim();
+      const about = topic ? ` The conversation is about this topic: ${JSON.stringify(topic)}.` : '';
       const turns = (Array.isArray(p.history) ? p.history : []).slice(-24).map(m => ({ role: m.role === 'assistant' ? 'assistant' : 'user', content: clip(m.text, 600) }));
       if (p.mode === 'end') {
         return {
           model: MODEL_SMART, max: 8000, effort: 'medium',
-          system: `You are a ${target} tutor evaluating a spoken practice conversation with a ${level} learner whose first language is ${native}. Target words: ${list.join(', ')}.
+          system: `You are a ${target} tutor evaluating a spoken practice conversation with a ${level} learner whose first language is ${native}. Target words: ${list.join(', ')}.${about}
   Reply with ONE JSON object only: {"summary": string (2-3 sentences in ${native}), "score": integer 0-100, "strengths": [string in ${native}], "mistakes": [{"said": string, "better": string, "note": string in ${native}, "word": string or ""}], "wordsUsed": [string], "wordsMissed": [string], "advice": string in ${native}}. List at most 8 real mistakes taken from the learner's lines. "said" is copied from the learner. Do not invent mistakes.`,
           messages: [{ role: 'user', content: 'Conversation:\n' + turns.map(m => (m.role === 'user' ? 'Learner: ' : 'Tutor: ') + m.content).join('\n') }],
         };
       }
       return {
         model: MODEL_FAST, max: 2000, effort: 'low',
-        system: `You are a friendly ${target} conversation partner for a ${level} learner whose first language is ${native}. Keep to ${level} vocabulary and grammar. Your reply is read aloud: 1-3 short sentences in ${target}, no markdown, no emojis. Steer the talk so the learner needs these words: ${list.join(', ')}. Ask one question at the end. Do not correct the learner during the talk.
+        system: `You are a friendly ${target} conversation partner for a ${level} learner whose first language is ${native}. Keep to ${level} vocabulary and grammar. Your reply is read aloud: 1-3 short sentences in ${target}, no markdown, no emojis. Steer the talk so the learner needs these words: ${list.join(', ')}.${about} Ask one question at the end. Do not correct the learner during the talk.
   Reply with ONE JSON object only: {"reply": string}.`,
         messages: closing(opening(turns)),
       };

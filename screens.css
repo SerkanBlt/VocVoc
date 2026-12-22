@@ -649,3 +649,9 @@ body.v2 .main-word-card.v2-has-speak .main-word-toggle .word-header{padding-righ
 @media(max-width:520px){body.v2 #historyPanel.words-open .history-toolbar{grid-template-columns:1fr 1fr!important}body.v2 #historyPanel.words-open .history-toolbar>input{grid-column:1/-1;width:100%}body.v2 #historyPanel.words-open .history-toolbar>.ui-dropdown{grid-row:2}}
 /* Flip: the three dots barely tint the card */
 .flip-panel>.v2-flip-more{background:color-mix(in srgb,var(--card-bg) 18%,transparent);border-color:color-mix(in srgb,var(--border) 45%,transparent)}
+/* chat room: what is chosen before the talk begins */
+.v2-ai-setup-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 10px}
+.v2-ai-setup-row>label{display:flex;flex:1 1 140px;flex-direction:column;gap:4px;min-width:0}
+.v2-ai-setup>.ui-input{width:100%;box-sizing:border-box;margin:0 0 10px}
+.v2-ai-controls[hidden],.v2-ai-setup>.ui-input[hidden]{display:none}
+.v2-actions>.ui-button[hidden]{display:none!important}
