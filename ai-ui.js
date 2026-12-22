@@ -19,6 +19,8 @@
       sentenceFor:'Şu kelimeyle bir cümle yaz:',sentencePh:'Cümleni yaz…',check:'Kontrol et',nextWord:'Başka kelime',perfect:'Cümlen doğru görünüyor.',betterHint:'Daha iyisi — düzeltmek için dokun',applied:'Cümle düzeltildi.',
       checking:'Kontrol ediliyor…',
       errUnavailable:'Yapay zekâ özellikleri için Ayarlar’a kendi API anahtarını (Anthropic veya Google Gemini) gir.',errKey:'API anahtarı kabul edilmedi. Ayarlar’dan kontrol et.',errCredit:'Anthropic hesabında kredi kalmadı. console.anthropic.com → Plans & Billing’den kredi yükle ya da Ayarlar’da Google Gemini’ye geç.',keyProvider:'Sağlayıcı',provAnthropic:'Anthropic (Claude)',provGemini:'Google Gemini (ücretsiz katman)',keyHintGemini:'Yapay zekâ özellikleri kendi Google Gemini API anahtarınla çalışır (aistudio.google.com → Get API key). Ücretsiz katmanda günlük ve dakikalık kullanım sınırları vardır ve Google, ücretsiz katmanda gönderilen metinleri ürünlerini geliştirmek için kullanabilir. Anahtar yalnızca bu tarayıcıda saklanır, yedeğe girmez; istekler doğrudan Google’a gider.',keyPhGemini:'AIza…',errRefused:'Model bu isteği yanıtlamadı.',goSettings:'Ayarlara git',keyTitle:'Yapay zekâ anahtarı',keyHint:'Yapay zekâ özellikleri kendi Anthropic API anahtarınla çalışır (console.anthropic.com). Anahtar yalnızca bu tarayıcıda saklanır, yedeğe girmez; istekler doğrudan Anthropic’e gider ve ücreti senin hesabına yazılır. Anthropic Console’da bu anahtar için bir harcama limiti koymanı öneririz.',keyPh:'sk-ant-…',keySave:'Kaydet',keyTest:'Dene',keyRemove:'Sil',keySaved:'Anahtar kaydedildi.',keyRemoved:'Anahtar silindi.',keyTesting:'Deneniyor…',keyOk:'Anahtar çalışıyor.',keyNone:'Kayıtlı anahtar yok.',keyStored:'Kayıtlı anahtar: {k}',keyOdd:'Bu bir Anthropic anahtarına benzemiyor (sk-ant- ile başlar); yine de kaydedildi.',errOffline:'Bağlantı yok ya da servis yanıt vermedi.',errBusy:'Yapay zekâ servisi şu an çok yoğun ya da kullanım sınırına ulaşıldı. Biraz sonra tekrar dene.',errTimeout:'Servis zaman aşımına uğradı.',errBad:'Servis beklenmeyen bir yanıt verdi.',
+      addWords:'Kelime ekle',removeWord:'Çıkar: {w}',storyCount:'{n}/{max} kelime',storyMin:'Hikâye için en az {min} kelime seç.',storyMax:'En fazla {max} kelime seçebilirsin.',
+      pickTitle:'Kelime seç',pickSearch:'Listemde ara…',statusAll:'Tümü',statusActive:'Aktif',statusMemorized:'Ezberlenen',sortRecent:'Son eklenen',sortTag:'Etiket',sortGroup:'Tür',noTag:'Etiketsiz',noMatch:'Aramaya uyan kelime yok.',done:'Tamam',cancel:'Vazgeç',close:'Kapat',statusFilter:'Durum',sortBy:'Sıralama',
       retry:'Tekrar dene',back:'Geri'
     },
     en:{
@@ -37,6 +39,8 @@
       sentenceFor:'Write a sentence with:',sentencePh:'Write your sentence…',check:'Check',nextWord:'Another word',perfect:'Your sentence looks right.',betterHint:'Better — tap to apply',applied:'Sentence corrected.',
       checking:'Checking…',
       errUnavailable:'To use the AI features, enter your own API key (Anthropic or Google Gemini) in Settings.',errKey:'The API key was not accepted. Check it in Settings.',errCredit:'The Anthropic account has no credit left. Add credit at console.anthropic.com → Plans & Billing, or switch to Google Gemini in Settings.',keyProvider:'Provider',provAnthropic:'Anthropic (Claude)',provGemini:'Google Gemini (free tier)',keyHintGemini:'The AI features run on your own Google Gemini API key (aistudio.google.com → Get API key). The free tier has daily and per-minute limits, and Google may use what is sent on the free tier to improve its products. The key is kept only in this browser and never goes into a backup; requests go straight to Google.',keyPhGemini:'AIza…',errRefused:'The model did not answer this request.',goSettings:'Open Settings',keyTitle:'AI key',keyHint:'The AI features run on your own Anthropic API key (console.anthropic.com). The key is kept only in this browser and never goes into a backup; requests go straight to Anthropic and are billed to your account. We suggest setting a spend limit for this key in the Anthropic Console.',keyPh:'sk-ant-…',keySave:'Save',keyTest:'Test',keyRemove:'Remove',keySaved:'Key saved.',keyRemoved:'Key removed.',keyTesting:'Testing…',keyOk:'The key works.',keyNone:'No key saved.',keyStored:'Saved key: {k}',keyOdd:'This does not look like an Anthropic key (they start with sk-ant-); it was saved anyway.',errOffline:'No connection, or the service did not answer.',errBusy:'The AI service is very busy right now, or a usage limit was reached. Try again in a little while.',errTimeout:'The service timed out.',errBad:'The service gave an unexpected answer.',
+      addWords:'Add words',removeWord:'Remove: {w}',storyCount:'{n}/{max} words',storyMin:'Choose at least {min} words for a story.',storyMax:'You can choose at most {max} words.',
+      pickTitle:'Choose words',pickSearch:'Search my list…',statusAll:'All',statusActive:'Active',statusMemorized:'Memorized',sortRecent:'Recently added',sortTag:'Tag',sortGroup:'Kind of word',noTag:'No tag',noMatch:'No word matches.',done:'Done',cancel:'Cancel',close:'Close',statusFilter:'Status',sortBy:'Sort',
       retry:'Try again',back:'Back'
     }
   };
@@ -185,20 +189,109 @@
     return view;
   }
 
+  /* ---------- the word picker of the story ---------- */
+  // The search, the filters and the list of the Words page, as a panel where words are ticked. It works on a copy: only "Done" hands the choice back.
+  const STORY_MIN=3,STORY_MAX=20,STORY_DEFAULT=10;
+  const listEntries=()=>VocVocData.getProgressEntries().filter(entry=>entry.status!=='archived')
+    .sort((a,b)=>String(b.firstSeenAt||'').localeCompare(String(a.firstSeenAt||'')));              // the last one added first
+  function wordPicker(chosen,onDone){
+    const h=kit.h,entries=listEntries(),picked=new Set(chosen),closed=new Set(),opener=document.activeElement;
+    const memorized=new Set(entries.filter(entry=>entry.status==='memorized').map(entry=>entry.word));
+    const tagsOf=new Map(VocVocData.getWords().filter(record=>record.tags?.length).map(record=>[normalizeHistoryKey(record.word),record.tags]));
+    const tags=word=>tagsOf.get(normalizeHistoryKey(word))||[];
+    const count=h('span',{class:'v2-muted',role:'status','aria-live':'polite'}),note=h('p',{class:'v2-ai-status v2-ai-error',role:'alert',hidden:true});
+    const listBox=h('div',{class:'v2-ai-picker-list'});
+    const search=h('input',{type:'search',class:'ui-input',placeholder:t('pickSearch'),'aria-label':t('pickSearch'),autocomplete:'off',autocapitalize:'off',spellcheck:'false',oninput:()=>paint()});
+    function dropdown(id,name,options){
+      const label=h('span',{class:'ui-dropdown-label',text:options[0][1]}),value=h('input',{type:'hidden',value:options[0][0]});
+      const node=h('div',{class:'ui-dropdown',id},
+        h('button',{type:'button',class:'ui-dropdown-trigger','aria-expanded':'false','aria-label':name,onclick:()=>window.toggleUiDropdown(id)},label,h('span',{class:'ui-chevron','aria-hidden':'true'})),
+        h('div',{class:'ui-dropdown-menu'},options.map(([key,text],index)=>h('button',{type:'button',class:'ui-dropdown-option'+(index?'':' selected'),'data-value':key,onclick:()=>{window.selectUiDropdown(id,key,text);paint();}},text))),value);
+      return {node,value:()=>value.value};
+    }
+    const status=dropdown('aiPickStatus',t('statusFilter'),[['all',t('statusAll')],['active',t('statusActive')],['memorized',t('statusMemorized')]]);
+    const sort=dropdown('aiPickSort',t('sortBy'),[['recent',t('sortRecent')],['az','A–Z'],['za','Z–A'],['tag',t('sortTag')],['group',t('sortGroup')]]);
+    function chip(word){
+      const on=picked.has(word);
+      return h('button',{type:'button',class:'history-chip ui-pill'+(memorized.has(word)?' memorized':'')+(on?' is-selected':''),'aria-pressed':String(on),'data-word':word,onclick:()=>{
+        if(picked.has(word))picked.delete(word);
+        else if(picked.size>=STORY_MAX){note.textContent=fill(t('storyMax'),{max:STORY_MAX});note.hidden=false;return;}
+        else picked.add(word);
+        note.hidden=true;paint();
+        [...listBox.querySelectorAll('.history-chip')].find(node=>node.dataset.word===word)?.focus({preventScroll:true});
+      }},h('span',{lang:AI().context().target,text:word}),memorized.has(word)?' ✓':null);
+    }
+    // the same groups as the Words page: letters for A–Z and Z–A, tags, kinds of word
+    function grouped(words,mode,searching){
+      const collator=sortCollator(),groups=new Map();
+      const add=(key,label,word)=>{let group=groups.get(key);if(!group){group={key,label,words:[]};groups.set(key,group);}group.words.push(word);};
+      for(const word of words){
+        if(mode==='tag'){if(tags(word).length)for(const tag of tags(word))add(tag,'#'+tag,word);else add('',t('noTag'),word);}
+        else if(mode==='group'){const kind=historyTypeGroup(getHistoryWordData(word)?.type);add(kind,historyGroupLabel(kind),word);}
+        else{const letter=historyLetter(word);add(letter,letter,word);}
+      }
+      const all=[...groups.values()],last=group=>group.key===''||group.key==='#';
+      if(mode==='group')all.sort((a,b)=>HISTORY_TYPE_ORDER.indexOf(a.key)-HISTORY_TYPE_ORDER.indexOf(b.key));
+      else all.sort((a,b)=>last(a)-last(b)||(mode==='za'?-1:1)*collator.compare(a.key,b.key));
+      return all.flatMap(group=>{
+        const key=mode+':'+group.key,shut=!searching&&closed.has(key);
+        const head=h('div',{class:'history-group-head'},h('button',{type:'button',class:'history-group-btn','aria-expanded':String(!shut),onclick:()=>{if(closed.has(key))closed.delete(key);else closed.add(key);paint();}},
+          h('span',{class:'history-group-chevron','aria-hidden':'true',text:'⌄'}),h('span',{class:'history-group-name',text:group.label}),h('span',{class:'history-group-count',text:String(group.words.length)})));
+        return shut?[head]:[head,...group.words.map(chip)];
+      });
+    }
+    function paint(){
+      const raw=search.value.trim(),byTag=raw.startsWith('#'),q=looseText(byTag?raw.slice(1):raw),mode=sort.value(),state=status.value();
+      const words=entries.filter(entry=>state==='all'||entry.status===state).map(entry=>entry.word).filter(word=>{
+        if(!q&&!byTag)return true;
+        const hit=tags(word).map(looseText).some(tag=>byTag?tag.startsWith(q):tag.includes(q));
+        return byTag?hit:hit||looseText(word).includes(q);
+      });
+      if(mode==='az'||mode==='za'){const collator=sortCollator();words.sort((a,b)=>(mode==='za'?-1:1)*collator.compare(a,b));}
+      listBox.replaceChildren(...(!words.length?[h('p',{class:'v2-muted',text:t('noMatch')})]:mode==='recent'?words.map(chip):grouped(words,mode,!!raw)));
+      count.textContent=fill(t('storyCount'),{n:picked.size,max:STORY_MAX});
+    }
+    const overlay=h('div',{class:'word-popup-overlay open v2-ai-picker-overlay',role:'dialog','aria-modal':'true','aria-labelledby':'aiPickTitle',onclick:event=>{if(event.target===overlay)close();}});
+    const closeButton=h('button',{type:'button',class:'ui-panel-close','aria-label':t('close'),onclick:()=>close()},'×');
+    overlay.append(h('div',{class:'v2-ai-picker ui-panel'},
+      h('div',{class:'ui-panel-header'},h('h3',{class:'ui-panel-title',id:'aiPickTitle',text:t('pickTitle')}),closeButton),
+      h('div',{class:'v2-ai-picker-body ui-panel-body'},h('div',{class:'v2-ai-picker-toolbar'},search,status.node,sort.node),listBox,note,
+        h('div',{class:'ui-panel-actions'},count,h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>close()},t('cancel')),
+          h('button',{type:'button',class:'ui-button',onclick:()=>{close();onDone(entries.map(entry=>entry.word).filter(word=>picked.has(word)));}},t('done'))))));
+    const onKey=event=>{if(event.key!=='Escape')return;event.preventDefault();event.stopPropagation();if(overlay.querySelector('.ui-dropdown.open'))window.closeUiDropdowns();else close();};
+    function close(){
+      document.removeEventListener('keydown',onKey,true);overlay.remove();window.syncPopupScrollLock?.();
+      if(opener?.isConnected)opener.focus({preventScroll:true});
+    }
+    document.addEventListener('keydown',onKey,true);document.body.append(overlay);window.syncPopupScrollLock?.();
+    paint();closeButton.focus({preventScroll:true});
+    return close;
+  }
+
   /* ---------- story ---------- */
   function storyScreen(){
     const h=kit.h;
     if(!ensureWords())return kit.page(kit.heading(t('storyPage')),needWordsCard());
     const ctx=AI().context(),holder=h('div'),state=h('div',{role:'status','aria-live':'polite',hidden:true});
-    let reading=false;
+    let reading=false,busy=false,closePicker=null;
+    let selected=listEntries().slice(0,STORY_DEFAULT).map(entry=>entry.word);
+    const chips=h('div',{class:'v2-ai-story-words'}),count=h('p',{class:'v2-muted',role:'status','aria-live':'polite'});
+    function paintWords(){
+      chips.replaceChildren(...selected.map(word=>h('button',{type:'button',class:'history-chip ui-pill','aria-label':fill(t('removeWord'),{w:word}),onclick:()=>{selected=selected.filter(other=>other!==word);paintWords();}},
+        h('span',{lang:ctx.target,text:word}),h('span',{'aria-hidden':'true',text:'×'}))));
+      const few=selected.length<STORY_MIN;
+      count.textContent=fill(t('storyCount'),{n:selected.length,max:STORY_MAX})+(few?' · '+fill(t('storyMin'),{min:STORY_MIN}):'');
+      button.disabled=busy||few;
+    }
     async function make(){
-      stopSpeaking();holder.replaceChildren();status(state,t('thinking'));button.disabled=true;
+      if(selected.length<STORY_MIN)return;
+      stopSpeaking();holder.replaceChildren();status(state,t('thinking'));busy=true;button.disabled=true;
       try{
-        const story=await AI().call('story',ctx);
+        const story=await AI().call('story',{...ctx,words:selected});
         if(typeof story.text!=='string'||!story.text.trim())throw Object.assign(new Error('empty'),{aiCode:'bad'});
         status(state,'');holder.replaceChildren(storyView(story));button.textContent=t('newStory');
       }catch(error){showError(state,error,make);}
-      button.disabled=false;
+      busy=false;paintWords();
     }
     const button=h('button',{type:'button',class:'ui-button',onclick:make},t('makeStory'));
     function textNodes(text){                    // every word is a button that opens the app's own word window, where it can be added to the list
@@ -212,7 +305,6 @@
         if(reading){stopSpeaking();reading=false;listenBtn.textContent=t('listen');return;}
         reading=true;listenBtn.textContent=t('stopListen');speak(story.text.replace(/\n+/g,' '),{onend:()=>{reading=false;listenBtn.textContent=t('listen');}});
       }},t('listen'));
-      cleanup=()=>stopSpeaking();
       return h('div',{class:'v2-card'},h('h2',{text:String(story.title||'')}),textNodes(story.text),h('p',{class:'v2-muted',text:t('tapWord')}),
         h('div',{class:'v2-actions'},listenBtn,trBtn),tr,quizView(story));
     }
@@ -234,8 +326,10 @@
       }},t('checkAnswers'));
       return section(t('quiz'),blocks,check,result);
     }
-    cleanup=()=>stopSpeaking();
-    return kit.page(kit.heading(t('storyPage')),h('div',{class:'v2-card'},h('p',{class:'v2-muted',text:ctx.level+' · '+ctx.words.slice(0,8).join(' · ')}),h('div',{class:'v2-actions'},button)),state,holder);
+    const addButton=h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>{closePicker=wordPicker(selected,words=>{selected=words;paintWords();});}},t('addWords'));
+    cleanup=()=>{stopSpeaking();closePicker?.();};
+    paintWords();
+    return kit.page(kit.heading(t('storyPage')),h('div',{class:'v2-card'},h('p',{class:'v2-muted',text:ctx.level}),chips,count,h('div',{class:'v2-actions'},addButton,button)),state,holder);
   }
 
   /* ---------- sentence correction ---------- */

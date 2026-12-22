@@ -67,7 +67,7 @@
       const list = words(p.words);
       return {
         model: MODEL_SMART, max: 12000, effort: 'medium',
-        system: `You write short stories for language learners. Write a story of about 120-180 words in ${target} at CEFR level ${level} that uses as many of these words as is natural: ${list.join(', ')}. Then write 4 multiple-choice comprehension questions about it, in ${target}, with 3 options each.
+        system: `You write short stories for language learners. Write a story of about 120-180 words in ${target} at CEFR level ${level} that uses every one of these words at least once: ${list.join(', ')}. Then write 4 multiple-choice comprehension questions about it, in ${target}, with 3 options each.
   Reply with ONE JSON object only: {"title": string, "text": string (paragraphs separated by \\n\\n), "translation": string (the story in ${native}), "used": [string] (target words that appear, as given above), "quiz": [{"q": string, "options": [string, string, string], "answer": integer index of the right option}]}.`,
         messages: [{ role: 'user', content: 'Write the story.' }],
       };
