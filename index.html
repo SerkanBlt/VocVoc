@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.4">
+  <meta name="vocvoc-shell" content="1.45.5">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -3839,6 +3839,28 @@ function genderKinds(word,type=getHistoryWordData(word)?.type){       // [["f","
 }
 function genderMark(word,type){
   return genderKinds(word,type).map(([kind,name])=>`<span class="gender-dot gender-${kind}" role="img" lang="${esc(getAppLanguage())}" aria-label="${esc(name)}" title="${esc(name)}"></span>`).join("");
+}
+// The word as it is read aloud: a noun with its article, so that the gender is heard. French says le / la, but un / une where the article would be l' (which hides the gender);
+// a word of either gender is read both ways; the plural-only nouns of the word lists get the plural article. Anything else is read as it is written.
+const PLURAL_NOUNS={"fr":{"f":"pâtes|baskets|toilettes|vacances|lunettes|maths|chips|soldes|félicitations|recherches|urgences|ordures|funérailles|coordonnées|fiançailles|jumelles|munitions|menottes|condoléances|archives|fringues|obsèques|représailles|ténèbres|retrouvailles|mœurs|latrines|annales","m":"ciseaux|travaux|applaudissements|pleurs|alentours|antécédents|honoraires|dépens|décombres|agissements|pourparlers|abords|limbes|sévices|abois|gémeaux"},"de":{"p":"Eltern|Leute|Geschwister|Ferien|Großeltern|Lebensmittel|Möbel|Schulden|Medien|Unterlagen|Zinsen|Daten"},"es":{"f":"gafas|vacaciones|tijeras|urgencias|ganas|matemáticas","m":"deberes|correos|celos|labios"},"it":{"m":"genitori|soldi|pantaloni|spaghetti|occhiali|nonni|figli|saldi|contanti|spinaci|piselli|cereali|gradi|scacchi|calzini|ragazzi|bambini|auguri|ravioli|fondi|rinforzi","f":"elezioni|mutande|labbra|lacrime|chiacchiere|ferie|nozze|tagliatelle|risorse"}};
+const FRENCH_ASPIRATE_H=/^h(?:aie|aine|alle|all(?![a-zé])|amburger|anche|andicap|angar|areng|aricot|arpe|asard|âte|ausse|aut|auteur|être|éros|ibou|iérarchie|ockey|omard|onte|ouille|oux|ublot|ache)/;
+const SPANISH_EL_FEMININE=/^(?:agua|águila|ala|alba|alma|ama|ancla|área|arma|asa|asma|aula|ave|habla|hacha|hada|hambre)(?![\p{L}])/u;
+function spokenForm(text,type=getHistoryWordData(text)?.type){
+  const target=getTargetLanguageCode(),word=String(text||"").trim(),low=word.toLocaleLowerCase(target);
+  if(!["fr","de","es","it"].includes(target)||!/(?:^|\/)\s*(?:isim|noun)/.test(String(type||"")))return word;
+  if(/^(?:le |la |les |un |une |des |l['’]|der |die |das |el |los |las |il |lo |i |gli )/.test(low))return word;
+  for(const [kind,list] of Object.entries(PLURAL_NOUNS[target]))if(list.toLocaleLowerCase(target).split("|").includes(low))
+    return (target==="fr"?"les ":target==="de"?"die ":target==="es"?(kind==="f"?"las ":"los "):kind==="f"?"le ":/^(?:[aeiouàèéìòù]|z|s[^aeiou]|gn|ps)/.test(low)?"gli ":"i ")+word;
+  const inside=(String(type).match(/\(([^)]*)\)/g)||[]).join(" ");
+  const genders=[["m",/eril|masculine/],["f",/dişil|feminine/],["n",/nötr|neuter/]].filter(([,test])=>test.test(inside)).map(([g])=>g);
+  const article=g=>{
+    if(target==="de")return {m:"der ",f:"die ",n:"das "}[g];
+    if(target==="es")return g==="m"||SPANISH_EL_FEMININE.test(low)?"el ":"la ";
+    if(target==="it"){if(/^[aeiouàèéìòù]/.test(low)&&!/^i[aeou]/.test(low))return "l'";if(g==="f")return "la ";return /^(?:z|s[^aeiou]|gn|ps|pn|x|y|i[aeou])/.test(low)?"lo ":"il ";}
+    const elides=/^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouéè])|h)/.test(low)&&!FRENCH_ASPIRATE_H.test(low);
+    return elides?(g==="f"?"une ":"un "):(g==="f"?"la ":"le ");
+  };
+  return genders.length?genders.map(g=>article(g)+word).join(", "):word;
 }
 function announceStatus(key){window.announce?.(t(key));}
 function encodeDomText(value){

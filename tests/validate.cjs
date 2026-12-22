@@ -793,3 +793,19 @@ describe('Gender circles',()=>{
     assert.equal(mark('tr')('maison').replace(/<[^>]*>/g,''),'');
   });
 });
+
+describe('Nouns read with their article',()=>{
+  const source=html.slice(html.indexOf('const PLURAL_NOUNS='),html.indexOf('\n}',html.indexOf('function spokenForm('))+2);
+  const read_=target=>new Function('getTargetLanguageCode','getHistoryWordData',source+';return spokenForm;')(()=>target,()=>null);
+  const check=(target,rows)=>{const say=read_(target);for(const [word,type,want] of rows)assert.equal(say(word,type),want,target+' '+word);};
+  it('French: le / la, un / une where it would be l\', both genders, plural-only nouns',()=>{
+    check('fr',[['père','isim (eril)','le père'],['maison','noun (feminine)','la maison'],['école','isim (dişil)','une école'],['hôtel','isim (eril)','un hôtel'],['héros','isim (eril)','le héros'],['yaourt','isim (eril)','le yaourt'],
+      ['enfant','isim (eril/dişil)','un enfant, une enfant'],['vacances','isim (dişil)','les vacances'],['parler','fiil','parler'],['Ma maison est grande.',undefined,'Ma maison est grande.']]);
+  });
+  it('German, Spanish and Italian; other languages are read as written',()=>{
+    check('de',[['Mann','isim (eril)','der Mann'],['Frau','isim (dişil)','die Frau'],['Haus','noun (neuter)','das Haus'],['Eltern','isim','die Eltern']]);
+    check('es',[['libro','isim (eril)','el libro'],['casa','isim (dişil)','la casa'],['agua','isim (dişil)','el agua'],['gafas','isim (dişil)','las gafas']]);
+    check('it',[['libro','isim (eril)','il libro'],['zaino','isim (eril)','lo zaino'],['amico','isim (eril)',"l'amico"],['casa','isim (dişil)','la casa'],['occhiali','isim (eril)','gli occhiali']]);
+    check('en',[['house','isim','house']]);
+  });
+});
