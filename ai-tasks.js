@@ -67,7 +67,7 @@
       const list = words(p.words);
       return {
         model: MODEL_SMART, max: 12000, effort: 'medium',
-        system: `You write short stories for language learners. Write a story of about 120-180 words in ${target} at CEFR level ${level} that uses every one of these words at least once: ${list.join(', ')}. Then write 4 multiple-choice comprehension questions about it, in ${target}, with 3 options each.
+        system: `You write short stories for language learners. Write a story of about 120-180 words in ${target} at CEFR level ${level} that uses every one of these words at least once: ${list.join(', ')}. In "text" only, wrap every occurrence of those words, in whatever form it takes there, in **double asterisks**. Then write 4 multiple-choice comprehension questions about it, in ${target}, with 3 options each.
   Reply with ONE JSON object only: {"title": string, "text": string (paragraphs separated by \\n\\n), "translation": string (the story in ${native}), "used": [string] (target words that appear, as given above), "quiz": [{"q": string, "options": [string, string, string], "answer": integer index of the right option}]}.`,
         messages: [{ role: 'user', content: 'Write the story.' }],
       };
@@ -89,7 +89,7 @@
       : { reply: 'Bonjour ! Comment vas-tu aujourd’hui ?' }),
     spell: p => ({ ok: false, correct: clip(p.word, 60).replace(/e$/, 'é') }),
     improve: p => ({ ok: false, better: clip(p.sentence, 300).replace(/\s+/g, ' ').trim() + ' (mock)', mistakes: [{ said: clip(p.sentence, 40), better: 'mock', note: 'Örnek düzeltme.' }] }),
-    story: p => ({ title: 'Une petite histoire', text: 'Marie va au marché. Elle achète du pain.\n\nPuis elle rentre à la maison.', translation: 'Marie pazara gider. Ekmek alır.\n\nSonra eve döner.', used: words(p.words).slice(0, 2), quiz: [{ q: 'Où va Marie ?', options: ['Au marché', 'À l’école', 'Au cinéma'], answer: 0 }, { q: 'Que fait-elle à la fin ?', options: ['Elle dort', 'Elle rentre', 'Elle chante'], answer: 1 }] }),
+    story: p => ({ title: 'Une petite histoire', text: 'Marie va au **marché**. Elle achète du **pain**.\n\nPuis elle rentre à la maison.', translation: 'Marie pazara gider. Ekmek alır.\n\nSonra eve döner.', used: words(p.words).slice(0, 2), quiz: [{ q: 'Où va Marie ?', options: ['Au marché', 'À l’école', 'Au cinéma'], answer: 0 }, { q: 'Que fait-elle à la fin ?', options: ['Elle dort', 'Elle rentre', 'Elle chante'], answer: 1 }] }),
     analyze: () => ({ summary: 'Edat birleşmelerinde tekrar eden hatalar var.', patterns: [{ title: 'à + le = au', explanation: 'Eril isimlerin önünde "à le" yazılmaz.', examples: [{ said: 'à le marché', better: 'au marché' }] }], tips: ['Her gün 5 cümle yaz.'], focusWords: ['marché'] }),
   };
 

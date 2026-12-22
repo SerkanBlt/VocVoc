@@ -287,25 +287,30 @@
       if(selected.length<STORY_MIN)return;
       stopSpeaking();holder.replaceChildren();status(state,t('thinking'));busy=true;button.disabled=true;
       try{
-        const story=await AI().call('story',{...ctx,words:selected});
+        const used=[...selected],story=await AI().call('story',{...ctx,words:used});
         if(typeof story.text!=='string'||!story.text.trim())throw Object.assign(new Error('empty'),{aiCode:'bad'});
-        status(state,'');holder.replaceChildren(storyView(story));button.textContent=t('newStory');
+        status(state,'');holder.replaceChildren(storyView(story,used));button.textContent=t('newStory');
       }catch(error){showError(state,error,make);}
       busy=false;paintWords();
     }
     const button=h('button',{type:'button',class:'ui-button',onclick:make},t('makeStory'));
-    function textNodes(text){                    // every word is a button that opens the app's own word window, where it can be added to the list
-      return text.split(/\n{2,}/).map(par=>h('p',{lang:ctx.target,class:'v2-ai-par'},par.split(/([\p{L}\p{M}'’-]+)/u).map(part=>/^[\p{L}\p{M}'’-]+$/u.test(part)
-        ?h('button',{type:'button',class:'v2-ai-word',onclick:()=>window.openRelatedWordPopup?.(part.replace(/^['’-]+|['’-]+$/g,'').toLocaleLowerCase(ctx.target))},part):part)));
+    function textNodes(text,words){               // the words of the story are bold: the ones the model marked with **, and exact matches of single words                    // every word is a button that opens the app's own word window, where it can be added to the list
+      const fold=word=>word.replace(/^['’-]+|['’-]+$/g,'').toLocaleLowerCase(ctx.target),wanted=new Set(words.map(fold));
+      const pieces=(part,marked)=>part.split(/([\p{L}\p{M}'’-]+)/u).map(piece=>{
+        if(!/^[\p{L}\p{M}'’-]+$/u.test(piece))return piece;
+        const word=h('button',{type:'button',class:'v2-ai-word',onclick:()=>window.openRelatedWordPopup?.(fold(piece))},piece);
+        return marked||wanted.has(fold(piece))?h('strong',{},word):word;
+      });
+      return text.split(/\n{2,}/).map(par=>h('p',{lang:ctx.target,class:'v2-ai-par'},par.split('**').map((part,index)=>pieces(part,index%2===1))));
     }
-    function storyView(story){
+    function storyView(story,words){
       let showTr=false;const tr=h('div',{class:'v2-ai-translation',hidden:true},String(story.translation||'').split(/\n{2,}/).map(p=>h('p',{text:p})));
       const trBtn=h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>{showTr=!showTr;tr.hidden=!showTr;trBtn.textContent=t(showTr?'hideTranslation':'showTranslation');}},t('showTranslation'));
       const listenBtn=h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>{
         if(reading){stopSpeaking();reading=false;listenBtn.textContent=t('listen');return;}
-        reading=true;listenBtn.textContent=t('stopListen');speak(story.text.replace(/\n+/g,' '),{onend:()=>{reading=false;listenBtn.textContent=t('listen');}});
+        reading=true;listenBtn.textContent=t('stopListen');speak(story.text.replace(/\*\*/g,'').replace(/\n+/g,' '),{onend:()=>{reading=false;listenBtn.textContent=t('listen');}});
       }},t('listen'));
-      return h('div',{class:'v2-card'},h('h2',{text:String(story.title||'')}),textNodes(story.text),h('p',{class:'v2-muted',text:t('tapWord')}),
+      return h('div',{class:'v2-card'},h('h2',{text:String(story.title||'')}),textNodes(story.text,words),h('p',{class:'v2-muted',text:t('tapWord')}),
         h('div',{class:'v2-actions'},listenBtn,trBtn),tr,quizView(story));
     }
     function quizView(story){
