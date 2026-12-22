@@ -76,7 +76,7 @@ async function main(){
  // Update is waiting until explicit user action; setting panel blocks update reload.
  await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await ready();await page.waitForFunction(()=>!!navigator.serviceWorker.controller);serveNext=true;await page.waitForFunction(()=>!!pwaRegistration);await page.evaluate(()=>pwaRegistration.update());await page.waitForFunction(()=>!!pwaRegistration.waiting);await page.waitForSelector('#pwaUpdate');assert.equal(await page.title(),'VocVoc');await page.evaluate(()=>openModal());await page.locator('#pwaUpdate .ui-button').click();assert.equal(await page.title(),'VocVoc');await page.evaluate(()=>closeModal());const updateWords=await page.evaluate(()=>Object.keys(VocVocData.getDb().words).length);await Promise.all([page.waitForNavigation(),page.locator('#pwaUpdate .ui-button').click()]);await ready();assert.equal(await page.title(),'VocVoc update test');assert.equal(await page.evaluate(()=>Object.keys(VocVocData.getDb().words).length),updateWords);assert.equal(await page.evaluate(async v=>{const keys=await caches.keys();return keys.some(k=>k.endsWith('-'+v.next))&&!keys.some(k=>k.endsWith('-'+v.cur));},{next:nextVersion,cur:shellVersion}),true);record('waiting update / busy protection / user refresh / obsolete cache cleanup');
  await context.setOffline(true);await page.reload();await ready();assert.equal(await page.title(),'VocVoc update test');record('new version offline reload');await context.setOffline(false);
- // Language reset is one atomic commit, preserving the configured pair across reload. (The settings list offers only Türkçe -> Français now; the data layer still changes any pair.)
+ // Language reset is one atomic commit, preserving the configured pair across reload. (The settings list offers only the pairs that have words; the data layer changes any pair.)
  await page.evaluate(()=>VocVocData.changeLanguage({targetLanguage:'de'}));await page.reload();await ready();assert.equal(await page.evaluate(()=>VocVocData.getSettings().targetLanguage),'de');assert.equal(await page.evaluate(()=>Object.keys(VocVocData.getDb().words).length),0);record('language change + reset + reload atomic');
  // Audit P0: interface language is independent of word data, destructive resets keep a recovery copy.
  {
@@ -110,24 +110,29 @@ async function main(){
 
  }
  await context.close();serveNext=false;
- // Languages: Türkçe (original) and Français (learning) are the defaults and the only ones that can be chosen for now; the others are listed with a "Yakında" tag and cannot be picked
+ // Languages: Türkçe (original) and Français (learning) are the defaults. A language can be chosen only when it makes a pair with a word database (OPEN_PAIRS); the others are listed with a "Yakında" tag
  {
   context=await browser.newContext();page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await ready();
-  assert.deepEqual(await page.evaluate(()=>[VocVocData.getSettings().nativeLanguage,VocVocData.getSettings().targetLanguage,document.getElementById('nativeLanguageSelect').value,document.getElementById('targetLanguageSelect').value]),['tr','fr','tr','fr']);
+  const pair=()=>page.evaluate(()=>[VocVocData.getSettings().nativeLanguage,VocVocData.getSettings().targetLanguage,document.getElementById('nativeLanguageSelect').value,document.getElementById('targetLanguageSelect').value]);
+  assert.deepEqual(await pair(),['tr','fr','tr','fr']);
   const options=id=>page.evaluate(i=>Object.fromEntries([...document.querySelectorAll('#'+i+' .ui-dropdown-option')].map(o=>[o.dataset.value,[o.disabled,o.getAttribute('aria-disabled'),o.dataset.lock||'']])),id);
-  const closed=[true,'true','Yakında'];
-  assert.deepEqual(await options('nativeLanguageDropdown'),{tr:[false,null,''],en:closed,fr:closed,de:closed,es:closed,it:closed});
-  assert.deepEqual(await options('targetLanguageDropdown'),{fr:[false,null,''],en:closed,de:closed,es:closed,it:closed,tr:closed});
+  const open=[false,null,''],closed=[true,'true','Yakında'];
+  assert.deepEqual(await options('nativeLanguageDropdown'),{tr:open,en:open,fr:open,de:closed,es:closed,it:closed});   // fr: the two languages swap (Turkish for a French speaker)
+  assert.deepEqual(await options('targetLanguageDropdown'),{fr:open,en:open,de:open,es:open,it:open,tr:open});
   // asking for a closed language does nothing, even by calling the function; the confirmation dialog stays shut
-  await page.evaluate(()=>{requestLearningLanguageChange('targetLanguageDropdown','targetLanguage','de','Deutsch');requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','en','English');});
+  await page.evaluate(()=>requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','de','Deutsch'));
   assert.equal(await page.evaluate(()=>getComputedStyle(document.getElementById('languageChangeOverlay')).display),'none');
-  assert.deepEqual(await page.evaluate(()=>[VocVocData.getSettings().nativeLanguage,VocVocData.getSettings().targetLanguage]),['tr','fr']);
+  assert.deepEqual(await pair(),['tr','fr','tr','fr']);
+  // an open one is chosen after the confirmation; the locks follow the new pair
   await page.evaluate(()=>openModal());await page.locator('#targetLanguageDropdown .ui-dropdown-trigger').click();
-  assert.equal(await page.locator('#targetLanguageDropdown .ui-dropdown-option[data-value="de"]').isDisabled(),true);
+  await page.locator('#targetLanguageDropdown .ui-dropdown-option[data-value="it"]').click();await page.locator('#languageChangeOverlay [onclick="confirmLearningLanguageChange()"]').click();
+  await page.waitForFunction(()=>VocVocData.getSettings().targetLanguage==='it'&&!pendingLearningLanguageChange);await page.evaluate(()=>VocVocData.flush());
+  assert.deepEqual(await pair(),['tr','it','tr','it']);
+  await page.waitForFunction(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="en"]').disabled);   // no Italian course for English speakers
   assert.equal(await page.locator('#appLanguageDropdown .ui-dropdown-option:not([disabled])').count(),6);   // the interface language is still free to choose
   await page.evaluate(()=>changeAppLanguage('en'));
-  assert.equal(await page.evaluate(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="en"]').dataset.lock),'Soon');
-  record('languages: Türkçe and Français are the defaults and the only choices; the others are listed with a "Yakında"/"Soon" tag, cannot be chosen, and the interface language stays free');
+  assert.equal(await page.evaluate(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="de"]').dataset.lock),'Soon');
+  record('languages: Türkçe and Français are the defaults; only pairs with a word database can be chosen, the others are listed with a "Yakında"/"Soon" tag, the locks follow the pair, and the interface language stays free');
   await context.close();
  }
  // Interrupted migration after copy retries verification instead of duplicating.
@@ -857,7 +862,7 @@ async function main(){
    const visible=el=>el.getClientRects().length>0&&getComputedStyle(el).visibility!=='hidden'&&!el.closest('[hidden],[inert]');
    const text=id=>document.getElementById(id)?.textContent||'';
    const nameOf=el=>{const by=el.getAttribute('aria-labelledby');if(by)return by.split(/\s+/).map(text).join(' ').trim();const label=el.getAttribute('aria-label');if(label&&label.trim())return label.trim();
-    if(el.labels&&el.labels.length)return [...el.labels].map(l=>l.textContent).join(' ').trim();if(/^(BUTTON|A|SUMMARY)$/.test(el.tagName))return (el.textContent||'').trim()||(el.getAttribute('title')||'').trim();return '';};
+    if(el.labels&&el.labels.length)return [...el.labels].map(l=>l.textContent).join(' ').trim();if(/^(BUTTON|A|SUMMARY)$/.test(el.tagName)||el.getAttribute('role')==='button')return (el.textContent||'').trim()||(el.getAttribute('title')||'').trim();return '';};
    return [...document.querySelectorAll('input:not([type=hidden]),select,textarea,button,summary,a[href],[role=button]')].filter(visible).filter(el=>!nameOf(el)).map(el=>el.outerHTML.slice(0,140));
   });
   // --- names: every visible control has an accessible name, in every main view
@@ -885,10 +890,7 @@ async function main(){
   assert.deepEqual(await dialogInfo('resetConfirmOverlay'),['dialog','true','İlerlemeyi Sıfırla']);assert.equal((await active()).id,'resetCancelBtn');
   await trapped('resetConfirmOverlay',12);await press('Escape');await waitShown('resetConfirmOverlay',false);
   assert.deepEqual([await shown('modalOverlay'),(await active()).id],[true,'resetProgressBtn']);
-  await page.locator('#nativeLanguageDropdown .ui-dropdown-trigger').focus();await press('Enter');await press('ArrowDown');await press('Enter'); // the other languages are closed: nothing can be chosen
-  assert.equal(await shown('languageChangeOverlay'),false);await page.evaluate(()=>closeUiDropdowns());
-  await page.locator('#nativeLanguageDropdown .ui-dropdown-trigger').focus();
-  await page.evaluate(()=>{pendingLearningLanguageChange={dropdownId:'nativeLanguageDropdown',field:'nativeLanguage',value:'en',label:'English',current:'tr'};document.getElementById('languageChangeOverlay').style.display='flex';});   // the dialog itself, shown by hand
+  await page.locator('#nativeLanguageDropdown .ui-dropdown-trigger').focus();await press('Enter');await press('ArrowDown');await press('Enter'); // the next open language: the confirmation dialog asks first
   await waitShown('languageChangeOverlay');assert.equal((await active()).id,'languageChangeCancelBtn');assert.match((await dialogInfo('languageChangeOverlay'))[2],/Dil seçimi/);
   await press('Escape');await waitShown('languageChangeOverlay',false);
   assert.deepEqual([await page.evaluate(()=>document.getElementById('nativeLanguageSelect').value),(await active()).cls.includes('ui-dropdown-trigger')],['tr',true]); // nothing changed
@@ -1186,10 +1188,10 @@ async function main(){
 
   // menu: the entries the tab bar had (Badges moved into Today), Settings last; Words is the existing home screen (search, word cards, the list), Today and the others are pages
   const entries=()=>page.evaluate(()=>[...document.querySelectorAll('.v2-nav-item')].map(item=>item.textContent+(item.getAttribute('aria-current')==='page'?'*':'')));
-  assert.deepEqual(await entries(),['Bugün*','Kelimeler','Çalış','İstatistik','Profil','Ayarlar']);
+  assert.deepEqual(await entries(),['Bugün*','Kelimeler','Çalış','Yapay Zeka','İstatistik','Profil','Ayarlar']);
   assert.equal(await page.evaluate(()=>document.querySelectorAll('.v2-tabs,.v2-tab,[data-route="badges"]').length),0);   // no bar at the bottom, no Badges page
   assert.deepEqual(await page.evaluate(()=>[document.querySelector('.container').classList.contains('v2-away'),document.getElementById('v2Screen').dataset.route,document.querySelector('#v2Screen h1').textContent]),[true,'today','Bugün']);   // Today is a page
-  for(const [entry,heading] of [['Çalış','Çalış'],['İstatistik','İstatistikler'],['Profil','Profil'],['Bugün','Bugün']]){
+  for(const [entry,heading] of [['Çalış','Çalış'],['Yapay Zeka','Yapay Zeka'],['İstatistik','İstatistikler'],['Profil','Profil'],['Bugün','Bugün']]){
    await goTo(page,entry);
    assert.equal(await page.locator('#v2Screen h1').textContent(),heading);
    assert.equal(await page.evaluate(()=>document.activeElement.tagName),'H1');                                       // focus moves to the new page's heading
@@ -1200,7 +1202,7 @@ async function main(){
   await goTo(page,'Kelimeler');                                                                          // the existing home screen takes over
   assert.deepEqual(await page.evaluate(()=>[document.getElementById('v2Screen').hidden,document.querySelector('.container').classList.contains('v2-away'),!!document.getElementById('searchInput').offsetParent,!!document.getElementById('historyPanel').offsetParent,document.querySelector('.v2-nav-item[aria-current="page"]').textContent]),[true,false,true,true,'Kelimeler']);
   await goTo(page,'Bugün');
-  record('new interface: the menu has the five pages and Settings, Words is the existing home screen, Today and the others are full pages, the heading takes focus, one entry is current');
+  record('new interface: the menu has the six pages and Settings, Words is the existing home screen, Today and the others are full pages, the heading takes focus, one entry is current');
 
   // Today: daily goal, ready-made words, the three counts and the last seven days under them; no greeting, streak label, shortcut row, word cards or list; the old study row steps aside
   const dash=()=>page.evaluate(()=>({goal:document.querySelector('.v2-goal-value')?.textContent,bar:document.querySelector('#v2Dashboard .v2-bar')?.getAttribute('aria-valuenow'),stats:[...document.querySelectorAll('.v2-stat strong')].map(node=>node.textContent),oldRow:getComputedStyle(document.querySelector('.study-actions')).display,
@@ -1250,7 +1252,7 @@ async function main(){
   await page.goBack();                                                                                   // Android back closes it
   assert.deepEqual(await page.evaluate(()=>[location.hash,!!flipSession,document.getElementById('flipOverlay').classList.contains('open')]),['#/study',false,false]);
   await page.locator('.v2-study-card',{hasText:'Flip'}).click();await page.waitForSelector('#flipOverlay.open [data-flip-face="front"]');
-  await page.locator('#flipOverlay [data-flip-face="front"] .word-popup-close').click();               // its own close button
+  await page.locator('#flipOverlay .flip-close').click();               // its own close button
   await page.waitForFunction(()=>location.hash==='#/study');
   assert.equal(await page.evaluate(()=>!!flipSession),false);
   await page.locator('.v2-study-card',{hasText:'Flip'}).click();await page.waitForSelector('#flipOverlay.open [data-flip-face="front"]');
@@ -1261,7 +1263,7 @@ async function main(){
   await goTo(page,'İstatistik');
   assert.equal(await page.locator('#v2Screen .v2-locked').count(),1);
   await page.getByRole('button',{name:"Premium'a geç"}).click();assert.equal(await page.locator('#v2Screen h1').textContent(),'Premium');
-  assert.match(await page.locator('#v2Screen').textContent(),/Her seviyede ilk 40 kelimeden sonrası, 10 bine yakın kelime deposu/);assert.doesNotMatch(await page.locator('#v2Screen').textContent(),/cümle kurma/,'the sentence line is gone from the Premium card');assert.doesNotMatch(await page.locator('#v2Screen').textContent(),/API|yapay zek/i,'Premium is no longer about a key or an AI');
+  assert.match(await page.locator('#v2Screen').textContent(),/Her seviyede ilk 40 kelimeden sonrası, 10 bine yakın kelime deposu/);assert.doesNotMatch(await page.locator('#v2Screen').textContent(),/cümle kurma/,'the sentence line is gone from the Premium card');assert.doesNotMatch((await page.evaluate(()=>[...document.querySelectorAll('#v2Screen .v2-plan')].filter(card=>['Free','Premium'].includes(card.querySelector('.v2-plan-name').textContent)).map(card=>card.textContent))).join(' '),/API|yapay zek/i,'Free and Premium are not about a key or an AI');
   // a card for each plan: Free 0 USD a month; Premium 1.99 USD a month or 19.90 USD a year (two months free), switched with Monthly / Yearly
   const plans=()=>page.evaluate(()=>[...document.querySelectorAll('#v2Screen .v2-plan')].map(card=>({name:card.querySelector('.v2-plan-name').textContent,amount:card.querySelector('.v2-plan-amount').textContent,unit:card.querySelector('.v2-plan-unit').textContent,current:!!card.querySelector('.v2-chip:not(.v2-chip-soon)'),ribbon:card.querySelector('.v2-plan-ribbon')?.textContent||'',items:card.querySelectorAll('.v2-feature-list li').length,sub:card.querySelector('.v2-plan-sub')?.textContent||''})));
   assert.deepEqual((await plans()).map(({name,amount,unit,current,ribbon,items})=>({name,amount,unit,current,ribbon,items})),[
@@ -1625,8 +1627,8 @@ async function main(){
    const slide=await p.evaluate(async()=>{const panel=document.querySelector('.v2-drawer-panel');document.querySelector('.v2-menu-btn').click();await new Promise(resolve=>requestAnimationFrame(resolve));const early=panel.getBoundingClientRect().left;await new Promise(resolve=>setTimeout(resolve,600));return {early:Math.round(early),late:Math.round(panel.getBoundingClientRect().left)};});
    assert(slide.early<-20&&slide.late===0,'the menu slides in: '+JSON.stringify(slide));
    assert.deepEqual(await p.evaluate(()=>{const drawer=document.getElementById('v2Drawer');return [drawer.inert,document.querySelector('.container').inert,document.getElementById('v2Screen').inert,document.querySelector('.v2-appbar').inert,document.querySelector('.v2-menu-btn').getAttribute('aria-expanded'),document.activeElement.textContent,drawer.getAttribute('aria-modal')];}),[false,true,true,true,'true','Bugün','true']);
-   // Settings is the last entry, at the very bottom, away from the five pages
-   assert.deepEqual(await p.evaluate(()=>{const items=[...document.querySelectorAll('.v2-nav-item')],last=items[items.length-1].getBoundingClientRect(),previous=items[items.length-2].getBoundingClientRect(),panel=document.querySelector('.v2-drawer-panel').getBoundingClientRect();return {settings:items[items.length-1].classList.contains('v2-nav-settings'),text:items[items.length-1].textContent,apart:last.top>previous.bottom+100,atBottom:panel.bottom-last.bottom<24,entries:items.length};}),{settings:true,text:'Ayarlar',apart:true,atBottom:true,entries:6});
+   // Settings is the last entry, at the very bottom, away from the six pages
+   assert.deepEqual(await p.evaluate(()=>{const items=[...document.querySelectorAll('.v2-nav-item')],last=items[items.length-1].getBoundingClientRect(),previous=items[items.length-2].getBoundingClientRect(),panel=document.querySelector('.v2-drawer-panel').getBoundingClientRect();return {settings:items[items.length-1].classList.contains('v2-nav-settings'),text:items[items.length-1].textContent,apart:last.top>previous.bottom+100,atBottom:panel.bottom-last.bottom<24,entries:items.length};}),{settings:true,text:'Ayarlar',apart:true,atBottom:true,entries:7});
    // Escape and the dimmed page close it; the focus goes back to the button and the page is reachable again
    await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.getElementById('v2Drawer').classList.contains('v2-open'));
    assert.deepEqual(await p.evaluate(()=>[document.activeElement.className,document.querySelector('.container').inert,document.getElementById('v2Screen').inert,document.querySelector('.v2-appbar').inert,document.getElementById('v2Drawer').inert]),['v2-menu-btn',false,false,false,true]);
@@ -1636,7 +1638,7 @@ async function main(){
    await p.locator('.v2-menu-btn').click();await p.locator('.v2-nav-settings').click();
    await p.waitForSelector('#v2Screen[data-route="settings"] .settings-panel-body');
    assert.equal(await p.evaluate(()=>document.getElementById('v2Drawer').classList.contains('v2-open')),false);
-   assert.deepEqual(await p.evaluate(()=>[location.hash,document.querySelector('.v2-bar-title').textContent,document.querySelector('#v2Screen h1').textContent,document.querySelector('.v2-nav-settings').getAttribute('aria-current'),getComputedStyle(document.getElementById('modalOverlay')).display,document.querySelectorAll('#modalOverlay .settings-panel-body').length,document.querySelectorAll('#v2Screen .settings-panel-body > .settings-row').length,document.getElementById('v2Screen').dataset.route]),['#/settings','Ayarlar','Ayarlar','page','none',0,10,'settings']);
+   assert.deepEqual(await p.evaluate(()=>[location.hash,document.querySelector('.v2-bar-title').textContent,document.querySelector('#v2Screen h1').textContent,document.querySelector('.v2-nav-settings').getAttribute('aria-current'),getComputedStyle(document.getElementById('modalOverlay')).display,document.querySelectorAll('#modalOverlay .settings-panel-body').length,document.querySelectorAll('#v2Screen .settings-panel-body > .settings-row').length,document.getElementById('v2Screen').dataset.route]),['#/settings','Ayarlar','Ayarlar','page','none',0,15,'settings']);
    // the panels are the same as ever and work in the page: a choice is saved at once
    await p.locator('#themeDropdown .ui-dropdown-trigger').click();await p.locator('#themeDropdown .ui-dropdown-option[data-value="dark"]').click();
    await p.waitForFunction(()=>VocVocData.getSettings().theme==='dark');
@@ -1877,12 +1879,12 @@ async function main(){
   await c.addInitScript(()=>localStorage.setItem('VOCVOC_PROFILE',JSON.stringify({name:'Ayşe',email:'ayse@example.com'})));
   await p.goto(url+'?ui=v2');await ready(p);await p.waitForSelector('#v2Screen[data-route="today"] h1');
   const snapshot=()=>p.evaluate(()=>({bar:document.querySelector('.v2-bar-title').textContent,heading:document.querySelector('#v2Screen h1')?.textContent,menu:[...document.querySelectorAll('.v2-nav-label')].map(node=>node.textContent),menuButton:document.querySelector('.v2-menu-btn').getAttribute('aria-label'),avatar:document.querySelector('.v2-avatar-btn').getAttribute('aria-label'),daily:document.querySelector('.v2-goal .ui-button')?.textContent,pageLang:document.querySelector('.v2-page')?.lang}));
-  assert.deepEqual(await snapshot(),{bar:'Bugün',heading:'Bugün',menu:['Bugün','Kelimeler','Çalış','İstatistik','Profil','Ayarlar'],menuButton:'Menü',avatar:'Profil: Ayşe',daily:'Yeni Kelime Ekle',pageLang:'tr'});
+  assert.deepEqual(await snapshot(),{bar:'Bugün',heading:'Bugün',menu:['Bugün','Kelimeler','Çalış','Yapay Zeka','İstatistik','Profil','Ayarlar'],menuButton:'Menü',avatar:'Profil: Ayşe',daily:'Yeni Kelime Ekle',pageLang:'tr'});
   // through the real Settings page: the bar, the menu and the page itself (Settings) change at once (the menu and the bar used to stay in the old language)
   await p.locator('.v2-menu-btn').click();await p.locator('.v2-nav-settings').click();await p.waitForSelector('#v2Screen[data-route="settings"] #appLanguageDropdown');
   await p.locator('#appLanguageDropdown .ui-dropdown-trigger').click();await p.locator('#appLanguageDropdown .ui-dropdown-option[data-value="en"]').click();
   await p.waitForFunction(()=>document.querySelector('.v2-bar-title').textContent==='Settings');
-  assert.deepEqual(await snapshot(),{bar:'Settings',heading:'Settings',menu:['Today','Words','Study','Stats','Profile','Settings'],menuButton:'Menu',avatar:'Profile: Ayşe',daily:undefined,pageLang:'en'});
+  assert.deepEqual(await snapshot(),{bar:'Settings',heading:'Settings',menu:['Today','Words','Study','AI','Stats','Profile','Settings'],menuButton:'Menu',avatar:'Profile: Ayşe',daily:undefined,pageLang:'en'});
   await p.evaluate(()=>{location.hash='#/today';});await p.waitForSelector('#v2Screen[data-route="today"] h1');
   assert.equal(await p.evaluate(()=>document.querySelector('.v2-goal-add').textContent),'Add New Words');
   // another page: a change made while it is open redraws it in the new language and keeps its place
@@ -1894,7 +1896,7 @@ async function main(){
   assert.deepEqual([await p.locator('.v2-study-title').allTextContents(),await p.locator('.v2-bar-title').textContent(),await p.evaluate(()=>document.getElementById('v2Screen').scrollTop>0||document.getElementById('v2Screen').scrollHeight<=document.getElementById('v2Screen').clientHeight)],[['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Flip','İzleme/Dinleme Listesi'],'Çalış',true]);
   // French, German, Spanish and Italian have their own texts on every page of the new interface: bar, menu, page language, and no English left over
   await p.evaluate(()=>VocVocPlan.set('premium'));                                                 // the statistics page is complete only with Premium
-  const wanted={fr:['Étudier','Aujourd’hui,Mots,Étudier,Statistiques,Profil,Réglages'],de:['Lernen','Heute,Wörter,Lernen,Statistik,Profil,Einstellungen'],es:['Estudiar','Hoy,Palabras,Estudiar,Estadísticas,Perfil,Ajustes'],it:['Studia','Oggi,Parole,Studia,Statistiche,Profilo,Impostazioni']};
+  const wanted={fr:['Étudier','Aujourd’hui,Mots,Étudier,IA,Statistiques,Profil,Réglages'],de:['Lernen','Heute,Wörter,Lernen,KI,Statistik,Profil,Einstellungen'],es:['Estudiar','Hoy,Palabras,Estudiar,IA,Estadísticas,Perfil,Ajustes'],it:['Studia','Oggi,Parole,Studia,IA,Statistiche,Profilo,Impostazioni']};
   for(const [code,[studyTitle,menu]] of Object.entries(wanted)){
    await p.evaluate(language=>changeAppLanguage(language),code);
    await p.evaluate(()=>{location.hash='#/study';});await p.waitForFunction(title=>document.querySelector('.v2-bar-title').textContent===title,studyTitle);
@@ -2207,8 +2209,8 @@ async function main(){
   await p.evaluate(()=>openModal());await p.waitForFunction(()=>getComputedStyle(document.getElementById('modalOverlay')).display==='flex');
   assert.deepEqual(await p.evaluate(()=>[document.getElementById('settingsSubtitle'),document.getElementById('settingsSaveBtn'),document.querySelector('.settings-panel-footer')]),[null,null,null]);
   assert.equal(await p.locator('#settingsTitle').textContent(),'Ayarlar');
-  const rows=await p.evaluate(()=>[...document.querySelectorAll('#modalOverlay .settings-panel-body > .settings-row')].map(row=>{const style=getComputedStyle(row),box=row.getBoundingClientRect(),label=(row.querySelector('label')||row.querySelector('summary')).getBoundingClientRect(),control=(row.tagName==='DETAILS'?row.querySelector('summary'):row.querySelector('.ui-dropdown,.ui-combo,.ui-button')).getBoundingClientRect();return {name:(row.querySelector('label')||row.querySelector('summary')).textContent.trim(),panel:parseFloat(style.borderTopWidth)>0&&parseFloat(style.borderTopLeftRadius)>0,labelLeft:label.left<control.left||row.tagName==='DETAILS',controlRight:Math.round(box.right-control.right)<=14,sameLine:Math.abs((label.top+label.height/2)-(control.top+control.height/2))<=4||row.tagName==='DETAILS'};}));
-  assert.deepEqual(rows.map(row=>row.name),['Uygulama dili','Orijinal dil','Öğrenilen dil','Kelime zorluk derecesi','Günlük kelime limiti','Yazı boyutu','Tema','Veri yedeği (JSON)','Arşivi göster','İlerlemeyi Sıfırla']);
+  const rows=await p.evaluate(()=>[...document.querySelectorAll('#modalOverlay .settings-panel-body > .settings-row')].map(row=>{const style=getComputedStyle(row),box=row.getBoundingClientRect(),title=row.tagName==='DETAILS'?row.querySelector('summary'):row.querySelector('label'),label=title.getBoundingClientRect(),control=(row.tagName==='DETAILS'?row.querySelector('summary'):row.querySelector('.ui-dropdown,.ui-combo,.ui-button')).getBoundingClientRect();return {name:title.textContent.trim(),panel:parseFloat(style.borderTopWidth)>0&&parseFloat(style.borderTopLeftRadius)>0,labelLeft:label.left<control.left||row.tagName==='DETAILS',controlRight:Math.round(box.right-control.right)<=14,sameLine:Math.abs((label.top+label.height/2)-(control.top+control.height/2))<=4||row.tagName==='DETAILS'};}));
+  assert.deepEqual(rows.map(row=>row.name),['Uygulama dili','Orijinal dil','Öğrenilen dil','Kelime zorluk derecesi','Günlük kelime limiti','Yazı boyutu','Tema','Yapay zekâ anahtarı','Veri yedeği (JSON)','Arşivi göster','İlerlemeyi Sıfırla']);
   assert.deepEqual(rows.filter(row=>!(row.panel&&row.labelLeft&&row.controlRight&&row.sameLine)),[],'every setting is a panel: '+JSON.stringify(rows));
   assert.deepEqual(await p.evaluate(()=>['archiveShowBtn','resetProgressBtn'].map(id=>{const button=document.getElementById(id);return [button.textContent.trim(),button.getAttribute('aria-label'),button.closest('.settings-row').contains(button)];})),[['Aç','Arşivi göster',true],['Sıfırla','İlerlemeyi Sıfırla',true]]);
   // each change is saved when it is made: the difficulty, the theme, the text size, a limit from the list, a limit that is typed (when the field is left), a typed limit that is still in the field when the dialog closes
@@ -2660,7 +2662,7 @@ async function main(){
   {
    const {c,p,seen}=await openPage();
    await waitPack(p,'2 / 40 kelime eklendi');
-   await p.evaluate(()=>VocVocData.changeLanguage({nativeLanguage:'en'}));                            // French for an English speaker: no pack
+   await p.evaluate(()=>VocVocData.changeLanguage({nativeLanguage:'en',targetLanguage:'es'}));         // Spanish for an English speaker: no pack
    await p.waitForFunction(()=>/no word database/.test(document.querySelector('.v2-pack .v2-pack-text')?.textContent||''));
    const words=await p.evaluate(()=>getHistory().length);
    await p.getByRole('button',{name:'Add New Words'}).click();
@@ -2901,29 +2903,35 @@ async function main(){
    // on a phone the button is at the right of the sentence, in its first line, not below it
    assert.deepEqual(await p.evaluate(()=>{const row=document.querySelector('#historyDetails .example-item .fr-text'),button=row.querySelector('.v2-speak').getBoundingClientRect(),box=row.getBoundingClientRect();return {sameLine:button.top-box.top<14,atTheRight:button.right<=box.right+1&&button.left>box.left+box.width/2};}),{sameLine:true,atTheRight:true});
    await p.evaluate(()=>closeHistoryDetail());
+   // a noun is read with its article, so that the gender is heard; the word on the page and the button's name stay as they are
+   await p.evaluate(async()=>{await VocVocData.saveAndTouch({word:'maison',meaning:'ev',type:'isim (dişil)'},'maison');renderHistory();renderAllLocal();window.__speech.length=0;toggleHistoryDetail('maison');});await p.waitForSelector('#historyDetails.open .word-panel-fixed-header .v2-speak');
+   await p.locator('#historyDetails .word-panel-fixed-header .v2-speak').click();
+   assert.deepEqual([(await spoken())[0].text,await p.locator('#historyDetails .word-title').first().textContent()],['la maison','maison']);
+   await p.evaluate(()=>closeHistoryDetail());
+   const said=word=>p.evaluate(w=>spokenForm(w.trim()),word);   // what the voice is given for a word of the list
    // the main card: its speaker sits in the header row, to the right of the title (not on a row of its own below it), also while the card is closed
    await goTo(p,'Kelimeler');
    const firstCard=p.locator('#contentArea .main-word-card').first();
    await p.evaluate(()=>{window.__speech.length=0;});
    await firstCard.locator(':scope > .v2-speak-corner').click();
    assert.equal(await firstCard.evaluate(card=>card.classList.contains('open')),false);                // it does not open the card
-   assert.equal((await spoken())[0].text,await firstCard.locator('.word-title').textContent());
+   assert.equal((await spoken())[0].text,await said(await firstCard.locator('.word-title').textContent()));
    await firstCard.locator('.main-word-toggle').click();await p.waitForSelector('#contentArea .main-word-card.open > .v2-speak-corner');
    assert.deepEqual(await p.evaluate(()=>{const card=document.querySelector('#contentArea .main-word-card.open'),button=card.querySelector(':scope > .v2-speak-corner').getBoundingClientRect(),title=card.querySelector('.word-title').getBoundingClientRect(),box=card.getBoundingClientRect();return {rightOfTitle:button.left>=title.right-1,notBelow:button.top<title.bottom,inside:button.right<=box.right&&button.top>=box.top&&button.left>=box.left};}),{rightOfTitle:true,notBelow:true,inside:true});
    const cardWord=await p.locator('#contentArea .main-word-card.open .word-title').textContent();
    await p.evaluate(()=>{window.__speech.length=0;});
    await p.locator('#contentArea .main-word-card.open > .v2-speak-corner').click();
-   assert.equal((await calls()).find(call=>call.text).text,cardWord);
+   assert.equal((await calls()).find(call=>call.text).text,await said(cardWord));
    await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open [data-flip-face="front"] .flip-word-text');
-   assert.equal(await p.locator('#flipOverlay .flip-panel > .v2-speak').count(),2);
+   assert.equal(await p.locator('#flipOverlay .v2-speak').count(),1);                                      // one speaker for both faces, under the card
    const flipWord=await p.locator('#flipOverlay [data-flip-face="front"] .flip-word-text').textContent();
    await p.evaluate(()=>{window.__speech.length=0;});
-   await p.locator('#flipOverlay [data-flip-face="front"] > .v2-speak').click();
-   assert.equal((await calls()).find(call=>call.text).text,flipWord);
+   await p.locator('#flipOverlay .flip-sound .v2-speak').click();
+   assert.equal((await calls()).find(call=>call.text).text,await said(flipWord));
    // leaving the page stops the voice
    await p.evaluate(()=>{window.speechSynthesis.speak=function(utterance){window.__speech.push({text:utterance.text});};});
    await p.evaluate(()=>{window.__speech.length=0;});
-   await p.locator('#flipOverlay [data-flip-face="front"] > .v2-speak').click();
+   await p.locator('#flipOverlay .flip-sound .v2-speak').click();
    await p.goBack();await p.waitForFunction(()=>window.__speech.some(call=>call.cancel));
    await c.close();
   }
@@ -2945,39 +2953,39 @@ async function main(){
   }
   record('read-aloud: locked on Free, the device voice for the word, example, main card and Flip on Premium, the same text pressed again is read slower, faster, slower ..., the button of a card in its header row, stop on leaving, clear messages without a voice');
 
-  // Flip: a lock to the right of the speaker (off at the first card; on reads every new card by itself) and three dots at the lower left that open the word's panel
+  // Flip: a lock at the bottom of the page (off at the first card; on reads every new card by itself) and three dots at the lower left of the card that open the word's panel
   {
    const {c,p}=await openPage({init:speechMock,initArg:[FRENCH]});
    const spoken=async()=>(await p.evaluate(()=>window.__speech)).filter(call=>call.text);
    const flipText=()=>p.locator('#flipOverlay [data-flip-face="front"] .flip-word-text').textContent();
-   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open [data-flip-face="front"] .v2-flip-auto');
-   const lock=p.locator('#flipOverlay [data-flip-face="front"] .v2-flip-auto');
+   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open .flip-bottom .v2-flip-auto');
+   const lock=p.locator('#flipOverlay .v2-flip-auto');
    // Free: the lock is there but locked; pressing says why and nothing changes
    assert.equal(await lock.getAttribute('aria-pressed'),'false');
    await lock.click();await p.waitForFunction(()=>/Premium/.test(document.querySelector('.app-alert-text')?.textContent||''));
    assert.equal(await lock.getAttribute('aria-pressed'),'false');
    await p.evaluate(()=>VocVocPlan.set('premium'));
-   // where they are: the speaker, the lock to its right on the same line, the three dots at the lower left; round, one tap big
-   assert.deepEqual(await p.evaluate(()=>{const panel=document.querySelector('#flipOverlay [data-flip-face="front"]'),box=panel.getBoundingClientRect(),speak=panel.querySelector(':scope > .v2-speak').getBoundingClientRect(),auto=panel.querySelector(':scope > .v2-flip-auto').getBoundingClientRect(),more=panel.querySelector(':scope > .v2-flip-more').getBoundingClientRect();
-    return {lockRightOfSpeaker:auto.left>=speak.right,sameLine:Math.abs(auto.top-speak.top)<2,dotsLowerLeft:more.left<box.left+box.width/3&&more.bottom>box.bottom-box.height/3&&more.top>box.top+box.height/2,big:[speak,auto,more].every(item=>item.width>=32&&item.height>=32)};}),{lockRightOfSpeaker:true,sameLine:true,dotsLowerLeft:true,big:true});
+   // where they are: the big speaker under the card, the lock below it, the three dots at the lower left of the card; round, one tap big
+   assert.deepEqual(await p.evaluate(()=>{const card=document.querySelector('#flipRotator').getBoundingClientRect(),panel=document.querySelector('#flipOverlay [data-flip-face="front"]'),box=panel.getBoundingClientRect(),speak=document.querySelector('#flipOverlay .flip-sound .v2-speak').getBoundingClientRect(),auto=document.querySelector('#flipOverlay .flip-bottom .v2-flip-auto').getBoundingClientRect(),more=panel.querySelector(':scope > .v2-flip-more').getBoundingClientRect();
+    return {speakerUnderCard:speak.top>=card.bottom-1,lockBelowSpeaker:auto.top>=speak.bottom-1,dotsLowerLeft:more.left<box.left+box.width/3&&more.bottom>box.bottom-box.height/3&&more.top>box.top+box.height/2,big:[speak,auto,more].every(item=>item.width>=32&&item.height>=32)};}),{speakerUnderCard:true,lockBelowSpeaker:true,dotsLowerLeft:true,big:true});
    assert.equal(await lock.getAttribute('aria-label'),'Kart değişince kelimeyi otomatik oku');
    // off at the first card: nothing is read when the Flip opens or when the lock is pressed; only a change of card is read
    assert.deepEqual(await spoken(),[]);
    await lock.click();assert.deepEqual([await lock.getAttribute('aria-pressed'),(await spoken()).length],['true',0]);
-   assert.equal(await p.locator('#flipOverlay .v2-flip-auto[aria-pressed="true"]').count(),2);               // both faces agree
+   assert.equal(await p.locator('#flipOverlay .v2-flip-auto[aria-pressed="true"]').count(),1);               // one lock for the page, not one for each face
    const before=await flipText();
    await p.locator('#flipOverlay [data-flip-face="front"] [data-flip-nav="1"]').click();
    await p.waitForFunction(old=>document.querySelector('#flipOverlay [data-flip-face="front"] .flip-word-text')?.textContent!==old,before);
-   const second=await flipText();
+   const said=word=>p.evaluate(w=>spokenForm(w.trim()),word),second=await said(await flipText()),first=await said(before);
    await p.waitForFunction(word=>window.__speech.some(call=>call.text===word),second);
    assert.deepEqual((await spoken()).map(call=>[call.text,call.lang,call.rate]),[[second,'fr-FR',1]]);   // the new card, by itself, at normal speed
-   assert.equal(await p.locator('#flipOverlay [data-flip-face="front"] .v2-flip-auto').getAttribute('aria-pressed'),'true');   // the lock stays on while the cards change
+   assert.equal(await p.locator('#flipOverlay .v2-flip-auto').getAttribute('aria-pressed'),'true');   // the lock stays on while the cards change
    await p.locator('#flipOverlay [data-flip-face="front"] [data-flip-nav="-1"]').click();
-   await p.waitForFunction(word=>window.__speech.some(call=>call.text===word),before);
-   assert.deepEqual((await spoken()).map(call=>call.text),[second,before]);
+   await p.waitForFunction(word=>window.__speech.some(call=>call.text===word),first);
+   assert.deepEqual((await spoken()).map(call=>call.text),[second,first]);
    // turning the face does not read anything; the lock off again: the next card is silent
    await p.locator('#flipOverlay [data-flip-face="front"] .flip-card').click();await p.locator('#flipCardBack').click();assert.equal((await spoken()).length,2);
-   await lock.click();assert.equal(await p.locator('#flipOverlay [data-flip-face="front"] .v2-flip-auto').getAttribute('aria-pressed'),'false');
+   await lock.click();assert.equal(await p.locator('#flipOverlay .v2-flip-auto').getAttribute('aria-pressed'),'false');
    await p.locator('#flipOverlay [data-flip-face="front"] [data-flip-nav="1"]').click();
    await p.waitForFunction(old=>document.querySelector('#flipOverlay [data-flip-face="front"] .flip-word-text')?.textContent!==old,before);
    await pause(300);assert.equal((await spoken()).length,2);
@@ -2990,13 +2998,13 @@ async function main(){
    await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#historyDetails.open'));
    assert.deepEqual(await p.evaluate(()=>[!!document.querySelector('#flipOverlay.open'),location.hash]),[true,'#/flip']);              // only the panel closed
    // closing the Flip and opening it again: the lock is off again at its first card
-   await lock.click();assert.equal(await p.locator('#flipOverlay [data-flip-face="front"] .v2-flip-auto').getAttribute('aria-pressed'),'true');
+   await lock.click();assert.equal(await p.locator('#flipOverlay .v2-flip-auto').getAttribute('aria-pressed'),'true');
    await p.keyboard.press('Escape');await p.waitForFunction(()=>location.hash==='#/study');
-   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open [data-flip-face="front"] .v2-flip-auto');
-   assert.equal(await p.locator('#flipOverlay [data-flip-face="front"] .v2-flip-auto').getAttribute('aria-pressed'),'false');
+   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open .flip-bottom .v2-flip-auto');
+   assert.equal(await p.locator('#flipOverlay .v2-flip-auto').getAttribute('aria-pressed'),'false');
    await c.close();
   }
-  record('Flip: a lock beside the speaker (locked on Free, off at the first card, on reads each new card by itself and goes off when the Flip closes) and three dots at the lower left that open the word panel above the Flip');
+  record('Flip: a lock below the speaker (locked on Free, off at the first card, on reads each new card by itself and goes off when the Flip closes) and three dots at the lower left that open the word panel above the Flip');
  }
  // ===== New interface: the Watch/Listen list on the Study page (web links as a to-do list) =====
  {
