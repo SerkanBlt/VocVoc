@@ -579,12 +579,21 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-ai-check{display:flex;align-items:center;gap:6px;margin:0 0 8px}
 .v2-ai-story-words{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
 .v2-ai-story-words .history-chip{gap:6px}
-.v2-ai-picker{width:min(720px,100%);max-height:86vh;display:flex;flex-direction:column}
+.v2-ai-story-words .ui-pill.v2-ai-add,.v2-ai-story-words .ui-pill.v2-ai-add:hover{background:linear-gradient(to top right,var(--v2-grad-green),var(--v2-grad-purple));border-color:transparent;color:#fff;font-weight:700}
+/* The word picker looks like the Words page: its background, its toolbar, its chips (points, memorized) and its group heads. */
+.v2-ai-picker{width:min(720px,100%);height:86vh;max-height:86vh;display:flex;flex-direction:column}
+.v2-ai-picker.ui-panel{background:var(--bg)}
 .v2-ai-picker-body{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:10px}
-.v2-ai-picker-toolbar{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,.9fr) minmax(0,1.15fr);gap:8px}
-.v2-ai-picker-toolbar>*{min-width:0;margin:0}
-@media(max-width:520px){.v2-ai-picker-toolbar{grid-template-columns:1fr 1fr}.v2-ai-picker-toolbar input{grid-column:1/-1}}
-.v2-ai-picker-list{flex:1 1 auto;min-height:120px;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px;padding:4px}
+.v2-ai-picker-chosen,.v2-ai-picker-list{display:flex;flex-wrap:wrap;align-content:flex-start;align-items:flex-start;gap:7px;overflow-y:auto;padding:4px}
+.v2-ai-picker-chosen{flex:0 0 auto;max-height:28vh;min-height:42px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.v2-ai-picker-chosen p{margin:6px 0}
+.v2-ai-picker-list{flex:1 1 auto;min-height:80px}
+.v2-ai-picker .history-toolbar{flex:none;margin:0!important;padding:0!important}
+.v2-ai-picker .history-toolbar>input{grid-row:1;min-width:0;width:100%;border:0;background:var(--ui-control-bg);box-shadow:inset 0 0 0 1px var(--ui-control-border)}
+.v2-ai-picker .history-toolbar>input:focus{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--text) 38%,var(--border)),0 0 0 3px var(--ui-focus)}
+.v2-ai-picker .ui-pill.memorized{opacity:.43;color:var(--text-muted);background:transparent;border-color:var(--border)}
+.v2-ai-picker .ui-pill.memorized:hover,.v2-ai-picker .ui-pill.memorized:active{opacity:.58;border-color:var(--border)}
+@media(max-width:520px){.v2-ai-picker .history-toolbar{grid-template-columns:1fr 1fr!important}.v2-ai-picker .history-toolbar>input{grid-column:1/-1}.v2-ai-picker .history-toolbar>.ui-dropdown{grid-row:2}}
 .v2-ai-picker .ui-panel-actions{align-items:center;flex-wrap:wrap}
 .v2-ai-picker .ui-panel-actions>span{margin-inline-end:auto}
 .v2-ai-word{margin:0;padding:0;border:0;border-bottom:1px dotted var(--text-muted);background:none;color:inherit;font:inherit;cursor:pointer}
