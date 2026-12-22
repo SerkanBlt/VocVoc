@@ -479,7 +479,7 @@ describe('New interface (prototype)',()=>{
     assert.deepEqual(dates,[...dates].sort(),'the links are in order, oldest first');
     assert(!/watchlist\//.test(precacheList().join()),'the default list is read from the network, so it can change without a new version of the app');
   });
-  it('Write the Word is a mode of the quiz engine with its own page, field and test kind; the five kinds of test keep their colours in the chart; Flip shows example sentences without meaning or pronunciation',()=>{
+  it('Write the Word is a mode of the quiz engine with its own page, field and test kind; the five kinds of test keep their colours in the chart; Flip shows example sentences without pronunciation, their meaning only on request',()=>{
     assert(/function startWriteQuiz\(\)\{[^]*?mode:"write"/.test(html)&&/function checkWrite\(\)/.test(html)&&/function nextWrite\(\)/.test(html)&&html.includes('if(quizSession.mode==="write"){renderWriteQuestion(area);return;}'),'the engine has the mode');
     assert(html.includes("quizSession.mode==='write'?'startWriteQuiz()'")&&html.includes('.write-input:not([disabled])'),'"new test" and the focus know the kind');
     assert(/function writeKey\(value\)\{[^]*?normalize\("NFD"\)\.replace\(\/\\p\{M\}\/gu,""\)/.test(html),'a letter without its mark is the same letter');
@@ -492,10 +492,10 @@ describe('New interface (prototype)',()=>{
     light.forEach((hex,index)=>assert(css.includes(`--v2-chart-${index+1}:${hex}`),`light colour ${index+1}`));
     dark.forEach((hex,index)=>assert.equal(css.split(`--v2-chart-${index+1}:${hex}`).length-1,2,`dark colour ${index+1}`));
     assert(css.includes('stroke:url(#v2CurveGradient);stroke-width:3.5')&&screensJs.includes("gradient.setAttribute('gradientUnits','userSpaceOnUse')"),'the line of memorized words is thicker and drawn in a gradient');
-    const flip=html.slice(html.indexOf('function startFlip()'),html.indexOf('function refreshFlipCards()')),made=flip.slice(flip.indexOf('const examples='),flip.indexOf('cards.push'));
-    assert(made.includes('ex?.text??ex?.fr')&&!/phonetic|translation|ex\?\.tr\b/.test(made),'the card keeps the sentences only');
+    const flip=html.slice(html.indexOf('function startFlip()'),html.indexOf('function refreshFlipCards()')),made=flip.slice(flip.indexOf('const pairs='),flip.indexOf('cards.push'));
+    assert(made.includes('ex?.text??ex?.fr')&&flip.includes('exampleMeanings:')&&!/phonetic/.test(made),'the card keeps the sentences and, apart from them, their meanings');
     const render=html.slice(html.indexOf('function renderFlip()'),html.indexOf('function toggleFlip()')),shown=render.slice(render.indexOf('const examplesHtml'),render.indexOf('const face='));
-    assert(shown.includes('class="flip-examples"')&&!/phonetic|translation|meaning/.test(shown),'only the sentences are drawn under the card');
+    assert(shown.includes('class="flip-examples"')&&shown.includes('data-meaning=')&&shown.includes('>${esc(text)}</p>')&&!/phonetic|translation/.test(shown),'only the sentences are drawn under the card; a meaning waits in an attribute');
   });
   it('the plan rules match the agreed product: Free by default with 40 words from each level and a 20-word daily goal, stats/sentences/speech/unlimited words are Premium, no AI and no key anywhere',()=>{
     const {win,events,storage}=load(),plan=win.VocVocPlan;

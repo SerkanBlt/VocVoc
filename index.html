@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.9">
+  <meta name="vocvoc-shell" content="1.45.10">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2317,10 +2317,12 @@ body{
   </div><!-- /topChrome -->
 
   <div id="errorArea"></div>
+  <div id="wordsLinkRow"><button type="button" id="allWordsLink" aria-haspopup="dialog" onclick="openWordsPanel()"></button></div>
   <div id="contentSwipeViewport"><div id="contentSwipeStage"><div id="contentArea"></div>
 
 </div></div>
 <div id="historyPanel">
+  <div id="wordsPanelHead"><h2 id="wordsPanelTitle"></h2><button type="button" id="wordsPanelClose" aria-label="×" onclick="closeWordsPanel()">×</button></div>
   <div id="historySection" class="toolbar history-toolbar">
     <input id="historyFilterInput" class="ui-input" type="search" placeholder="Search my list..." aria-label="Search my list..." oninput="renderHistory()">
     <div class="history-dropdown ui-dropdown" id="historyStatusDropdown" data-ui-change="history">
@@ -2612,7 +2614,7 @@ const I18N={
     flip:"Flip",flipHint:"Tap to flip",previousCard:"Previous card",nextCard:"Next card",flipEmpty:"No saved word with a meaning is available.",
     settings:"Settings",originalLanguage:"Original language",learningLanguage:"Learning language",appLanguage:"App language",
     difficulty:"Word difficulty",dailyLimit:"Daily word limit",theme:"Theme",fontSize:"Font size",openAction:"Open",resetAction:"Reset",showArchive:"Show archive",resetProgress:"Reset progress",
-    test:"Test",recall:"Recall",searchPlaceholder:"Enter a word...",historySearch:"Search my list or type #tag…",all:"All",active:"Active",memorized:"Memorized",flipOther:"Other",noSort:"No sorting",
+    test:"Test",recall:"Recall",allWords:"All words",searchPlaceholder:"Enter a word...",historySearch:"Search my list or type #tag…",all:"All",active:"Active",memorized:"Memorized",flipOther:"Other",noSort:"No sorting",
     archive:"Archive",archiveSearch:"Search archive...",fromActive:"From active",fromMemorized:"From memorized",activate:"Reactivate",delete:"Delete",cancel:"Cancel",reset:"Reset",
     resetCopy:"History, memorized words, archive and saved word data will be deleted.",irreversible:"This cannot be undone.",languageChangeTitle:"Change learning languages?",
     languageChangeCopy:"Changing the original or learning language will reset all saved words and progress.",continueReset:"Continue and reset",
@@ -2633,7 +2635,7 @@ const I18N={
     flip:"Flip",flipHint:"Anlamı görmek için dokun",previousCard:"Önceki kart",nextCard:"Sonraki kart",flipEmpty:"Anlamı kayıtlı kelime bulunamadı.",
     settings:"Ayarlar",originalLanguage:"Orijinal dil",learningLanguage:"Öğrenilen dil",appLanguage:"Uygulama dili",
     difficulty:"Kelime zorluk derecesi",dailyLimit:"Günlük kelime limiti",theme:"Tema",fontSize:"Yazı boyutu",openAction:"Aç",resetAction:"Sıfırla",showArchive:"Arşivi göster",resetProgress:"İlerlemeyi Sıfırla",
-    test:"Test",recall:"Hatırla",searchPlaceholder:"Kelime girin...",historySearch:"Listemde ara veya #etiket yaz…",all:"Tümü",active:"Aktifler",memorized:"Ezberimdekiler",flipOther:"Diğer",noSort:"Sıralama Yok",
+    test:"Test",recall:"Hatırla",allWords:"Tüm kelimeler",searchPlaceholder:"Kelime girin...",historySearch:"Listemde ara veya #etiket yaz…",all:"Tümü",active:"Aktifler",memorized:"Ezberimdekiler",flipOther:"Diğer",noSort:"Sıralama Yok",
     archive:"Arşiv",archiveSearch:"Arşivde ara...",fromActive:"Aktiften",fromMemorized:"Ezberimden",activate:"Aktif hale getir",delete:"Sil",cancel:"Vazgeç",reset:"Sıfırla",
     resetCopy:"Listem, Ezberimde, Arşiv ve kayıtlı kelime verileri silinecek.",irreversible:"Bu işlem geri alınamaz.",languageChangeTitle:"Dil seçimi değiştirilsin mi?",
     languageChangeCopy:"Orijinal veya öğrenilen dil değiştiğinde tüm kayıtlı kelimeler ve ilerleme sıfırlanır.",continueReset:"Değiştir ve sıfırla",
@@ -2654,7 +2656,7 @@ const I18N={
     flip:"Flip",flipHint:"Touchez pour retourner",previousCard:"Carte précédente",nextCard:"Carte suivante",flipEmpty:"Aucun mot enregistré avec une signification.",
     settings:"Réglages",originalLanguage:"Langue d’origine",learningLanguage:"Langue apprise",appLanguage:"Langue de l’application",
     difficulty:"Niveau des mots",dailyLimit:"Limite quotidienne",theme:"Thème",fontSize:"Taille du texte",openAction:"Ouvrir",resetAction:"Réinitialiser",showArchive:"Afficher l’archive",resetProgress:"Réinitialiser la progression",
-    test:"Test",recall:"Réviser",searchPlaceholder:"Saisir un mot...",historySearch:"Rechercher dans ma liste ou #étiquette…",all:"Tous",active:"Actifs",memorized:"Mémorisés",flipOther:"Autres",noSort:"Sans tri",
+    test:"Test",recall:"Réviser",allWords:"Tous les mots",searchPlaceholder:"Saisir un mot...",historySearch:"Rechercher dans ma liste ou #étiquette…",all:"Tous",active:"Actifs",memorized:"Mémorisés",flipOther:"Autres",noSort:"Sans tri",
     archive:"Archive",archiveSearch:"Rechercher dans l’archive...",fromActive:"Depuis actifs",fromMemorized:"Depuis mémorisés",activate:"Réactiver",delete:"Supprimer",cancel:"Annuler",reset:"Réinitialiser",
     resetCopy:"L’historique, les mots mémorisés, l’archive et les données enregistrées seront supprimés.",irreversible:"Cette action est irréversible.",languageChangeTitle:"Changer les langues d’apprentissage ?",
     languageChangeCopy:"Changer la langue d’origine ou la langue apprise réinitialisera tous les mots et la progression.",continueReset:"Changer et réinitialiser",
@@ -2675,7 +2677,7 @@ const I18N={
     flip:"Flip",flipHint:"Zum Umdrehen tippen",previousCard:"Vorherige Karte",nextCard:"Nächste Karte",flipEmpty:"Kein gespeichertes Wort mit Bedeutung verfügbar.",
     settings:"Einstellungen",originalLanguage:"Ausgangssprache",learningLanguage:"Lernsprache",appLanguage:"App-Sprache",
     difficulty:"Wortschwierigkeit",dailyLimit:"Tägliches Wortlimit",theme:"Design",fontSize:"Schriftgröße",openAction:"Öffnen",resetAction:"Zurücksetzen",showArchive:"Archiv anzeigen",resetProgress:"Fortschritt zurücksetzen",
-    test:"Test",recall:"Wiederholen",searchPlaceholder:"Wort eingeben...",historySearch:"Meine Liste durchsuchen oder #Tag…",all:"Alle",active:"Aktiv",memorized:"Gelernt",flipOther:"Andere",noSort:"Keine Sortierung",
+    test:"Test",recall:"Wiederholen",allWords:"Alle Wörter",searchPlaceholder:"Wort eingeben...",historySearch:"Meine Liste durchsuchen oder #Tag…",all:"Alle",active:"Aktiv",memorized:"Gelernt",flipOther:"Andere",noSort:"Keine Sortierung",
     archive:"Archiv",archiveSearch:"Archiv durchsuchen...",fromActive:"Aus Aktiv",fromMemorized:"Aus Gelernt",activate:"Reaktivieren",delete:"Löschen",cancel:"Abbrechen",reset:"Zurücksetzen",
     resetCopy:"Verlauf, gelernte Wörter, Archiv und gespeicherte Wortdaten werden gelöscht.",irreversible:"Dies kann nicht rückgängig gemacht werden.",languageChangeTitle:"Lernsprachen ändern?",
     languageChangeCopy:"Wenn die Ausgangs- oder Lernsprache geändert wird, werden alle gespeicherten Wörter und Fortschritte zurückgesetzt.",continueReset:"Ändern und zurücksetzen",
@@ -2697,7 +2699,7 @@ const I18N={
     flip:"Flip",flipHint:"Toca para girar",previousCard:"Tarjeta anterior",nextCard:"Tarjeta siguiente",flipEmpty:"No hay palabras guardadas con significado.",
     settings:"Ajustes",originalLanguage:"Idioma de origen",learningLanguage:"Idioma aprendido",appLanguage:"Idioma de la aplicación",
     difficulty:"Dificultad de palabras",dailyLimit:"Límite diario de palabras",theme:"Tema",fontSize:"Tamaño del texto",openAction:"Abrir",resetAction:"Restablecer",showArchive:"Mostrar archivo",resetProgress:"Restablecer progreso",
-    test:"Test",recall:"Repasar",searchPlaceholder:"Escribe una palabra...",historySearch:"Buscar en mi lista o #etiqueta…",all:"Todos",active:"Activos",memorized:"Memorizados",flipOther:"Otros",noSort:"Sin ordenar",
+    test:"Test",recall:"Repasar",allWords:"Todas las palabras",searchPlaceholder:"Escribe una palabra...",historySearch:"Buscar en mi lista o #etiqueta…",all:"Todos",active:"Activos",memorized:"Memorizados",flipOther:"Otros",noSort:"Sin ordenar",
     archive:"Archivo",archiveSearch:"Buscar en el archivo...",fromActive:"Desde activos",fromMemorized:"Desde memorizados",activate:"Reactivar",delete:"Eliminar",cancel:"Cancelar",reset:"Restablecer",
     resetCopy:"Se eliminarán el historial, las palabras memorizadas, el archivo y los datos guardados.",irreversible:"Esta acción no se puede deshacer.",languageChangeTitle:"¿Cambiar los idiomas de aprendizaje?",
     languageChangeCopy:"Cambiar el idioma de origen o el idioma aprendido restablecerá todas las palabras guardadas y el progreso.",continueReset:"Cambiar y restablecer",
@@ -2719,7 +2721,7 @@ const I18N={
     flip:"Flip",flipHint:"Tocca per girare",previousCard:"Carta precedente",nextCard:"Carta successiva",flipEmpty:"Nessuna parola salvata con significato disponibile.",
     settings:"Impostazioni",originalLanguage:"Lingua originale",learningLanguage:"Lingua studiata",appLanguage:"Lingua dell’app",
     difficulty:"Difficoltà delle parole",dailyLimit:"Limite giornaliero di parole",theme:"Tema",fontSize:"Dimensione testo",openAction:"Apri",resetAction:"Azzera",showArchive:"Mostra archivio",resetProgress:"Azzera progressi",
-    test:"Test",recall:"Ripassa",searchPlaceholder:"Inserisci una parola...",historySearch:"Cerca nella mia lista o #etichetta…",all:"Tutti",active:"Attivi",memorized:"Memorizzati",flipOther:"Altri",noSort:"Nessun ordinamento",
+    test:"Test",recall:"Ripassa",allWords:"Tutte le parole",searchPlaceholder:"Inserisci una parola...",historySearch:"Cerca nella mia lista o #etichetta…",all:"Tutti",active:"Attivi",memorized:"Memorizzati",flipOther:"Altri",noSort:"Nessun ordinamento",
     archive:"Archivio",archiveSearch:"Cerca nell’archivio...",fromActive:"Da attivi",fromMemorized:"Da memorizzati",activate:"Riattiva",delete:"Elimina",cancel:"Annulla",reset:"Azzera",
     resetCopy:"Cronologia, parole memorizzate, archivio e dati salvati verranno eliminati.",irreversible:"Questa operazione non può essere annullata.",languageChangeTitle:"Cambiare le lingue di apprendimento?",
     languageChangeCopy:"Cambiare la lingua originale o quella studiata azzererà tutte le parole salvate e i progressi.",continueReset:"Cambia e azzera",
@@ -3383,6 +3385,7 @@ function applyAppLanguage(){
 
   const search=document.getElementById("searchInput");if(search){search.placeholder=t("searchPlaceholder");search.setAttribute("lang",getTargetLanguageCode());}
   const hs=document.getElementById("historyFilterInput");if(hs)hs.placeholder=t("historySearch");
+  for(const id of ["allWordsLink","wordsPanelTitle"]){const node=document.getElementById(id);if(node)node.textContent=t("allWords");}
   const as=document.getElementById("archiveSearchInput");if(as)as.placeholder=t("archiveSearch");
 
   const test=document.querySelector("#testButton span:last-child");if(test)test.textContent=t("test");
@@ -3836,6 +3839,16 @@ function genderKinds(word,type=getHistoryWordData(word)?.type){       // [["f","
   const names=GENDER_NAMES[getAppLanguage()]||GENDER_NAMES.en;
   return [["m",/eril|masculine/,names[0]],["f",/dişil|feminine/,names[1]]].filter(([,test])=>test.test(inside))
     .map(([kind,,name])=>[kind,name]);
+}
+// Every word of an example sentence is a button that opens the word window; it looks like the rest of the sentence.
+function clickableWords(text){
+  const target=getTargetLanguageCode();
+  return String(text).split(/([\p{L}\p{M}'’-]+)/u).map(piece=>{
+    if(!/\p{L}/u.test(piece))return esc(piece);
+    const elided=(target==="fr"||target==="it")&&piece.match(/^((?:qu|[ldjnmtsc])['’])(.+)$/i),word=elided?elided[2]:piece;
+    const key=word.replace(/^['’-]+|['’-]+$/g,"").toLocaleLowerCase(target);
+    return `${elided?esc(elided[1]):""}<button type="button" class="ex-word" data-ex-word="${encodeDomText(key)}">${esc(word)}</button>`;
+  }).join("");
 }
 function genderMark(word,type){
   return genderKinds(word,type).map(([kind,name])=>`<span class="gender-dot gender-${kind}" role="img" lang="${esc(getAppLanguage())}" aria-label="${esc(name)}" title="${esc(name)}"></span>`).join("");
@@ -4482,6 +4495,8 @@ function renderHistory(){
   const historyIsEmpty=allHistory.length===0;
   if(historyToolbar)historyToolbar.classList.toggle("history-empty-hidden",historyIsEmpty);
   historyPanel?.classList.toggle('history-empty-hidden',historyIsEmpty);
+  document.getElementById('wordsLinkRow')?.classList.toggle('history-empty-hidden',historyIsEmpty);
+  if(historyIsEmpty)closeWordsPanel();
   if(studyActions)studyActions.classList.toggle("history-empty-hidden",historyIsEmpty);
 
   const memorized=new Set(getMemorizedWords().map(x=>normalizeHistoryKey(x)));
@@ -4732,9 +4747,9 @@ function startFlip(){
     const key=normalizeHistoryKey(data?.word);
     if(!key||seen.has(key)||!String(data?.meaning||"").trim())continue;
     seen.add(key);
-    // the example sentences in the language being learned (the card shows them in small type under the word; their meaning and pronunciation are not shown)
-    const examples=(data.examples||[]).map(ex=>String(ex?.text??ex?.fr??"").trim()).filter(Boolean).slice(0,2);
-    cards.push({word:data.word,meaning:data.meaning,examples});
+    // the example sentences in the language being learned (in small type under the word; a sentence's meaning shows on hover or a long press)
+    const pairs=(data.examples||[]).map(ex=>[String(ex?.text??ex?.fr??"").trim(),String(ex?.translation??ex?.tr??"").trim()]).filter(pair=>pair[0]).slice(0,2);
+    cards.push({word:data.word,meaning:data.meaning,examples:pairs.map(pair=>pair[0]),exampleMeanings:pairs.map(pair=>pair[1])});
   }
   if(!cards.length){showError(t("flipEmpty"));return;}
   showError("");
@@ -4889,7 +4904,7 @@ function renderFlip(){
   const isMemorized=getMemorizedWords().some(word=>normalizeHistoryKey(word)===normalizeHistoryKey(card.word));
   const statusClass=isMemorized?'flip-memorized':'flip-active';
   // Under the card, in small type: the example sentences of the word (no meaning, no pronunciation). The same on both faces.
-  const examplesHtml=(card.examples||[]).length?`<div class="flip-examples"${langAttr()}>${card.examples.map(text=>`<p role="button" tabindex="0">${esc(text)}</p>`).join("")}</div>`:"";
+  const examplesHtml=(card.examples||[]).length?`<div class="flip-examples"${langAttr()}>${card.examples.map((text,i)=>`<p role="button" tabindex="0" data-meaning="${esc(card.exampleMeanings?.[i]||"")}">${esc(text)}</p>`).join("")}</div>`:"";
   const face=(back)=>`<div class="card word-detail-panel flip-panel ui-panel ${statusClass}${back?' flip-panel-back':''}" data-flip-face="${back?'back':'front'}" aria-hidden="${back?!flipped:flipped}" ${(back?!flipped:flipped)?'inert':''}>
     <div class="word-panel-scroll-body ui-panel-body">
       <div class="flip-stage">
@@ -5280,7 +5295,7 @@ function renderMatchRound(area){
   const tile=(kind,index,row)=>{
     const done=round.done.indexOf(index),isDone=done>=0,text=kind==="word"?round.pairs[index].word:round.pairs[index].meaning;
     const on=!isDone&&!!picked&&picked.side===kind&&picked.index===index,bad=!!flash&&(kind==="word"?flash.word===index:flash.meaning===index);
-    return `<button type="button" class="match-item match-${kind}${isDone?" matched":""}${bad?" wrong":""}" data-match-side="${kind}" data-match-index="${index}" style="--row:${row+1}" aria-pressed="${on||isDone}"${isDone?` data-tone="${done%4}" disabled`:""}${kind==="word"?langAttr():""}><span class="match-text">${esc(text)}${kind==="word"?genderMark(text):""}</span></button>`;
+    return `<button type="button" class="match-item match-${kind}${isDone?" matched":""}${bad?" wrong":""}" data-match-side="${kind}" data-match-index="${index}" style="--row:${row+1}" aria-pressed="${on||isDone}"${isDone?` data-tone="${done%4}" disabled`:""}${kind==="word"?langAttr():""}><span class="match-text">${esc(text)}</span></button>`;
   };
   area.innerHTML=`<div class="card quiz-card match-card">
     <div class="quiz-head-v91">
@@ -5356,7 +5371,7 @@ function renderQuizWrongBadges(){
   if(!words.length)return "";
   return `<div class="quiz-wrong-v91"><div class="quiz-wrong-title">${t("wrongSelected")}</div><div class="quiz-wrong-badges">${words.map(w=>{
     const enc=encodeDomText(w);
-    return `<button class="quiz-wrong-badge ui-pill" type="button"${langAttr()} data-word="${enc}">${esc(w)}${genderMark(w)}</button>`;
+    return `<button class="quiz-wrong-badge ui-pill" type="button"${langAttr()} data-word="${enc}">${esc(w)}</button>`;
   }).join("")}</div></div>`;
 }
 function openQuizHistoryDetail(word){
@@ -5425,7 +5440,7 @@ function renderQuizQuestionContent(){
       <div class="quiz-word-v91"${cloze?langAttr():""}>${esc(cloze?q.cloze.text:(masked||meaning||t("chooseWord")))}</div>${cloze&&q.cloze.translation?`<div class="quiz-cloze-hint">${esc(q.cloze.translation)}</div>`:""}
       <div class="quiz-count-v91">${t("wordLabel")} ${quizSession.index+1}/10</div>
     </div>
-    <div class="quiz-options">${options.map(x=>`<button class="quiz-option" type="button"${langAttr()} data-quiz-answer="${encodeDomText(x)}">${esc(x)}${genderMark(x)}</button>`).join("")}</div>
+    <div class="quiz-options">${options.map(x=>`<button class="quiz-option" type="button"${langAttr()} data-quiz-answer="${encodeDomText(x)}">${esc(x)}</button>`).join("")}</div>
     ${renderQuizWrongBadges()}
   </div>${renderQuizSound()}`;
 }
@@ -5756,6 +5771,8 @@ document.addEventListener("click",e=>{
     archiveFromCardButton(archiveBtn);
     return;
   }
+  const exampleWord=e.target.closest("button.ex-word");
+  if(exampleWord){e.preventDefault();openRelatedWordPopup(decodeDomText(exampleWord.dataset.exWord));return;}
   const historyBtn=e.target.closest(".history-chip[data-history-word]");
   if(historyBtn){
     if(Date.now()-historyPressAt<800)return;                                                  // the click that ends a long press is not a tap
@@ -5862,7 +5879,7 @@ function renderWordDetailBody(data,{showHeader=true}={}){
     <div class="section meaning-section"><div class="section-title">${t("meaning")}</div><p>${esc(data.meaning||"")}</p></div>
     ${data.synonyms?.length?`<details class="fold"><summary>${t("synonyms")}</summary><div class="fold-body badge-list">${badgeButtons(data.synonyms)}</div></details>`:""}
     ${data.antonyms?.length?`<details class="fold"><summary>${t("antonyms")}</summary><div class="fold-body badge-list">${badgeButtons(data.antonyms)}</div></details>`:""}
-    ${examples.length?`<details class="fold"${studyFold(data)}><summary>${t("examples")}</summary><div class="fold-body">${examples.map(ex=>`<div class="example-item"><div class="fr-text"${langAttr()}>${esc(ex.text)}</div>${ex.phonetic?`<div class="phonetic-text">${t("pronunciation")}: ${esc(ex.phonetic)}</div>`:""}<div class="tr-text">${esc(ex.translation)}</div></div>`).join("")}</div></details>`:""}
+    ${examples.length?`<details class="fold"${studyFold(data)}><summary>${t("examples")}</summary><div class="fold-body">${examples.map(ex=>`<div class="example-item"><div class="fr-text"${langAttr()}><span class="ex-text">${clickableWords(ex.text)}</span></div>${ex.phonetic?`<div class="phonetic-text">${t("pronunciation")}: ${esc(ex.phonetic)}</div>`:""}<div class="tr-text">${esc(ex.translation)}</div></div>`).join("")}</div></details>`:""}
     ${expressions.length?`<details class="fold"${studyFold(data)}><summary>${t("expressions")}</summary><div class="fold-body">${expressions.map(exp=>`<div class="expression-item"><div class="fr-text expression-head"${langAttr()}><span class="expression-pill">${esc(exp.text)}</span></div>${exp.exampleText
       ?`<div class="expression-example"><div class="fr-text"${langAttr()}>${esc(exp.exampleText)}</div>${exp.examplePhonetic?`<div class="phonetic-text">${t("pronunciation")}: ${esc(exp.examplePhonetic)}</div>`:""}<div class="tr-text">${esc(exp.exampleTranslation)}</div></div>`
       :`${exp.phonetic?`<div class="phonetic-text">${t("pronunciation")}: ${esc(exp.phonetic)}</div>`:""}<div class="tr-text">${esc(exp.translation)}</div>`}</div>`).join("")}</div></details>`:""}
@@ -5997,13 +6014,39 @@ async function addTagToWord(section,text){
   await changeWordTags(decodeDomText(section.dataset.tagsWord),tags=>tags.includes(tag)?tags:[...tags,tag],{clearQuery:true});
   section.querySelector(".tag-input")?.focus();
 }
+/* The list of all words is a panel above the Words page: opened by the link over the cards, closed by ×, Escape or leaving the page. */
+function openWordsPanel(){
+  const panel=document.getElementById("historyPanel");if(!panel||!document.body.classList.contains("v2"))return;
+  panel.classList.add("words-open");document.body.classList.add("words-panel-open");
+  panel.setAttribute("role","dialog");panel.setAttribute("aria-labelledby","wordsPanelTitle");
+  document.getElementById("wordsPanelClose")?.focus({preventScroll:true});
+}
+function closeWordsPanel(){
+  const panel=document.getElementById("historyPanel");if(!panel?.classList.contains("words-open"))return;
+  panel.classList.remove("words-open");document.body.classList.remove("words-panel-open");
+  panel.removeAttribute("role");panel.removeAttribute("aria-labelledby");
+  document.getElementById("allWordsLink")?.focus({preventScroll:true});
+}
+window.addEventListener("hashchange",closeWordsPanel);
+document.addEventListener("keydown",event=>{
+  if(!document.body.classList.contains("words-panel-open"))return;
+  if(document.querySelector(".word-popup-overlay.open,.bulk-overlay,.history-menu,.ui-dropdown.open"))return;   // theirs first
+  if(event.key==="Escape"){event.preventDefault();closeWordsPanel();return;}
+  if(event.key!=="Tab")return;
+  const items=[...document.querySelectorAll("#historyPanel button,#historyPanel input:not([type=hidden])")].filter(node=>node.getClientRects().length);
+  if(!items.length)return;
+  const first=items[0],last=items[items.length-1],inside=items.includes(document.activeElement);
+  if(event.shiftKey&&(!inside||document.activeElement===first)){event.preventDefault();last.focus();}
+  else if(!event.shiftKey&&(!inside||document.activeElement===last)){event.preventDefault();first.focus();}
+},true);
 // The History list (the Words page) shows only the words with this tag.
 function showWordsWithTag(text){
   const filter=document.getElementById("historyFilterInput");if(!filter)return;
   const tag=VocVocData.normalizeTag(text);
   closeHistoryDetail();closeRelatedWordPopup();
   filter.value="#"+tag;renderHistory();
-  if(document.getElementById("v2Root")&&location.hash!=="#/words")location.hash="#/words";
+  if(document.getElementById("v2Root")&&location.hash!=="#/words"){window.addEventListener("hashchange",openWordsPanel,{once:true});location.hash="#/words";}
+  else openWordsPanel();
   document.getElementById("historySection")?.scrollIntoView({block:"start"});
   if(tag&&!VocVocData.getTagCounts().some(item=>item.tag.startsWith(tag)))showError(t("tagNoWords",{tag}),{type:"info"});
 }

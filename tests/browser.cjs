@@ -1200,7 +1200,7 @@ async function main(){
    assert.equal(await page.evaluate(()=>document.getElementById('v2Drawer').classList.contains('v2-open')),false);  // choosing an entry closes the menu
   }
   await goTo(page,'Kelimeler');                                                                          // the existing home screen takes over
-  assert.deepEqual(await page.evaluate(()=>[document.getElementById('v2Screen').hidden,document.querySelector('.container').classList.contains('v2-away'),!!document.getElementById('searchInput').offsetParent,!!document.getElementById('historyPanel').offsetParent,document.querySelector('.v2-nav-item[aria-current="page"]').textContent]),[true,false,true,true,'Kelimeler']);
+  assert.deepEqual(await page.evaluate(()=>[document.getElementById('v2Screen').hidden,document.querySelector('.container').classList.contains('v2-away'),!!document.getElementById('searchInput').offsetParent,!!document.getElementById('allWordsLink').offsetParent,document.querySelector('.v2-nav-item[aria-current="page"]').textContent]),[true,false,true,true,'Kelimeler']);
   await goTo(page,'Bugün');
   record('new interface: the menu has the six pages and Settings, Words is the existing home screen, Today and the others are full pages, the heading takes focus, one entry is current');
 
@@ -3016,6 +3016,27 @@ async function main(){
    await c.close();
   }
   record('Flip: a lock below the speaker (locked on Free, off at the first card, on reads each new card by itself and goes off when the Flip closes) and three dots at the lower left that open the word panel above the Flip');
+  {
+   const {c,p}=await openPage({init:speechMock,initArg:[FRENCH]});
+   await goTo(p,'Kelimeler');
+   assert.equal(await p.locator('#historyPanel').isVisible(),false);                              // the list is not on the page any more
+   await p.locator('#allWordsLink').click();
+   await p.locator('#historyArea .history-chip').first().waitFor({state:'visible'});
+   await p.locator('#historyArea .history-chip[data-history-word]').first().click();await p.waitForSelector('#historyDetails.open .word-title');
+   await p.keyboard.press('Escape');await p.waitForFunction(()=>!document.querySelector('#historyDetails.open'));
+   assert.equal(await p.locator('#historyPanel').isVisible(),true);                              // Escape closed the word, not the list
+   await p.keyboard.press('Escape');await p.locator('#historyPanel').waitFor({state:'hidden'});
+   await p.evaluate(()=>toggleHistoryDetail('Bonjour'));await p.waitForSelector('#historyDetails.open .ex-word',{state:'attached'});
+   await p.evaluate(()=>{for(const details of document.querySelectorAll('#historyDetails details.fold'))details.open=true;});
+   await p.locator('#historyDetails .ex-word',{hasText:'comment'}).first().click();await p.waitForSelector('#relatedWordPopup.open');
+   await p.evaluate(()=>{closeRelatedWordPopup();closeHistoryDetail();location.hash='#/flip';});
+   const sentence=p.locator('#flipOverlay [data-flip-face="front"] .flip-examples p').first();await sentence.waitFor();
+   const meaning=await sentence.getAttribute('data-meaning');assert.ok(meaning);
+   await sentence.hover();assert.equal(await p.locator('.v2-meaning-balloon').textContent(),meaning);
+   await p.mouse.move(2,2);await p.locator('.v2-meaning-balloon').waitFor({state:'detached'});
+   await c.close();
+  }
+  record('Words: the list opens from the link above the cards and closes with Escape; a word of an example sentence opens its window; a Flip sentence shows its meaning on hover');
  }
  // ===== New interface: the Watch/Listen list on the Study page (web links as a to-do list) =====
  {

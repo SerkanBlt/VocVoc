@@ -991,9 +991,35 @@
     get(name,fallback){try{const value=JSON.parse(store.get('VOCVOC_PREF_'+name)||'null');return value===null?fallback:value;}catch(_){return fallback;}},
     set(name,value){store.set('VOCVOC_PREF_'+name,JSON.stringify(value));}
   });
+  /* The meaning of a Flip sentence: a small balloon on mouse hover, keyboard focus or a long press (a tap still reads the sentence). */
+  let meaningBalloon=null,holdTimer=0,held=false,holdAt=null;
+  const sentenceAt=event=>event.target.closest?.('.flip-examples p[data-meaning]');
+  function hideMeaning(){clearTimeout(holdTimer);meaningBalloon?.remove();meaningBalloon=null;}
+  function showMeaning(sentence){
+    hideMeaning();const text=sentence.dataset.meaning;if(!text)return;
+    meaningBalloon=h('div',{class:'v2-meaning-balloon',role:'tooltip',text});
+    (sentence.closest('#flipOverlay')||document.body).append(meaningBalloon);
+    const at=sentence.getBoundingClientRect(),box=meaningBalloon.getBoundingClientRect();
+    meaningBalloon.style.left=Math.max(8,Math.min(innerWidth-box.width-8,at.left+(at.width-box.width)/2))+'px';
+    meaningBalloon.style.top=Math.max(8,at.top-box.height-6)+'px';
+  }
+  document.addEventListener('pointerover',event=>{const s=event.pointerType==='mouse'&&sentenceAt(event);if(s)showMeaning(s);});
+  document.addEventListener('pointerout',event=>{if(event.pointerType==='mouse'&&sentenceAt(event))hideMeaning();});
+  document.addEventListener('focusin',event=>{const s=sentenceAt(event);if(s&&s.matches(':focus-visible'))showMeaning(s);});
+  document.addEventListener('focusout',event=>{if(sentenceAt(event))hideMeaning();});
+  document.addEventListener('pointerdown',event=>{
+    held=false;if(event.pointerType==='mouse')return;hideMeaning();
+    const s=sentenceAt(event);if(!s)return;
+    holdAt={x:event.clientX,y:event.clientY};holdTimer=setTimeout(()=>{held=true;showMeaning(s);},450);
+  },true);
+  document.addEventListener('pointermove',event=>{if(holdAt&&event.pointerType!=='mouse'&&Math.hypot(event.clientX-holdAt.x,event.clientY-holdAt.y)>10)clearTimeout(holdTimer);},true);
+  for(const type of ['pointerup','pointercancel'])document.addEventListener(type,()=>{clearTimeout(holdTimer);holdAt=null;},true);
+  document.addEventListener('contextmenu',event=>{if(sentenceAt(event))event.preventDefault();},true);
+  window.addEventListener('hashchange',hideMeaning);
   function readTapped(event){
     const target=event.target.closest?.('.flip-examples p');                                  // the words of the tests are read by index.html when the sound button is on
     if(!target)return;
+    if(held){held=false;return;}                                                              // the long press asked for the meaning, not the voice
     if(!VocVocPlan.has('speech')){toast(t('speakLocked'));return;}
     const text=target.textContent.trim(),word=flipWord();
     if(text&&speak(plainSpeaker(),text)&&word)window.dispatchEvent(new CustomEvent('vocvoc-spoken',{detail:{word,kind:'sentence'}}));
@@ -1099,7 +1125,7 @@
       if(!word){flipLastWord=null;flipAuto=false;flipSentences=false;stopFlipReading();stopFlipPlay();return;}
       if(word===flipLastWord)return;                                                                // the same card drawn again (a filter, memorizing)
       const first=flipLastWord===null;flipLastWord=word;
-      stopFlipReading();                                                            // the sentences of the card before are not read over this one
+      hideMeaning();stopFlipReading();                                              // the sentences of the card before are not read over this one
       if(first||!flipAuto||!VocVocPlan.has('speech'))return;
       const button=overlay.querySelector('.flip-sound .v2-speak');
       if(button&&(flipSentences?!!window.speechSynthesis&&(readFlipCard(button),true):speak(button,word)))announceSpoken(button);
