@@ -776,3 +776,20 @@ describe('Localization',()=>{
     assert(appScript.includes('function isUnlimitedText(')&&(appScript.match(/isUnlimitedText\(/g)||[]).length>=4);
   });
 });
+
+describe('Gender circles',()=>{
+  const source=html.slice(html.indexOf('const GENDER_NAMES='),html.indexOf('\n}',html.indexOf('function genderMark('))+2);
+  const mark=ui=>new Function('getAppLanguage','getHistoryWordData','esc',source+';return genderMark;')(()=>ui,word=>word==='maison'?{type:'isim (dişil)'}:null,String);
+  const kinds=out=>[...out.matchAll(/gender-dot gender-([mf])/g)].map(m=>m[1]).join('');
+  it('marks masculine, feminine and both; nothing for neuter or words without a gender',()=>{
+    const g=mark('tr');
+    for(const [type,want] of [['isim (eril)','m'],['isim (dişil)','f'],['isim (eril/dişil)','mf'],['sıfat/isim (eril)','m'],['noun (masculine)','m'],['noun (feminine)','f'],['noun (masculine/feminine)','mf'],['isim (nötr)',''],['noun (neuter)',''],['fiil',''],['nom',''],['','']])
+      assert.equal(kinds(g('x',type)),want,type);
+  });
+  it('takes the kind from the word when it is not given, names the gender in the interface language and adds no text',()=>{
+    assert.equal(kinds(mark('tr')('maison')),'f');
+    assert.equal(mark('tr')('unknown'),'');
+    assert.match(mark('en')('maison'),/aria-label="feminine"/);
+    assert.equal(mark('tr')('maison').replace(/<[^>]*>/g,''),'');
+  });
+});

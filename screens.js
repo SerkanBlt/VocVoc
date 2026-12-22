@@ -864,7 +864,8 @@
     holdWords(run);pump(run);
   }
   // A word as a pill: the app's own delegated handler opens its panel, like a chip of the History list.
-  const wordPill=(word,extra,faded)=>h('button',{type:'button',class:'history-chip ui-pill v2-wordpill'+(faded?' v2-faded':''),'data-history-word':encodeDomText(word)},h('span',{lang:getTargetLanguageCode(),text:word}),extra?[' ',extra]:null);
+  const genderDots=word=>typeof genderKinds==='function'?genderKinds(word).map(([kind,name])=>h('span',{class:'gender-dot gender-'+kind,role:'img',lang:lang(),'aria-label':name,title:name})):[];   // the gender circles (index.html)
+  const wordPill=(word,extra,faded)=>h('button',{type:'button',class:'history-chip ui-pill v2-wordpill'+(faded?' v2-faded':''),'data-history-word':encodeDomText(word)},h('span',{lang:getTargetLanguageCode(),text:word},...genderDots(word)),extra?[' ',extra]:null);
   // How many words of the chosen level are in the user's list: a word added from another level (search, a synonym, the random word) counts once its level is chosen.
   function packCard(){
     const state=wordbase?.state;
@@ -1345,7 +1346,7 @@
           h('h2',{id:'v2DayWordsTitle',text:fill(t('dayWordsTitle'),{day:formatDay(day.day,DAY_LONG),kind:t(kind==='added'?'legendAdded':'legendMemorized')})}),
           h('button',{type:'button',class:'v2-popup-close','aria-label':t('quizClose'),onclick:()=>closeDayWords()},'×')),
         h('p',{class:'v2-muted',text:fill(t('dayWordsCount'),{n:count})}),
-        h('ul',{class:'v2-pills'},words.map(word=>h('li',{},knownWord(word)&&!isArchivedWord(word)?wordPill(word,null,memorized.has(normalizeHistoryKey(word))):h('span',{class:'ui-pill v2-wordpill v2-wordplain',lang:getTargetLanguageCode(),text:word})))),
+        h('ul',{class:'v2-pills'},words.map(word=>h('li',{},knownWord(word)&&!isArchivedWord(word)?wordPill(word,null,memorized.has(normalizeHistoryKey(word))):h('span',{class:'ui-pill v2-wordpill v2-wordplain',lang:getTargetLanguageCode(),text:word},...genderDots(word))))),
         count>words.length?h('p',{class:'v2-muted',text:fill(t('dayWordsMore'),{n:count-words.length})}):null));
     document.body.append(node);
     screen.inert=true;bar.inert=true;
@@ -1409,7 +1410,7 @@
       stats.tests.hardest.length
         ?h('ul',{class:'v2-chips'},stats.tests.hardest.map(item=>knownWord(item.word)&&!isArchivedWord(item.word)
           ?h('li',{},wordPill(item.word,h('span',{class:'v2-muted',text:'×'+item.count})))
-          :h('li',{class:'v2-chip',lang:getTargetLanguageCode()},item.word,' ',h('span',{class:'v2-muted',text:'×'+item.count}))))
+          :h('li',{class:'v2-chip',lang:getTargetLanguageCode()},item.word,...genderDots(item.word),' ',h('span',{class:'v2-muted',text:'×'+item.count}))))
         :h('p',{class:'v2-muted',text:t('hardestNone')}),
       h('h3',{text:t('speedTitle')}),
       stats.speed.medianDays===null
