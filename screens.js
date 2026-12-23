@@ -1125,7 +1125,7 @@
     syncTurnButton(button);
     return button;
   }
-  /* How long auto-advance waits, in seconds (a memorized word half of it); kept in this browser. The slider opens from its own button, above the two others over the play button.
+  /* How long auto-advance stays on a card before the next one, in seconds (a memorized word half of it); kept in this browser. The slider opens from its own button, above the two others over the play button.
      The cards are drawn again on every step, so the open slider is remembered here, and the cards wait while it is open. */
   const FLIP_SECONDS_KEY='VOCVOC_FLIP_SECONDS';
   let speedOpen=false;
@@ -1163,7 +1163,7 @@
     const key=card.word+'|'+session.flipped,now=Date.now();
     if(flipReading||speedOpen){flipPlaySince=now;return;}                                        // the sentences are being read: the card stays
     if(key!==flipPlayKey||session.sliding||session.dragging||document.querySelector('#historyDetails.open,#relatedWordPopup.open')){flipPlayKey=key;flipPlaySince=now;return;}   // something changed (or a panel is open): wait again
-    if(now-flipPlaySince<flipSeconds()*(isMemorizedCard(card.word)?500:1000))return;
+    if(now-flipPlaySince<flipSeconds()*(isMemorizedCard(card.word)?500:1000)/(flipTurn?2:1))return;   // the seconds are from card to card: turning, each face gets half
     flipPlaySince=now;
     if(!session.flipped&&flipTurn)toggleFlip();
     else if(session.cards.length>1)moveFlip(1);
