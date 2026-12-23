@@ -694,7 +694,7 @@ body .ui-panel-close:focus-visible{outline:2px solid var(--primary);outline-offs
 #flipOverlay.flip-full.flip-menu-open .flip-sound .v2-speak{width:48px;height:48px;background:var(--card-bg)}
 #flipOverlay.flip-full.flip-menu-open .flip-sound .v2-speak .v2-icon svg{width:26px;height:26px}
 #flipOverlay.flip-full.flip-menu-open .flip-bottom{display:flex;position:fixed;top:168px;left:12px;z-index:6;gap:8px;padding:0}
-#flipOverlay.flip-full.flip-menu-open .flip-bottom>button{width:48px;height:48px}
+#flipOverlay.flip-full.flip-menu-open .flip-bottom button{width:48px;height:48px}
 #flipOverlay.flip-full.flip-menu-open .flip-panel>.v2-flip-more{display:inline-flex;position:fixed;top:224px;bottom:auto;left:18px;background:var(--card-bg)}
 /* chat room: bubbles, the newest at the bottom; while talking the card fills the page */
 .v2-ai-setup-row>div{display:flex;flex:1 1 140px;flex-direction:column;gap:4px;min-width:0}
@@ -755,3 +755,20 @@ body .v2-settings .settings-panel-body{gap:20px}
 .flip-bottom .v2-flip-turn .v2-icon svg{width:28px;height:28px}
 .flip-bottom .v2-flip-turn[aria-pressed="true"]{background:var(--primary);color:var(--bg)}
 .flip-bottom .v2-flip-turn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* Flip: turn and speed stand in a column over the play button, so the row below stays centred and does not shift */
+.v2-flip-stack{position:relative;display:flex}
+.v2-flip-stack>.v2-flip-turn,.v2-flip-stack>.v2-flip-speed-box{position:absolute;left:0;bottom:calc(100% + 12px);z-index:6}
+.v2-flip-stack>.v2-flip-speed-box{bottom:calc(200% + 24px)}
+.flip-bottom .v2-flip-speed{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--card-bg);color:var(--primary);cursor:pointer}
+.flip-bottom .v2-flip-speed[hidden]{display:none}
+.flip-bottom .v2-flip-speed .v2-icon svg{width:28px;height:28px}
+.flip-bottom .v2-flip-speed[aria-expanded="true"]{background:var(--primary);color:var(--bg)}
+.flip-bottom .v2-flip-speed:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.v2-flip-speed-panel{position:absolute;right:0;bottom:calc(100% + 8px);display:flex;align-items:center;gap:10px;box-sizing:border-box;width:220px;padding:10px 14px;border:1px solid var(--border);border-radius:16px;background:var(--card-bg);color:var(--text)}
+.v2-flip-speed-panel[hidden]{display:none}
+.v2-flip-speed-panel input{flex:1;min-width:0;margin:0;accent-color:var(--primary)}
+.v2-flip-speed-panel output{min-width:3.2em;text-align:right;font-weight:600}
+/* in full screen the row is at the top, so the column opens downwards */
+#flipOverlay.flip-full .v2-flip-stack>.v2-flip-turn,#flipOverlay.flip-full .v2-flip-stack>.v2-flip-speed-box{bottom:auto;top:calc(100% + 8px)}
+#flipOverlay.flip-full .v2-flip-stack>.v2-flip-speed-box{top:calc(200% + 16px)}
+#flipOverlay.flip-full .v2-flip-speed-panel{right:auto;left:0;bottom:auto;top:calc(100% + 8px)}

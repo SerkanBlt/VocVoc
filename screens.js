@@ -52,6 +52,7 @@
   /* ---------- texts (one table per interface language: tr, en, fr, de, es, it; a missing text falls back to English) ---------- */
   const TEXT={
     tr:{
+      flipSpeed:'Otomatik ilerleme hızı',
       flipTurn:'Anlam için kartı döndür',
       setLearning:'Öğrenme',setLook:'Görünüm',setVoice:'Seslendirme',setAi:'Yapay zeka',setData:'Verilerim',
       nav:'Ana gezinme',today:'Bugün',words:'Kelimeler',study:'Çalış',ai:'Yapay Zeka',stats:'İstatistik',profile:'Profil',back:'Geri',menu:'Menü',menuClose:'Menüyü kapat',addedWords:'Eklenen kelimeler',addedTapClose:'Kapatmak için dokun',orbNewWord:'Yeni Kelimeler',orbMemorized:'Ezberimde',photoAdd:'Fotoğraf ekle',photoChange:'Fotoğrafı değiştir',photoRemove:'Fotoğrafı kaldır',photoView:'Profil fotoğrafını büyüt',photoRemoveTitle:'Fotoğraf kaldırılsın mı?',photoRemoveText:'Profil fotoğrafın bu cihazdan silinir. İstersen sonra yeniden ekleyebilirsin.',photoRemoveYes:'Kaldır',photoTitle:'Profil fotoğrafı',photoHelp:'Sürükleyerek yerleştir, iki parmakla veya kaydırıcıyla yakınlaştır. Dairenin içinde kalan kısım kullanılır.',photoZoom:'Yakınlaştır',photoStage:'Fotoğraf alanı: oklarla kaydır, + ve - ile yakınlaştır',photoSave:'Kaydet',photoCancel:'Vazgeç',photoBad:'Bu dosya bir resim olarak açılamadı. En fazla 15 MB bir resim seç.',photoSaveFailed:'Fotoğraf kaydedilemedi: bu cihazda yeterli yer yok.',dayWordsLabel:'{day}, {kind}: {n} kelime. Kelimeleri göster',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} kelime',dayWordsMore:'ve {n} kelime daha',
@@ -86,6 +87,7 @@
       aboutTitle:'Hakkında',version:'Sürüm',aboutWords:'Hazır kelimelerin sırası, hermitdave/FrequencyWords sıklık listesinden (CC BY-SA 4.0) yararlanılarak belirlendi.',aboutSim:'Bu sürümde Premium ve ödeme ekranları simülasyondur: gerçek ödeme veya sunucu yoktur.',docUpdated:'Son güncelleme',docContents:'Bu sayfada',docDraft:'Taslak',leadHelp:'VocVoc’u kullanmak için kısa bir rehber.',leadPrivacy:'Neyin nerede saklandığını açıklar.',leadTerms:'VocVoc’u kullanırken geçerli kurallar.',aboutData:'Veriler',aboutDataValue:'Yalnızca bu cihazda',aboutCredits:'Kaynaklar'
     },
     en:{
+      flipSpeed:'Auto-advance speed',
       flipTurn:'Turn the card to the meaning',
       setLearning:'Learning',setLook:'Appearance',setVoice:'Reading aloud',setAi:'AI',setData:'My data',
       nav:'Main navigation',today:'Today',words:'Words',study:'Study',ai:'AI',stats:'Stats',profile:'Profile',back:'Back',menu:'Menu',menuClose:'Close menu',addedWords:'Added words',addedTapClose:'Tap to close',orbNewWord:'New Words',orbMemorized:'Memorized',photoAdd:'Add a photo',photoChange:'Change photo',photoRemove:'Remove photo',photoView:'Enlarge the profile photo',photoRemoveTitle:'Remove the photo?',photoRemoveText:'Your profile photo is deleted from this device. You can add it again later.',photoRemoveYes:'Remove',photoTitle:'Profile photo',photoHelp:'Drag to place it, pinch or use the slider to zoom. The part inside the circle is used.',photoZoom:'Zoom',photoStage:'Photo area: arrow keys move it, + and - zoom',photoSave:'Save',photoCancel:'Cancel',photoBad:'This file could not be opened as a picture. Choose a picture of up to 15 MB.',photoSaveFailed:'The photo could not be saved: there is not enough room on this device.',dayWordsLabel:'{day}, {kind}: {n} words. Show the words',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} words',dayWordsMore:'and {n} more',
@@ -120,6 +122,7 @@
       aboutTitle:'About',version:'Version',aboutWords:'The order of the ready-made words is based on the frequency list hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium and payment in this version are simulations: there is no real payment or server.',docUpdated:'Last updated',docContents:'On this page',docDraft:'Draft',leadHelp:'A short guide to using VocVoc.',leadPrivacy:'Explains what is stored and where.',leadTerms:'The rules that apply when you use VocVoc.',aboutData:'Your data',aboutDataValue:'Only on this device',aboutCredits:'Credits'
     },
     fr:{
+      flipSpeed:'Vitesse de défilement',
       flipTurn:'Retourner la carte pour le sens',
       setLearning:'Apprentissage',setLook:'Apparence',setVoice:'Lecture à voix haute',setAi:'IA',setData:'Mes données',
       nav:'Navigation principale',today:'Aujourd’hui',words:'Mots',study:'Étudier',ai:'IA',stats:'Statistiques',profile:'Profil',back:'Retour',menu:'Menu',menuClose:'Fermer le menu',addedWords:'Mots ajoutés',addedTapClose:'Touchez pour fermer',orbNewWord:'Nouveaux mots',orbMemorized:'Mémorisé',photoAdd:'Ajouter une photo',photoChange:'Changer la photo',photoRemove:'Supprimer la photo',photoView:'Agrandir la photo de profil',photoRemoveTitle:'Supprimer la photo ?',photoRemoveText:'Votre photo de profil est effacée de cet appareil. Vous pourrez la rajouter plus tard.',photoRemoveYes:'Supprimer',photoTitle:'Photo de profil',photoHelp:'Faites glisser pour la placer, pincez ou utilisez le curseur pour zoomer. La partie à l’intérieur du cercle est utilisée.',photoZoom:'Zoom',photoStage:'Zone de la photo : les flèches la déplacent, + et - zooment',photoSave:'Enregistrer',photoCancel:'Annuler',photoBad:'Ce fichier n’a pas pu être ouvert comme image. Choisissez une image de 15 Mo maximum.',photoSaveFailed:'La photo n’a pas pu être enregistrée : il n’y a pas assez de place sur cet appareil.',dayWordsLabel:'{day}, {kind} : {n} mots. Afficher les mots',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} mots',dayWordsMore:'et {n} de plus',
@@ -154,6 +157,7 @@
       aboutTitle:'À propos',version:'Version',aboutWords:'L’ordre des mots prêts à l’emploi s’appuie sur la liste de fréquence hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium et le paiement de cette version sont des simulations : il n’y a ni vrai paiement ni serveur.',docUpdated:'Dernière mise à jour',docContents:'Sur cette page',docDraft:'Brouillon',leadHelp:'Un court guide pour utiliser VocVoc.',leadPrivacy:'Explique ce qui est conservé et où.',leadTerms:'Les règles qui s’appliquent à l’utilisation de VocVoc.',aboutData:'Vos données',aboutDataValue:'Uniquement sur cet appareil',aboutCredits:'Crédits'
     },
     de:{
+      flipSpeed:'Tempo des Weiterblätterns',
       flipTurn:'Karte zur Bedeutung drehen',
       setLearning:'Lernen',setLook:'Darstellung',setVoice:'Vorlesen',setAi:'KI',setData:'Meine Daten',
       nav:'Hauptnavigation',today:'Heute',words:'Wörter',study:'Lernen',ai:'KI',stats:'Statistik',profile:'Profil',back:'Zurück',menu:'Menü',menuClose:'Menü schließen',addedWords:'Hinzugefügte Wörter',addedTapClose:'Zum Schließen tippen',orbNewWord:'Neue Wörter',orbMemorized:'Gelernt',photoAdd:'Foto hinzufügen',photoChange:'Foto ändern',photoRemove:'Foto entfernen',photoView:'Profilfoto vergrößern',photoRemoveTitle:'Foto entfernen?',photoRemoveText:'Ihr Profilfoto wird von diesem Gerät gelöscht. Sie können es später wieder hinzufügen.',photoRemoveYes:'Entfernen',photoTitle:'Profilfoto',photoHelp:'Zum Platzieren ziehen, zum Zoomen zwei Finger oder den Regler verwenden. Der Teil im Kreis wird verwendet.',photoZoom:'Zoom',photoStage:'Fotobereich: Pfeiltasten verschieben, + und - zoomen',photoSave:'Speichern',photoCancel:'Abbrechen',photoBad:'Diese Datei konnte nicht als Bild geöffnet werden. Wählen Sie ein Bild bis 15 MB.',photoSaveFailed:'Das Foto konnte nicht gespeichert werden: Auf diesem Gerät ist nicht genug Platz.',dayWordsLabel:'{day}, {kind}: {n} Wörter. Wörter anzeigen',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} Wörter',dayWordsMore:'und {n} weitere',
@@ -188,6 +192,7 @@
       aboutTitle:'Über',version:'Version',aboutWords:'Die Reihenfolge der fertigen Wörter beruht auf der Häufigkeitsliste hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium und Zahlung in dieser Version sind Simulationen: Es gibt keine echte Zahlung und keinen Server.',docUpdated:'Zuletzt aktualisiert',docContents:'Auf dieser Seite',docDraft:'Entwurf',leadHelp:'Ein kurzer Leitfaden zur Nutzung von VocVoc.',leadPrivacy:'Erklärt, was wo gespeichert wird.',leadTerms:'Die Regeln für die Nutzung von VocVoc.',aboutData:'Ihre Daten',aboutDataValue:'Nur auf diesem Gerät',aboutCredits:'Quellen'
     },
     es:{
+      flipSpeed:'Velocidad de avance',
       flipTurn:'Girar la tarjeta para ver el significado',
       setLearning:'Aprendizaje',setLook:'Apariencia',setVoice:'Lectura en voz alta',setAi:'IA',setData:'Mis datos',
       nav:'Navegación principal',today:'Hoy',words:'Palabras',study:'Estudiar',ai:'IA',stats:'Estadísticas',profile:'Perfil',back:'Atrás',menu:'Menú',menuClose:'Cerrar menú',addedWords:'Palabras añadidas',addedTapClose:'Toca para cerrar',orbNewWord:'Palabras nuevas',orbMemorized:'Memorizado',photoAdd:'Añadir foto',photoChange:'Cambiar foto',photoRemove:'Quitar foto',photoView:'Ampliar la foto de perfil',photoRemoveTitle:'¿Quitar la foto?',photoRemoveText:'Tu foto de perfil se borra de este dispositivo. Puedes volver a añadirla más tarde.',photoRemoveYes:'Quitar',photoTitle:'Foto de perfil',photoHelp:'Arrastra para colocarla; pellizca o usa el control deslizante para ampliar. Se usa la parte que queda dentro del círculo.',photoZoom:'Zoom',photoStage:'Zona de la foto: las flechas la mueven, + y - amplían',photoSave:'Guardar',photoCancel:'Cancelar',photoBad:'Este archivo no se pudo abrir como imagen. Elige una imagen de hasta 15 MB.',photoSaveFailed:'No se pudo guardar la foto: no hay espacio suficiente en este dispositivo.',dayWordsLabel:'{day}, {kind}: {n} palabras. Mostrar las palabras',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} palabras',dayWordsMore:'y {n} más',
@@ -222,6 +227,7 @@
       aboutTitle:'Acerca de',version:'Versión',aboutWords:'El orden de las palabras listas se basa en la lista de frecuencia hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium y el pago de esta versión son simulaciones: no hay pago ni servidor reales.',docUpdated:'Última actualización',docContents:'En esta página',docDraft:'Borrador',leadHelp:'Una guía breve para usar VocVoc.',leadPrivacy:'Explica qué se guarda y dónde.',leadTerms:'Las normas que se aplican al usar VocVoc.',aboutData:'Tus datos',aboutDataValue:'Solo en este dispositivo',aboutCredits:'Créditos'
     },
     it:{
+      flipSpeed:'Velocità di avanzamento',
       flipTurn:'Gira la carta per il significato',
       setLearning:'Apprendimento',setLook:'Aspetto',setVoice:'Lettura ad alta voce',setAi:'IA',setData:'I miei dati',
       nav:'Navigazione principale',today:'Oggi',words:'Parole',study:'Studia',ai:'IA',stats:'Statistiche',profile:'Profilo',back:'Indietro',menu:'Menu',menuClose:'Chiudi il menu',addedWords:'Parole aggiunte',addedTapClose:'Tocca per chiudere',orbNewWord:'Parole nuove',orbMemorized:'Memorizzato',photoAdd:'Aggiungi una foto',photoChange:'Cambia foto',photoRemove:'Rimuovi foto',photoView:'Ingrandisci la foto del profilo',photoRemoveTitle:'Rimuovere la foto?',photoRemoveText:'La tua foto del profilo viene eliminata da questo dispositivo. Potrai aggiungerla di nuovo più tardi.',photoRemoveYes:'Rimuovi',photoTitle:'Foto del profilo',photoHelp:'Trascina per posizionarla, pizzica o usa il cursore per ingrandire. Viene usata la parte dentro il cerchio.',photoZoom:'Zoom',photoStage:'Area della foto: le frecce la spostano, + e - ingrandiscono',photoSave:'Salva',photoCancel:'Annulla',photoBad:'Questo file non si può aprire come immagine. Scegli un’immagine fino a 15 MB.',photoSaveFailed:'Non è stato possibile salvare la foto: su questo dispositivo non c’è abbastanza spazio.',dayWordsLabel:'{day}, {kind}: {n} parole. Mostra le parole',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} parole',dayWordsMore:'e altre {n}',
@@ -436,6 +442,7 @@
     study:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/>',
     stats:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
     menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+    gauge:'<path d="M4 18a9 9 0 1 1 16 0"/><path d="M12 14l4-5"/><circle cx="12" cy="14" r="1.500"/>',
     turn:'<path d="M20 11a8 8 0 0 0-14.500-4.500M4 13a8 8 0 0 0 14.500 4.500"/><path d="M5 3v4h4M19 21v-4h-4"/>',
     look:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.2" r="1"/><circle cx="15" cy="7.6" r="1"/>',
     voice:'<path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>',
@@ -1118,20 +1125,42 @@
     syncTurnButton(button);
     return button;
   }
+  /* How fast auto-advance goes, as a multiple of its usual waits; kept in this browser. The slider opens from its own button, above the two others over the play button. */
+  const FLIP_SPEED_KEY='VOCVOC_FLIP_SPEED';
+  const flipSpeed=()=>{const value=Number(store.get(FLIP_SPEED_KEY));return value>=.5&&value<=2?value:1;};
+  const speedText=value=>value.toLocaleString(lang())+'×';
+  function closeSpeed(){
+    document.querySelectorAll('.v2-flip-speed-panel').forEach(panel=>{panel.hidden=true;});
+    document.querySelectorAll('.v2-flip-speed').forEach(button=>button.setAttribute('aria-expanded','false'));
+  }
+  function syncSpeedButton(button){button.hidden=!flipPlay;if(!flipPlay)closeSpeed();}
+  function speedControl(){
+    const value=h('output',{text:speedText(flipSpeed())});
+    const slider=h('input',{type:'range',min:'0.5',max:'2',step:'0.25',value:String(flipSpeed()),'aria-label':t('flipSpeed'),
+      oninput:()=>{store.set(FLIP_SPEED_KEY,slider.value);value.textContent=speedText(Number(slider.value));},
+      onkeydown:event=>{if(event.key!=='Escape')event.stopPropagation();}});                         // the arrows move the slider, not the cards
+    const panel=h('div',{class:'v2-flip-speed-panel',hidden:true},slider,value);
+    const button=h('button',{type:'button',class:'v2-flip-speed','aria-label':t('flipSpeed'),title:t('flipSpeed'),'aria-expanded':'false',onclick:event=>{
+      event.stopPropagation();const open=panel.hidden;closeSpeed();panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+    }},icon('gauge'));
+    syncSpeedButton(button);
+    return h('div',{class:'v2-flip-speed-box'},button,panel);
+  }
+  document.addEventListener('pointerdown',event=>{if(!event.target.closest?.('.v2-flip-speed-box'))closeSpeed();},true);
   const isMemorizedCard=word=>{try{const key=normalizeHistoryKey(word);return getMemorizedWords().some(w=>normalizeHistoryKey(w)===key);}catch(_){return false;}};
   function syncPlayButton(button){
     button.setAttribute('aria-pressed',String(flipPlay));
     button.setAttribute('aria-label',t(flipPlay?'flipPlayStop':'flipPlay'));
     button.title=t(flipPlay?'flipPlayStop':'flipPlay');
   }
-  function stopFlipPlay(){flipPlay=false;flipPlayKey=null;clearInterval(flipPlayTimer);flipPlayTimer=null;document.querySelectorAll('.v2-flip-play').forEach(syncPlayButton);document.querySelectorAll('.v2-flip-turn').forEach(syncTurnButton);}
+  function stopFlipPlay(){flipPlay=false;flipPlayKey=null;clearInterval(flipPlayTimer);flipPlayTimer=null;document.querySelectorAll('.v2-flip-play').forEach(syncPlayButton);document.querySelectorAll('.v2-flip-turn').forEach(syncTurnButton);document.querySelectorAll('.v2-flip-speed').forEach(syncSpeedButton);}
   function flipPlayTick(){
     if(!flipSession){stopFlipPlay();return;}
     const session=flipSession,card=session.cards[session.index];if(!card)return;
     const key=card.word+'|'+session.flipped,now=Date.now();
     if(flipReading){flipPlaySince=now;return;}                                        // the sentences are being read: the card stays
     if(key!==flipPlayKey||session.sliding||session.dragging||document.querySelector('#historyDetails.open,#relatedWordPopup.open')){flipPlayKey=key;flipPlaySince=now;return;}   // something changed (or a panel is open): wait again
-    if(now-flipPlaySince<(isMemorizedCard(card.word)?1000:2000))return;
+    if(now-flipPlaySince<(isMemorizedCard(card.word)?1000:2000)/flipSpeed())return;
     flipPlaySince=now;
     if(!session.flipped&&flipTurn)toggleFlip();
     else if(session.cards.length>1)moveFlip(1);
@@ -1145,6 +1174,7 @@
       if(flipPlay)flipPlayTimer=setInterval(flipPlayTick,150);
       document.querySelectorAll('.v2-flip-play').forEach(syncPlayButton);
       document.querySelectorAll('.v2-flip-turn').forEach(syncTurnButton);
+      document.querySelectorAll('.v2-flip-speed').forEach(syncSpeedButton);
     }},play,pause);
     syncPlayButton(button);
     return button;
@@ -1175,7 +1205,7 @@
     ['#flipOverlay .flip-panel',host=>host.append(moreButton())],
     ['#flipOverlay .flip-layout',host=>host.append(
       h('div',{class:'flip-sound'},speakButton(()=>document.querySelector('#flipOverlay [data-flip-face="front"] .flip-word-text')?.textContent||'',{kind:'word',word:()=>flipWord()})),
-      h('div',{class:'flip-bottom'},autoReadButton(),sentencesButton(),playButton(),turnButton()))]
+      h('div',{class:'flip-bottom'},autoReadButton(),sentencesButton(),h('div',{class:'v2-flip-stack'},playButton(),turnButton(),speedControl())))]
   ];
   function decorateSpeech(node){
     for(const [selector,decorate] of SPEECH_TARGETS){
