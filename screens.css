@@ -772,3 +772,11 @@ body .v2-settings .settings-panel-body{gap:20px}
 #flipOverlay.flip-full .v2-flip-stack>.v2-flip-turn,#flipOverlay.flip-full .v2-flip-stack>.v2-flip-speed-box{bottom:auto;top:calc(100% + 8px)}
 #flipOverlay.flip-full .v2-flip-stack>.v2-flip-speed-box{top:calc(200% + 16px)}
 #flipOverlay.flip-full .v2-flip-speed-panel{right:auto;left:0;bottom:auto;top:calc(100% + 8px)}
+/* turn and speed are smaller than the buttons of the row, centred over the play button */
+.flip-bottom .v2-flip-stack>.v2-flip-turn,.flip-bottom .v2-flip-stack>.v2-flip-speed-box{left:6px;bottom:calc(100% + 10px)}
+.flip-bottom .v2-flip-stack>.v2-flip-speed-box{bottom:calc(100% + 64px)}
+.flip-bottom .v2-flip-stack>.v2-flip-turn,.flip-bottom .v2-flip-stack .v2-flip-speed{width:44px;height:44px}
+.flip-bottom .v2-flip-stack>.v2-flip-turn .v2-icon svg,.flip-bottom .v2-flip-stack .v2-flip-speed .v2-icon svg{width:22px;height:22px}
+#flipOverlay.flip-full .flip-bottom .v2-flip-stack>.v2-flip-turn,#flipOverlay.flip-full .flip-bottom .v2-flip-stack>.v2-flip-speed-box{left:4px;bottom:auto;top:calc(100% + 8px)}
+#flipOverlay.flip-full .flip-bottom .v2-flip-stack>.v2-flip-speed-box{top:calc(100% + 56px)}
+#flipOverlay.flip-full .flip-bottom .v2-flip-stack>.v2-flip-turn,#flipOverlay.flip-full.flip-menu-open .flip-bottom .v2-flip-stack .v2-flip-speed{width:40px;height:40px}

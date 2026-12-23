@@ -1125,23 +1125,26 @@
     syncTurnButton(button);
     return button;
   }
-  /* How fast auto-advance goes, as a multiple of its usual waits; kept in this browser. The slider opens from its own button, above the two others over the play button. */
-  const FLIP_SPEED_KEY='VOCVOC_FLIP_SPEED';
-  const flipSpeed=()=>{const value=Number(store.get(FLIP_SPEED_KEY));return value>=.5&&value<=2?value:1;};
-  const speedText=value=>value.toLocaleString(lang())+'×';
+  /* How long auto-advance waits, in seconds (a memorized word half of it); kept in this browser. The slider opens from its own button, above the two others over the play button.
+     The cards are drawn again on every step, so the open slider is remembered here, and the cards wait while it is open. */
+  const FLIP_SECONDS_KEY='VOCVOC_FLIP_SECONDS';
+  let speedOpen=false;
+  const flipSeconds=()=>{const value=Number(store.get(FLIP_SECONDS_KEY));return value>=1&&value<=10?value:2;};
+  const secondsText=value=>value+(lang()==='tr'?' sn':' s');
   function closeSpeed(){
+    speedOpen=false;
     document.querySelectorAll('.v2-flip-speed-panel').forEach(panel=>{panel.hidden=true;});
     document.querySelectorAll('.v2-flip-speed').forEach(button=>button.setAttribute('aria-expanded','false'));
   }
   function syncSpeedButton(button){button.hidden=!flipPlay;if(!flipPlay)closeSpeed();}
   function speedControl(){
-    const value=h('output',{text:speedText(flipSpeed())});
-    const slider=h('input',{type:'range',min:'0.5',max:'2',step:'0.25',value:String(flipSpeed()),'aria-label':t('flipSpeed'),
-      oninput:()=>{store.set(FLIP_SPEED_KEY,slider.value);value.textContent=speedText(Number(slider.value));},
+    const value=h('output',{text:secondsText(flipSeconds())});
+    const slider=h('input',{type:'range',min:'1',max:'10',step:'1',value:String(flipSeconds()),'aria-label':t('flipSpeed'),
+      oninput:()=>{store.set(FLIP_SECONDS_KEY,slider.value);value.textContent=secondsText(Number(slider.value));},
       onkeydown:event=>{if(event.key!=='Escape')event.stopPropagation();}});                         // the arrows move the slider, not the cards
-    const panel=h('div',{class:'v2-flip-speed-panel',hidden:true},slider,value);
-    const button=h('button',{type:'button',class:'v2-flip-speed','aria-label':t('flipSpeed'),title:t('flipSpeed'),'aria-expanded':'false',onclick:event=>{
-      event.stopPropagation();const open=panel.hidden;closeSpeed();panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
+    const panel=h('div',{class:'v2-flip-speed-panel',hidden:!speedOpen},slider,value);
+    const button=h('button',{type:'button',class:'v2-flip-speed','aria-label':t('flipSpeed'),title:t('flipSpeed'),'aria-expanded':String(speedOpen),onclick:event=>{
+      event.stopPropagation();const open=panel.hidden;closeSpeed();speedOpen=open;panel.hidden=!open;button.setAttribute('aria-expanded',String(open));
     }},icon('gauge'));
     syncSpeedButton(button);
     return h('div',{class:'v2-flip-speed-box'},button,panel);
@@ -1158,9 +1161,9 @@
     if(!flipSession){stopFlipPlay();return;}
     const session=flipSession,card=session.cards[session.index];if(!card)return;
     const key=card.word+'|'+session.flipped,now=Date.now();
-    if(flipReading){flipPlaySince=now;return;}                                        // the sentences are being read: the card stays
+    if(flipReading||speedOpen){flipPlaySince=now;return;}                                        // the sentences are being read: the card stays
     if(key!==flipPlayKey||session.sliding||session.dragging||document.querySelector('#historyDetails.open,#relatedWordPopup.open')){flipPlayKey=key;flipPlaySince=now;return;}   // something changed (or a panel is open): wait again
-    if(now-flipPlaySince<(isMemorizedCard(card.word)?1000:2000)/flipSpeed())return;
+    if(now-flipPlaySince<flipSeconds()*(isMemorizedCard(card.word)?500:1000))return;
     flipPlaySince=now;
     if(!session.flipped&&flipTurn)toggleFlip();
     else if(session.cards.length>1)moveFlip(1);
