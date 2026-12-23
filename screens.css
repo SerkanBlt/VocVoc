@@ -715,3 +715,16 @@ body .ui-panel-close:focus-visible{outline:2px solid var(--primary);outline-offs
 .v2-chat .v2-ai-controls .v2-ai-input{flex:1 1 0;width:0}
 .v2-chat .v2-ai-controls .ui-button{flex:none;width:auto;margin:0;padding-left:12px;padding-right:12px}
 .v2-chat .v2-ai-controls[hidden]{display:none}
+/* ---------- the close button stands in the same place everywhere: 12px from the right edge, its centre 32px from the top of a screen or one-row header ---------- */
+body .ui-panel-header .ui-panel-close{right:12px;top:32px}
+body .ui-panel-header{min-height:64px}
+.ui-panel-header :has(>.ui-panel-close){align-self:flex-start;align-items:center}
+.ui-panel-header :has(>.ui-panel-close)>*{margin-top:0;margin-bottom:0;align-self:center}
+#flipOverlay .flip-close,#flipOverlay .flip-exit-full{top:max(14px,env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px))}
+#flipOverlay .flip-full-btn{right:calc(max(12px,env(safe-area-inset-right,0px)) + 44px)}
+#flipOverlay .flip-menu-btn{left:max(12px,env(safe-area-inset-left,0px))}
+#flipOverlay .flip-filters{left:max(12px,env(safe-area-inset-left,0px))}
+body.v2 #historyPanel.words-open #wordsPanelHead{padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:6px}
+body .v2-popup-close{margin:0 -6px 0 0}
+body .v2-study-bar{margin-top:-4px;margin-right:-4px}
+body .v2-drawer-head{height:64px;padding-right:12px}
