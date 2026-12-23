@@ -59,13 +59,24 @@
   const list=items=>Array.isArray(items)?items.filter(item=>typeof item==='string'&&item.trim()):[];
   const speechLang=()=>SPEECH_LANG[AI().context().target]||'fr-FR';
   const SpeechRec=()=>window.SpeechRecognition||window.webkitSpeechRecognition||null;
+  // Read sentence by sentence, so that a question, an exclamation and a plain sentence do not all sound the same.
+  const sentences=text=>String(text||'').replace(/\s+/g,' ').match(/\S.*?(?:[.!?…]+["»”’)]*(?=\s|$)|$)/g)||[];
+  const tone=(sentence,index)=>{const end=sentence.replace(/["»”’)\s]+$/,'').slice(-1);
+    return end==='?'?{pitch:1.12,rate:.97}:end==='!'?{pitch:1.18,rate:1.04}:end==='…'?{pitch:.94,rate:.9}:{pitch:index%2?.97:1.02,rate:1};};
+  let queued=[];                                                              // kept: a browser may drop the end event of an utterance nobody holds
   function speak(text,{onend}={}){
-    const synth=window.speechSynthesis;
-    if(!synth||!text){onend?.();return;}
+    const synth=window.speechSynthesis,parts=sentences(text);
+    if(!synth||!parts.length){onend?.();return;}
     synth.cancel();
-    const utterance=new SpeechSynthesisUtterance(text);utterance.lang=speechLang();utterance.rate=.95;
-    utterance.onend=utterance.onerror=()=>onend?.();
-    synth.speak(utterance);
+    const voice=window.VocVocSpeech?.voice(),base=(window.VocVocSpeech?.rate()||1)*.95;
+    queued=parts.map((part,index)=>{
+      const utterance=new SpeechSynthesisUtterance(part),{pitch,rate}=tone(part,index);
+      utterance.lang=speechLang();if(voice){utterance.voice=voice;utterance.lang=String(voice.lang||utterance.lang).replace('_','-');}
+      utterance.pitch=pitch;utterance.rate=base*rate;
+      return utterance;
+    });
+    const last=queued[queued.length-1];last.onend=last.onerror=()=>onend?.();
+    for(const utterance of queued)synth.speak(utterance);
   }
   const stopSpeaking=()=>{try{window.speechSynthesis?.cancel();}catch(_){}};
   // An error on a page: its text, a retry button and, when the key is missing or refused, a way to Settings.

@@ -749,3 +749,9 @@ body .v2-settings .settings-panel-body{gap:20px}
 .v2-settings .settings-card>details.settings-row .ui-panel-actions{margin-top:12px}
 .v2-settings .settings-card>p.settings-hint{margin:0;padding:0 14px 12px}
 .v2-settings .settings-dropdown .ui-dropdown-label{min-width:0;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap}
+/* Flip: turn to the meaning or not, while auto-advance runs */
+.flip-bottom .v2-flip-turn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;margin:0;padding:0;border:1px solid var(--border);border-radius:50%;background:var(--card-bg);color:var(--primary);cursor:pointer;flex:none}
+.flip-bottom .v2-flip-turn[hidden]{display:none}
+.flip-bottom .v2-flip-turn .v2-icon svg{width:28px;height:28px}
+.flip-bottom .v2-flip-turn[aria-pressed="true"]{background:var(--primary);color:var(--bg)}
+.flip-bottom .v2-flip-turn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
