@@ -696,3 +696,22 @@ body .ui-panel-close:focus-visible{outline:2px solid var(--primary);outline-offs
 #flipOverlay.flip-full.flip-menu-open .flip-bottom{display:flex;position:fixed;top:168px;left:12px;z-index:6;gap:8px;padding:0}
 #flipOverlay.flip-full.flip-menu-open .flip-bottom>button{width:48px;height:48px}
 #flipOverlay.flip-full.flip-menu-open .flip-panel>.v2-flip-more{display:inline-flex;position:fixed;top:224px;bottom:auto;left:18px;background:var(--card-bg)}
+/* chat room: bubbles, the newest at the bottom; while talking the card fills the page */
+.v2-ai-setup-row>div{display:flex;flex:1 1 140px;flex-direction:column;gap:4px;min-width:0}
+.v2-ai-setup-row .settings-dropdown{width:100%}
+.v2-chat.v2-chat-live{display:flex;flex-direction:column;box-sizing:border-box;height:calc(100dvh - var(--v2-bar-h) - env(safe-area-inset-top,0px) - 40px);min-height:360px;margin-bottom:0}
+.v2-chat .v2-ai-log{display:flex;flex-direction:column;gap:6px}
+.v2-chat.v2-chat-live .v2-ai-log{flex:1 1 0;min-height:0;max-height:none}
+.v2-chat .v2-ai-log>:first-child{margin-top:auto}
+.v2-chat .v2-ai-line{box-sizing:border-box;max-width:82%;margin:0;padding:8px 12px;border-radius:16px;line-height:1.4;overflow-wrap:anywhere}
+.v2-chat .v2-ai-line.tutor{align-self:flex-start;background:color-mix(in srgb,var(--text) 9%,var(--card-bg));border-bottom-left-radius:4px}
+.v2-chat .v2-ai-line.me{align-self:flex-end;background:color-mix(in srgb,var(--primary) 24%,var(--card-bg));color:var(--text);border-bottom-right-radius:4px}
+/* Flip in full screen, held sideways: a bigger word */
+@media(orientation:landscape){
+  #flipOverlay.flip-full .flip-word{font-size:clamp(3rem,14vw,12rem)}
+  #flipOverlay.flip-full .flip-meaning{font-size:clamp(1.5rem,5vw,3.5rem)}
+}
+.v2-chat .v2-ai-controls{flex-wrap:nowrap}
+.v2-chat .v2-ai-controls .v2-ai-input{flex:1 1 0;width:0}
+.v2-chat .v2-ai-controls .ui-button{flex:none;width:auto;margin:0;padding-left:12px;padding-right:12px}
+.v2-chat .v2-ai-controls[hidden]{display:none}

@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.13">
+  <meta name="vocvoc-shell" content="1.45.14">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -4930,6 +4930,27 @@ window.addEventListener("keydown",event=>{
   event.preventDefault();event.stopImmediatePropagation();
   if(area.classList.contains("flip-menu-open"))toggleFlipMenu();else setFlipFull(false);
 },true);
+/* The screen does not go dark while the Flip is open. */
+let flipWakeLock=null,flipWakeAsking=false;
+async function keepScreenOn(){
+  if(flipWakeLock||flipWakeAsking||!navigator.wakeLock||document.visibilityState!=="visible"||!document.getElementById("flipOverlay")?.classList.contains("open"))return;
+  flipWakeAsking=true;
+  try{
+    const lock=await navigator.wakeLock.request("screen");
+    if(!document.getElementById("flipOverlay").classList.contains("open"))await lock.release();
+    else{flipWakeLock=lock;lock.addEventListener("release",()=>{if(flipWakeLock===lock)flipWakeLock=null;});}
+  }catch(_){}                                                                      // refused (battery saver ...): the Flip works as before
+  flipWakeAsking=false;
+}
+function releaseScreen(){const lock=flipWakeLock;flipWakeLock=null;lock?.release().catch(()=>{});}
+document.addEventListener("visibilitychange",keepScreenOn);
+// in full screen a tap on the card closes the open menu, and does nothing else
+window.addEventListener("click",event=>{
+  const area=document.getElementById("flipOverlay");
+  if(!area?.classList.contains("flip-full")||!area.classList.contains("flip-menu-open"))return;
+  if(!event.target.closest?.("#flipOverlay .flip-panel")||event.target.closest(".v2-flip-more"))return;
+  event.preventDefault();event.stopImmediatePropagation();toggleFlipMenu();
+},true);
 function fitFlipWord(){
   const button=document.getElementById("flipCard");
   const text=button?.querySelector(".flip-word-text");
@@ -4975,6 +4996,7 @@ function renderFlip(){
   area.flipWordResizeObserver=new ResizeObserver(fitFlipWord);
   area.flipWordResizeObserver.observe(document.getElementById("flipCard"));
   requestAnimationFrame(fitFlipWord);
+  requestAnimationFrame(keepScreenOn);                                             // the overlay is open by the next frame
   enableFlipMemorizeDrag();
 }
 function toggleFlip(){
@@ -5033,7 +5055,7 @@ function closeFlip(){
   area.resetFlipMemorizeDrag?.();
   area.flipWordResizeObserver?.disconnect();
   if(area.classList.contains("flip-full")){area.classList.remove("flip-full","flip-menu-open");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
-  area.classList.remove("open");area.innerHTML="";flipSession=null;
+  area.classList.remove("open");area.innerHTML="";flipSession=null;releaseScreen();
   syncPopupScrollLock();
   if(wasOpen)document.getElementById("flipButton")?.focus({preventScroll:true});
 }

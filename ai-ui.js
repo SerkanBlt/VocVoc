@@ -145,7 +145,7 @@
     const auto=h('input',{type:'checkbox',checked:true,onchange:()=>{handsFree=auto.checked;}});
     const controls=h('div',{class:'v2-ai-controls'},Rec?mic:null,input,sendBtn);
     const setBusy=value=>{busy=value;for(const b of [mic,sendBtn,endBtn,input])b.disabled=value;};
-    const line=(who,text)=>{log.append(h('p',{class:'v2-ai-line '+who},h('strong',{text:t(who==='me'?'you':'tutor')+': '}),text));log.scrollTop=log.scrollHeight;};
+    const line=(who,text)=>{log.append(h('p',{class:'v2-ai-line '+who},h('strong',{class:'sr-only',text:t(who==='me'?'you':'tutor')+': '}),text));log.scrollTop=log.scrollHeight;};
     async function turn(){
       setBusy(true);status(state,t('thinking'));
       try{
@@ -183,29 +183,32 @@
       }catch(error){ended=false;showError(state,error,finish);setBusy(false);}
     }
     input.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();submit(input.value);}});
-    cleanup=()=>{ended=true;stopListening();stopSpeaking();chooser.close();};
+    cleanup=()=>{ended=true;stopListening();stopSpeaking();chooser.close();follow.disconnect();};
     syncMic();
     for(const node of [controls,endBtn])node.hidden=true;                          // nothing to say or end before the talk begins
     const startBtn=h('button',{type:'button',class:'ui-button'},t('start'));
     const minimum=Math.min(STORY_MIN,listEntries().length);
     const chooser=wordChooser(ctx,(few,count)=>{startBtn.disabled=few<minimum;return few<minimum?count+' · '+fill(t('chatMin'),{min:minimum}):count;});
-    const level=h('select',{class:'ui-input','aria-label':t('chatLevel')},['A1','A2','B1','B2','C1','C2'].map(value=>h('option',{value,selected:value===ctx.level,text:value})));
+    const level=appDropdown('aiChatLevel',t('chatLevel'),['A1','A2','B1','B2','C1','C2'].map(value=>[value,value]),ctx.level);
     // the model reads the topic in English; an own topic goes as typed
     const TOPICS=[['topicFree',''],['topicDaily','daily life'],['topicTravel','travel'],['topicFood','at a restaurant or café'],['topicShop','shopping'],['topicWork','work'],['topicSchool','school'],['topicHealth','health'],['topicOwn',null]];
     const own=h('input',{type:'text',class:'ui-input',maxlength:'80',placeholder:t('chatOwnTopic'),'aria-label':t('chatOwnTopic'),hidden:true});
-    const topic=h('select',{class:'ui-input','aria-label':t('chatTopic'),onchange:()=>{own.hidden=TOPICS[topic.selectedIndex][1]!==null;}},TOPICS.map(([key])=>h('option',{text:t(key)})));
+    const topic=appDropdown('aiChatTopic',t('chatTopic'),TOPICS.map(([key],index)=>[String(index),t(key)]),'0',value=>{own.hidden=TOPICS[value][1]!==null;});
     const setupBox=h('div',{class:'v2-ai-setup'},chooser.chips,chooser.count,
-      h('div',{class:'v2-ai-setup-row'},h('label',{},h('span',{class:'v2-muted',text:t('chatLevel')}),level),h('label',{},h('span',{class:'v2-muted',text:t('chatTopic')}),topic)),own);
+      h('div',{class:'v2-ai-setup-row'},h('div',{},h('span',{class:'v2-muted',text:t('chatLevel')}),level.node),h('div',{},h('span',{class:'v2-muted',text:t('chatTopic')}),topic.node)),own);
     const chosenLine=h('p',{class:'v2-muted',hidden:true});
-    const view=kit.page(kit.heading(t('chatPage')),h('div',{class:'v2-card'},setupBox,chosenLine,
+    const card=h('div',{class:'v2-card v2-chat'},setupBox,chosenLine,
       Rec?h('label',{class:'v2-ai-check'},auto,' ',t('handsFree')):h('p',{class:'v2-muted',text:t('noVoiceInput')}),
-      log,state,controls,h('div',{class:'v2-actions'},endBtn)));
+      log,state,controls,h('div',{class:'v2-actions'},endBtn));
+    const view=kit.page(kit.heading(t('chatPage')),card);
+    // whatever grows under the talk, its last message stays in sight
+    const follow=new ResizeObserver(()=>{log.scrollTop=log.scrollHeight;});follow.observe(log);
     // The conversation begins by itself: the tutor speaks first.
     startBtn.onclick=()=>{
-      const picked=TOPICS[topic.selectedIndex][1];
-      setup={words:chooser.words(),level:level.value,topic:picked===null?own.value.trim():picked};
-      chosenLine.textContent=[setup.level,topic.selectedIndex&&(picked===null?setup.topic:topic.value),setup.words.join(' · ')].filter(Boolean).join(' — ');
-      chosenLine.hidden=false;setupBox.remove();startBtn.remove();controls.hidden=false;endBtn.hidden=false;begin();
+      const index=Number(topic.value()),picked=TOPICS[index][1];
+      setup={words:chooser.words(),level:level.value(),topic:picked===null?own.value.trim():picked};
+      chosenLine.textContent=[setup.level,index&&(picked===null?setup.topic:t(TOPICS[index][0])),setup.words.join(' · ')].filter(Boolean).join(' — ');
+      chosenLine.hidden=false;card.classList.add('v2-chat-live');setupBox.remove();startBtn.remove();controls.hidden=false;endBtn.hidden=false;begin();
     };
     log.before(startBtn);chooser.paint();
     return view;
@@ -312,6 +315,15 @@
     return {chips,count,paint,words:()=>[...selected],close:()=>closePicker?.()};
   }
 
+  function appDropdown(id,name,options,selected,onChange){
+    const h=kit.h,first=options.find(([key])=>key===selected)||options[0];
+    const label=h('span',{class:'settings-dropdown-label ui-dropdown-label',text:first[1]}),input=h('input',{type:'hidden',value:first[0]});
+    const node=h('div',{class:'settings-dropdown ui-dropdown',id},
+      h('button',{type:'button',class:'settings-dropdown-trigger ui-dropdown-trigger','aria-expanded':'false','aria-label':name,onclick:()=>window.toggleUiDropdown(id)},label,h('span',{class:'settings-dropdown-chevron ui-chevron','aria-hidden':'true'})),
+      h('div',{class:'settings-dropdown-menu ui-dropdown-menu'},options.map(([key,text])=>h('button',{type:'button',class:'ui-dropdown-option'+(key===first[0]?' selected':''),'data-value':key,onclick:()=>{window.selectUiDropdown(id,key,text);onChange?.(key);}},text))),input);
+    return {node,value:()=>input.value};
+  }
+
   /* ---------- story ---------- */
   function storyScreen(){
     const h=kit.h;
@@ -365,8 +377,9 @@
         if(reading){stopSpeaking();reading=false;listenBtn.textContent=t('listen');return;}
         reading=true;listenBtn.textContent=t('stopListen');speak(story.text.replace(/\*\*/g,'').replace(/\n+/g,' '),{onend:()=>{reading=false;listenBtn.textContent=t('listen');}});
       }},t('listen'));
-      return h('div',{class:'v2-card'},h('h2',{text:String(story.title||'')}),textNodes(story.text,words),h('p',{class:'v2-muted',text:t('tapWord')}),
-        h('div',{class:'v2-actions'},listenBtn,trBtn),tr,quizView(story));
+      const quiz=quizView(story);
+      return h('div',{},h('div',{class:'v2-card'},h('h2',{text:String(story.title||'')}),textNodes(story.text,words),h('p',{class:'v2-muted',text:t('tapWord')}),
+        h('div',{class:'v2-actions'},listenBtn,trBtn),tr),quiz?h('div',{class:'v2-card v2-ai-quiz'},quiz):null);
     }
     function quizView(story){
       const questions=(Array.isArray(story.quiz)?story.quiz:[]).filter(q=>q&&Array.isArray(q.options)&&q.options.length>=2&&Number.isInteger(q.answer)&&q.options[q.answer]!=null);
