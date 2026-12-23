@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.12">
+  <meta name="vocvoc-shell" content="1.45.13">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2614,7 +2614,7 @@ const I18N={
     flip:"Flip",flipHint:"Tap to flip",previousCard:"Previous card",nextCard:"Next card",flipEmpty:"No saved word with a meaning is available.",
     settings:"Settings",originalLanguage:"Original language",learningLanguage:"Learning language",appLanguage:"App language",
     difficulty:"Word difficulty",dailyLimit:"Daily word limit",theme:"Theme",fontSize:"Font size",openAction:"Open",resetAction:"Reset",showArchive:"Show archive",resetProgress:"Reset progress",
-    test:"Test",recall:"Recall",allWords:"All words",searchPlaceholder:"Enter a word...",historySearch:"Search my list or type #tag…",all:"All",active:"Active",memorized:"Memorized",flipOther:"Other",noSort:"No sorting",
+    test:"Test",recall:"Recall",allWords:"All words",flipFull:"Full screen",flipExitFull:"Exit full screen",flipMenu:"Menu",searchPlaceholder:"Enter a word...",historySearch:"Search my list or type #tag…",all:"All",active:"Active",memorized:"Memorized",flipOther:"Other",noSort:"No sorting",
     archive:"Archive",archiveSearch:"Search archive...",fromActive:"From active",fromMemorized:"From memorized",activate:"Reactivate",delete:"Delete",cancel:"Cancel",reset:"Reset",
     resetCopy:"History, memorized words, archive and saved word data will be deleted.",irreversible:"This cannot be undone.",languageChangeTitle:"Change learning languages?",
     languageChangeCopy:"Changing the original or learning language will reset all saved words and progress.",continueReset:"Continue and reset",
@@ -2635,7 +2635,7 @@ const I18N={
     flip:"Flip",flipHint:"Anlamı görmek için dokun",previousCard:"Önceki kart",nextCard:"Sonraki kart",flipEmpty:"Anlamı kayıtlı kelime bulunamadı.",
     settings:"Ayarlar",originalLanguage:"Orijinal dil",learningLanguage:"Öğrenilen dil",appLanguage:"Uygulama dili",
     difficulty:"Kelime zorluk derecesi",dailyLimit:"Günlük kelime limiti",theme:"Tema",fontSize:"Yazı boyutu",openAction:"Aç",resetAction:"Sıfırla",showArchive:"Arşivi göster",resetProgress:"İlerlemeyi Sıfırla",
-    test:"Test",recall:"Hatırla",allWords:"Tüm kelimeler",searchPlaceholder:"Kelime girin...",historySearch:"Listemde ara veya #etiket yaz…",all:"Tümü",active:"Aktifler",memorized:"Ezberimdekiler",flipOther:"Diğer",noSort:"Sıralama Yok",
+    test:"Test",recall:"Hatırla",allWords:"Tüm kelimeler",flipFull:"Tam ekran",flipExitFull:"Tam ekrandan çık",flipMenu:"Menü",searchPlaceholder:"Kelime girin...",historySearch:"Listemde ara veya #etiket yaz…",all:"Tümü",active:"Aktifler",memorized:"Ezberimdekiler",flipOther:"Diğer",noSort:"Sıralama Yok",
     archive:"Arşiv",archiveSearch:"Arşivde ara...",fromActive:"Aktiften",fromMemorized:"Ezberimden",activate:"Aktif hale getir",delete:"Sil",cancel:"Vazgeç",reset:"Sıfırla",
     resetCopy:"Listem, Ezberimde, Arşiv ve kayıtlı kelime verileri silinecek.",irreversible:"Bu işlem geri alınamaz.",languageChangeTitle:"Dil seçimi değiştirilsin mi?",
     languageChangeCopy:"Orijinal veya öğrenilen dil değiştiğinde tüm kayıtlı kelimeler ve ilerleme sıfırlanır.",continueReset:"Değiştir ve sıfırla",
@@ -2656,7 +2656,7 @@ const I18N={
     flip:"Flip",flipHint:"Touchez pour retourner",previousCard:"Carte précédente",nextCard:"Carte suivante",flipEmpty:"Aucun mot enregistré avec une signification.",
     settings:"Réglages",originalLanguage:"Langue d’origine",learningLanguage:"Langue apprise",appLanguage:"Langue de l’application",
     difficulty:"Niveau des mots",dailyLimit:"Limite quotidienne",theme:"Thème",fontSize:"Taille du texte",openAction:"Ouvrir",resetAction:"Réinitialiser",showArchive:"Afficher l’archive",resetProgress:"Réinitialiser la progression",
-    test:"Test",recall:"Réviser",allWords:"Tous les mots",searchPlaceholder:"Saisir un mot...",historySearch:"Rechercher dans ma liste ou #étiquette…",all:"Tous",active:"Actifs",memorized:"Mémorisés",flipOther:"Autres",noSort:"Sans tri",
+    test:"Test",recall:"Réviser",allWords:"Tous les mots",flipFull:"Plein écran",flipExitFull:"Quitter le plein écran",flipMenu:"Menu",searchPlaceholder:"Saisir un mot...",historySearch:"Rechercher dans ma liste ou #étiquette…",all:"Tous",active:"Actifs",memorized:"Mémorisés",flipOther:"Autres",noSort:"Sans tri",
     archive:"Archive",archiveSearch:"Rechercher dans l’archive...",fromActive:"Depuis actifs",fromMemorized:"Depuis mémorisés",activate:"Réactiver",delete:"Supprimer",cancel:"Annuler",reset:"Réinitialiser",
     resetCopy:"L’historique, les mots mémorisés, l’archive et les données enregistrées seront supprimés.",irreversible:"Cette action est irréversible.",languageChangeTitle:"Changer les langues d’apprentissage ?",
     languageChangeCopy:"Changer la langue d’origine ou la langue apprise réinitialisera tous les mots et la progression.",continueReset:"Changer et réinitialiser",
@@ -2677,7 +2677,7 @@ const I18N={
     flip:"Flip",flipHint:"Zum Umdrehen tippen",previousCard:"Vorherige Karte",nextCard:"Nächste Karte",flipEmpty:"Kein gespeichertes Wort mit Bedeutung verfügbar.",
     settings:"Einstellungen",originalLanguage:"Ausgangssprache",learningLanguage:"Lernsprache",appLanguage:"App-Sprache",
     difficulty:"Wortschwierigkeit",dailyLimit:"Tägliches Wortlimit",theme:"Design",fontSize:"Schriftgröße",openAction:"Öffnen",resetAction:"Zurücksetzen",showArchive:"Archiv anzeigen",resetProgress:"Fortschritt zurücksetzen",
-    test:"Test",recall:"Wiederholen",allWords:"Alle Wörter",searchPlaceholder:"Wort eingeben...",historySearch:"Meine Liste durchsuchen oder #Tag…",all:"Alle",active:"Aktiv",memorized:"Gelernt",flipOther:"Andere",noSort:"Keine Sortierung",
+    test:"Test",recall:"Wiederholen",allWords:"Alle Wörter",flipFull:"Vollbild",flipExitFull:"Vollbild beenden",flipMenu:"Menü",searchPlaceholder:"Wort eingeben...",historySearch:"Meine Liste durchsuchen oder #Tag…",all:"Alle",active:"Aktiv",memorized:"Gelernt",flipOther:"Andere",noSort:"Keine Sortierung",
     archive:"Archiv",archiveSearch:"Archiv durchsuchen...",fromActive:"Aus Aktiv",fromMemorized:"Aus Gelernt",activate:"Reaktivieren",delete:"Löschen",cancel:"Abbrechen",reset:"Zurücksetzen",
     resetCopy:"Verlauf, gelernte Wörter, Archiv und gespeicherte Wortdaten werden gelöscht.",irreversible:"Dies kann nicht rückgängig gemacht werden.",languageChangeTitle:"Lernsprachen ändern?",
     languageChangeCopy:"Wenn die Ausgangs- oder Lernsprache geändert wird, werden alle gespeicherten Wörter und Fortschritte zurückgesetzt.",continueReset:"Ändern und zurücksetzen",
@@ -2699,7 +2699,7 @@ const I18N={
     flip:"Flip",flipHint:"Toca para girar",previousCard:"Tarjeta anterior",nextCard:"Tarjeta siguiente",flipEmpty:"No hay palabras guardadas con significado.",
     settings:"Ajustes",originalLanguage:"Idioma de origen",learningLanguage:"Idioma aprendido",appLanguage:"Idioma de la aplicación",
     difficulty:"Dificultad de palabras",dailyLimit:"Límite diario de palabras",theme:"Tema",fontSize:"Tamaño del texto",openAction:"Abrir",resetAction:"Restablecer",showArchive:"Mostrar archivo",resetProgress:"Restablecer progreso",
-    test:"Test",recall:"Repasar",allWords:"Todas las palabras",searchPlaceholder:"Escribe una palabra...",historySearch:"Buscar en mi lista o #etiqueta…",all:"Todos",active:"Activos",memorized:"Memorizados",flipOther:"Otros",noSort:"Sin ordenar",
+    test:"Test",recall:"Repasar",allWords:"Todas las palabras",flipFull:"Pantalla completa",flipExitFull:"Salir de pantalla completa",flipMenu:"Menú",searchPlaceholder:"Escribe una palabra...",historySearch:"Buscar en mi lista o #etiqueta…",all:"Todos",active:"Activos",memorized:"Memorizados",flipOther:"Otros",noSort:"Sin ordenar",
     archive:"Archivo",archiveSearch:"Buscar en el archivo...",fromActive:"Desde activos",fromMemorized:"Desde memorizados",activate:"Reactivar",delete:"Eliminar",cancel:"Cancelar",reset:"Restablecer",
     resetCopy:"Se eliminarán el historial, las palabras memorizadas, el archivo y los datos guardados.",irreversible:"Esta acción no se puede deshacer.",languageChangeTitle:"¿Cambiar los idiomas de aprendizaje?",
     languageChangeCopy:"Cambiar el idioma de origen o el idioma aprendido restablecerá todas las palabras guardadas y el progreso.",continueReset:"Cambiar y restablecer",
@@ -2721,7 +2721,7 @@ const I18N={
     flip:"Flip",flipHint:"Tocca per girare",previousCard:"Carta precedente",nextCard:"Carta successiva",flipEmpty:"Nessuna parola salvata con significato disponibile.",
     settings:"Impostazioni",originalLanguage:"Lingua originale",learningLanguage:"Lingua studiata",appLanguage:"Lingua dell’app",
     difficulty:"Difficoltà delle parole",dailyLimit:"Limite giornaliero di parole",theme:"Tema",fontSize:"Dimensione testo",openAction:"Apri",resetAction:"Azzera",showArchive:"Mostra archivio",resetProgress:"Azzera progressi",
-    test:"Test",recall:"Ripassa",allWords:"Tutte le parole",searchPlaceholder:"Inserisci una parola...",historySearch:"Cerca nella mia lista o #etichetta…",all:"Tutti",active:"Attivi",memorized:"Memorizzati",flipOther:"Altri",noSort:"Nessun ordinamento",
+    test:"Test",recall:"Ripassa",allWords:"Tutte le parole",flipFull:"Schermo intero",flipExitFull:"Esci dallo schermo intero",flipMenu:"Menu",searchPlaceholder:"Inserisci una parola...",historySearch:"Cerca nella mia lista o #etichetta…",all:"Tutti",active:"Attivi",memorized:"Memorizzati",flipOther:"Altri",noSort:"Nessun ordinamento",
     archive:"Archivio",archiveSearch:"Cerca nell’archivio...",fromActive:"Da attivi",fromMemorized:"Da memorizzati",activate:"Riattiva",delete:"Elimina",cancel:"Annulla",reset:"Azzera",
     resetCopy:"Cronologia, parole memorizzate, archivio e dati salvati verranno eliminati.",irreversible:"Questa operazione non può essere annullata.",languageChangeTitle:"Cambiare le lingue di apprendimento?",
     languageChangeCopy:"Cambiare la lingua originale o quella studiata azzererà tutte le parole salvate e i progressi.",continueReset:"Cambia e azzera",
@@ -3979,7 +3979,7 @@ function renderWordCard(data){
     <div class="main-swipe-cue main-swipe-cue-remember">${t("rememberCue")}</div>
     <div class="card main-word-card score-${score}" data-word="${encoded}" data-score="${score}">
       <button class="main-word-toggle" type="button" aria-expanded="false" onclick="toggleMainWordCard(this)">
-        <span class="word-header"><span class="word-title"${langAttr()}>${esc(data.word)}${genderMark(data.word,data.type)}</span><span class="word-type">${esc(data.type||"")}</span></span>
+        <span class="word-header"><span class="word-title"${langAttr()}><span class="marquee">${esc(data.word)}${genderMark(data.word,data.type)}</span></span><span class="word-type"><span class="marquee">${esc(data.type||"")}</span></span></span>
         <span class="main-card-chevron" aria-hidden="true">▶</span>
       </button>
       <div class="main-word-body" hidden></div>
@@ -4891,6 +4891,45 @@ function enableFlipMemorizeDrag(){
     if(e.target===area&&e.pointerId===pointerId)reset();
   },{passive:true});
 }
+/* A word card keeps its height: a word or a type that does not fit its place scrolls sideways. */
+const marqueeSizes=new ResizeObserver(()=>requestAnimationFrame(fitMarquees));
+function fitMarquees(){
+  for(const inner of document.querySelectorAll("#contentArea .main-word-card .marquee")){
+    if(!inner.dataset.watched){inner.dataset.watched="1";marqueeSizes.observe(inner.parentElement);}                 // its place may narrow later
+    const room=inner.parentElement.clientWidth;if(!room)continue;
+    const over=Math.ceil(inner.getBoundingClientRect().width-room);
+    inner.classList.toggle("scrolls",over>1);
+    if(over>1){inner.style.setProperty("--shift",`-${over}px`);inner.style.setProperty("--time",`${(4+over/25).toFixed(1)}s`);}
+  }
+}
+(function watchCards(){
+  const area=document.getElementById("contentArea");if(!area)return;
+  let pending=0;const later=()=>{if(!pending)pending=requestAnimationFrame(()=>{pending=0;fitMarquees();});};
+  new MutationObserver(later).observe(area,{childList:true,subtree:true});
+  new ResizeObserver(later).observe(area);
+  document.fonts?.ready.then(later);
+})();
+/* Flip in full screen: the card fills the window; every other button waits in the menu at its upper left. */
+function setFlipFull(on){
+  const area=document.getElementById("flipOverlay");if(!area)return;
+  area.classList.toggle("flip-full",on);area.classList.remove("flip-menu-open");
+  area.querySelector(".flip-menu-btn")?.setAttribute("aria-expanded","false");
+  if(on)document.documentElement.requestFullscreen?.().catch(()=>{});             // the browser's own full screen where there is one
+  else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  requestAnimationFrame(fitFlipWord);
+  area.querySelector(on?".flip-exit-full":".flip-full-btn")?.focus({preventScroll:true});
+}
+function toggleFlipMenu(){
+  const area=document.getElementById("flipOverlay"),open=area.classList.toggle("flip-menu-open");
+  area.querySelector(".flip-menu-btn")?.setAttribute("aria-expanded",String(open));
+}
+document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&document.getElementById("flipOverlay")?.classList.contains("flip-full"))setFlipFull(false);});
+window.addEventListener("keydown",event=>{
+  const area=document.getElementById("flipOverlay");
+  if(event.key!=="Escape"||!area?.classList.contains("flip-full")||document.querySelector("#historyDetails.open,#relatedWordPopup.open"))return;
+  event.preventDefault();event.stopImmediatePropagation();
+  if(area.classList.contains("flip-menu-open"))toggleFlipMenu();else setFlipFull(false);
+},true);
 function fitFlipWord(){
   const button=document.getElementById("flipCard");
   const text=button?.querySelector(".flip-word-text");
@@ -4920,7 +4959,8 @@ function renderFlip(){
       ${examplesHtml}
     </div>
   </div>`;
-  document.getElementById("flipOverlay").innerHTML=`<button type="button" class="flip-close" onclick="closeFlip()" aria-label="${esc(t("close"))}" title="${esc(t("close"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button><div class="flip-layout">
+  const area0=document.getElementById("flipOverlay");
+  area0.innerHTML=`<button type="button" class="flip-close" onclick="closeFlip()" aria-label="${esc(t("close"))}" title="${esc(t("close"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button><button type="button" class="flip-full-btn" onclick="setFlipFull(true)" aria-label="${esc(t("flipFull"))}" title="${esc(t("flipFull"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><button type="button" class="flip-menu-btn" onclick="toggleFlipMenu()" aria-expanded="${area0.classList.contains("flip-menu-open")}" aria-label="${esc(t("flipMenu"))}" title="${esc(t("flipMenu"))}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></button><button type="button" class="flip-exit-full" onclick="setFlipFull(false)" aria-label="${esc(t("flipExitFull"))}" title="${esc(t("flipExitFull"))}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg></button><div class="flip-layout">
     <div class="flip-filters" role="group">
       <button type="button" class="ui-pill" data-flip-filter="memorized" aria-pressed="${flipSession.includeMemorized}" onclick="toggleFlipFilter('includeMemorized')">${esc(t("memorized"))}</button>
       <button type="button" class="ui-pill" data-flip-filter="other" aria-pressed="${flipSession.includeOther}" onclick="toggleFlipFilter('includeOther')">${esc(t("flipOther"))}</button>
@@ -4992,6 +5032,7 @@ function closeFlip(){
   const wasOpen=area.classList.contains("open");
   area.resetFlipMemorizeDrag?.();
   area.flipWordResizeObserver?.disconnect();
+  if(area.classList.contains("flip-full")){area.classList.remove("flip-full","flip-menu-open");if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}
   area.classList.remove("open");area.innerHTML="";flipSession=null;
   syncPopupScrollLock();
   if(wasOpen)document.getElementById("flipButton")?.focus({preventScroll:true});

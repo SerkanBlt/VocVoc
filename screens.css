@@ -655,3 +655,44 @@ body.v2 .main-word-card.v2-has-speak .main-word-toggle .word-header{padding-righ
 .v2-ai-setup>.ui-input{width:100%;box-sizing:border-box;margin:0 0 10px}
 .v2-ai-controls[hidden],.v2-ai-setup>.ui-input[hidden]{display:none}
 .v2-actions>.ui-button[hidden]{display:none!important}
+
+/* ---------- a word card keeps its height ---------- */
+#contentArea .main-word-card .word-header{flex-wrap:nowrap!important;min-width:0}
+#contentArea .main-word-card .word-title,#contentArea .main-word-card .word-type{display:block;overflow:hidden;white-space:nowrap!important;min-width:0}
+#contentArea .main-word-card .word-title{flex:0 1 auto;max-width:65%}
+#contentArea .main-word-card .word-type{flex:1 1 30%}
+.marquee{display:inline-block;white-space:nowrap}
+.marquee.scrolls{animation:marquee var(--time,8s) ease-in-out infinite alternate}
+@keyframes marquee{0%,18%{transform:translateX(0)}82%,100%{transform:translateX(var(--shift,0))}}
+@media(prefers-reduced-motion:reduce){.marquee.scrolls{animation:none}}
+/* ---------- one close button for every panel: the one of the Flip, a little smaller ---------- */
+body .ui-panel-close,body .flip-close,body .v2-close,body .v2-popup-close,body .v2-view-close,body .v2-drawer-close,body #wordsPanelClose{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--text-muted);font-size:0;line-height:0;cursor:pointer}
+body .v2-close,body .v2-popup-close,body .v2-drawer-close,body #wordsPanelClose{position:relative}
+body .v2-view-close{background:var(--card-bg)}
+body .flip-close>svg{display:none}
+body .ui-panel-close::before,body .ui-panel-close::after,body .flip-close::before,body .flip-close::after,body .v2-close::before,body .v2-close::after,body .v2-popup-close::before,body .v2-popup-close::after,body .v2-view-close::before,body .v2-view-close::after,body .v2-drawer-close::before,body .v2-drawer-close::after,body #wordsPanelClose::before,body #wordsPanelClose::after{content:"";position:absolute;top:50%;left:50%;width:17px;height:2px;margin:-1px 0 0 -8.5px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+body .ui-panel-close::after,body .flip-close::after,body .v2-close::after,body .v2-popup-close::after,body .v2-view-close::after,body .v2-drawer-close::after,body #wordsPanelClose::after{transform:rotate(-45deg)}
+body .ui-panel-close:hover,body .flip-close:hover,body .v2-close:hover,body .v2-popup-close:hover,body .v2-view-close:hover,body .v2-drawer-close:hover,body #wordsPanelClose:hover{color:var(--text)}
+body .ui-panel-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px;border-radius:50%}
+/* ---------- Flip: full screen ---------- */
+.flip-full-btn,.flip-menu-btn,.flip-exit-full{position:absolute;top:max(14px,env(safe-area-inset-top,0px));z-index:6;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin:0;padding:0;border:0;border-radius:50%;background:transparent;color:var(--text-muted);cursor:pointer}
+.flip-full-btn svg,.flip-menu-btn svg,.flip-exit-full svg{display:block;width:22px;height:22px}
+.flip-full-btn:focus-visible,.flip-menu-btn:focus-visible,.flip-exit-full:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.flip-full-btn{right:calc(max(10px,env(safe-area-inset-right,0px)) + 44px)}
+.flip-menu-btn{display:none;left:max(10px,env(safe-area-inset-left,0px))}
+.flip-exit-full{display:none;right:max(10px,env(safe-area-inset-right,0px))}
+#flipOverlay.flip-full{overflow:hidden}
+#flipOverlay.flip-full .flip-close,#flipOverlay.flip-full .flip-full-btn{display:none}
+#flipOverlay.flip-full .flip-menu-btn,#flipOverlay.flip-full .flip-exit-full{display:flex}
+#flipOverlay.flip-full .flip-layout{width:100%;padding:0;transform:none}
+#flipOverlay.flip-full .flip-shell{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0}
+#flipOverlay.flip-full .flip-rotator{height:100%}
+#flipOverlay.flip-full .flip-panel.word-detail-panel{height:100%!important;max-height:none!important;border-radius:0;border-width:0}
+#flipOverlay.flip-full .flip-panel>.v2-flip-more,#flipOverlay.flip-full .flip-filters,#flipOverlay.flip-full .flip-sound,#flipOverlay.flip-full .flip-bottom{display:none}
+#flipOverlay.flip-full.flip-menu-open .flip-filters{display:flex;position:fixed;top:60px;left:12px;z-index:6}
+#flipOverlay.flip-full.flip-menu-open .flip-sound{display:flex;position:fixed;top:112px;left:12px;z-index:6;min-height:0}
+#flipOverlay.flip-full.flip-menu-open .flip-sound .v2-speak{width:48px;height:48px;background:var(--card-bg)}
+#flipOverlay.flip-full.flip-menu-open .flip-sound .v2-speak .v2-icon svg{width:26px;height:26px}
+#flipOverlay.flip-full.flip-menu-open .flip-bottom{display:flex;position:fixed;top:168px;left:12px;z-index:6;gap:8px;padding:0}
+#flipOverlay.flip-full.flip-menu-open .flip-bottom>button{width:48px;height:48px}
+#flipOverlay.flip-full.flip-menu-open .flip-panel>.v2-flip-more{display:inline-flex;position:fixed;top:224px;bottom:auto;left:18px;background:var(--card-bg)}

@@ -3037,6 +3037,25 @@ async function main(){
    await c.close();
   }
   record('Words: the list opens from the link above the cards and closes with Escape; a word of an example sentence opens its window; a Flip sentence shows its meaning on hover');
+  {
+   const {c,p}=await openPage({init:speechMock,initArg:[FRENCH]});
+   await goTo(p,'Kelimeler');
+   const heights=await p.locator('#contentArea .main-word-card').evaluateAll(cards=>cards.map(card=>Math.round(card.getBoundingClientRect().height)));
+   assert.equal(new Set(heights).size,1,JSON.stringify(heights));                                 // a long word type does not make a card taller
+   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open .flip-full-btn');
+   await p.locator('#flipOverlay .flip-full-btn').click();
+   assert.deepEqual(await p.evaluate(()=>{const box=document.querySelector('#flipRotator').getBoundingClientRect();return [Math.round(box.width)===innerWidth,Math.round(box.height)===innerHeight];}),[true,true]);
+   assert.equal(await p.locator('#flipOverlay .flip-bottom').isVisible(),false);
+   await p.locator('#flipOverlay .flip-menu-btn').click();
+   for(const selector of ['.flip-filters','.flip-sound .v2-speak','.flip-bottom .v2-flip-auto','[data-flip-face="front"] .v2-flip-more'])
+    assert.equal(await p.locator('#flipOverlay '+selector).isVisible(),true,selector);
+   await p.keyboard.press('Escape');assert.equal(await p.locator('#flipOverlay .flip-bottom').isVisible(),false);   // first the menu
+   await p.keyboard.press('Escape');                                                              // then full screen, not the Flip
+   assert.deepEqual(await p.evaluate(()=>[document.getElementById('flipOverlay').classList.contains('flip-full'),location.hash]),[false,'#/flip']);
+   assert.equal(await p.locator('#flipOverlay .flip-close').isVisible(),true);
+   await c.close();
+  }
+  record('Cards keep one height; the Flip fills the screen on its button, the other buttons wait in the menu, Escape leaves the menu and then full screen');
  }
  // ===== New interface: the Watch/Listen list on the Study page (web links as a to-do list) =====
  {
