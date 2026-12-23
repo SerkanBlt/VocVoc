@@ -52,6 +52,7 @@
   /* ---------- texts (one table per interface language: tr, en, fr, de, es, it; a missing text falls back to English) ---------- */
   const TEXT={
     tr:{
+      setLearning:'Öğrenme',setLook:'Görünüm',setVoice:'Seslendirme',setAi:'Yapay zeka',setData:'Verilerim',
       nav:'Ana gezinme',today:'Bugün',words:'Kelimeler',study:'Çalış',ai:'Yapay Zeka',stats:'İstatistik',profile:'Profil',back:'Geri',menu:'Menü',menuClose:'Menüyü kapat',addedWords:'Eklenen kelimeler',addedTapClose:'Kapatmak için dokun',orbNewWord:'Yeni Kelimeler',orbMemorized:'Ezberimde',photoAdd:'Fotoğraf ekle',photoChange:'Fotoğrafı değiştir',photoRemove:'Fotoğrafı kaldır',photoView:'Profil fotoğrafını büyüt',photoRemoveTitle:'Fotoğraf kaldırılsın mı?',photoRemoveText:'Profil fotoğrafın bu cihazdan silinir. İstersen sonra yeniden ekleyebilirsin.',photoRemoveYes:'Kaldır',photoTitle:'Profil fotoğrafı',photoHelp:'Sürükleyerek yerleştir, iki parmakla veya kaydırıcıyla yakınlaştır. Dairenin içinde kalan kısım kullanılır.',photoZoom:'Yakınlaştır',photoStage:'Fotoğraf alanı: oklarla kaydır, + ve - ile yakınlaştır',photoSave:'Kaydet',photoCancel:'Vazgeç',photoBad:'Bu dosya bir resim olarak açılamadı. En fazla 15 MB bir resim seç.',photoSaveFailed:'Fotoğraf kaydedilemedi: bu cihazda yeterli yer yok.',dayWordsLabel:'{day}, {kind}: {n} kelime. Kelimeleri göster',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} kelime',dayWordsMore:'ve {n} kelime daha',
       authTitle:'VocVoc',authSub:'Kelimelerini cihazında öğren ve tekrar et.',authName:'Görünen ad',authEmail:'E-posta',authContinue:'Devam et',authNameError:'Görünen adını yaz.',authEmailError:'Geçerli bir e-posta adresi yaz.',
       authNote:'Bilgilerin şimdilik yalnızca bu cihazda saklanır.',
@@ -84,6 +85,7 @@
       aboutTitle:'Hakkında',version:'Sürüm',aboutWords:'Hazır kelimelerin sırası, hermitdave/FrequencyWords sıklık listesinden (CC BY-SA 4.0) yararlanılarak belirlendi.',aboutSim:'Bu sürümde Premium ve ödeme ekranları simülasyondur: gerçek ödeme veya sunucu yoktur.',docUpdated:'Son güncelleme',docContents:'Bu sayfada',docDraft:'Taslak',leadHelp:'VocVoc’u kullanmak için kısa bir rehber.',leadPrivacy:'Neyin nerede saklandığını açıklar.',leadTerms:'VocVoc’u kullanırken geçerli kurallar.',aboutData:'Veriler',aboutDataValue:'Yalnızca bu cihazda',aboutCredits:'Kaynaklar'
     },
     en:{
+      setLearning:'Learning',setLook:'Appearance',setVoice:'Reading aloud',setAi:'AI',setData:'My data',
       nav:'Main navigation',today:'Today',words:'Words',study:'Study',ai:'AI',stats:'Stats',profile:'Profile',back:'Back',menu:'Menu',menuClose:'Close menu',addedWords:'Added words',addedTapClose:'Tap to close',orbNewWord:'New Words',orbMemorized:'Memorized',photoAdd:'Add a photo',photoChange:'Change photo',photoRemove:'Remove photo',photoView:'Enlarge the profile photo',photoRemoveTitle:'Remove the photo?',photoRemoveText:'Your profile photo is deleted from this device. You can add it again later.',photoRemoveYes:'Remove',photoTitle:'Profile photo',photoHelp:'Drag to place it, pinch or use the slider to zoom. The part inside the circle is used.',photoZoom:'Zoom',photoStage:'Photo area: arrow keys move it, + and - zoom',photoSave:'Save',photoCancel:'Cancel',photoBad:'This file could not be opened as a picture. Choose a picture of up to 15 MB.',photoSaveFailed:'The photo could not be saved: there is not enough room on this device.',dayWordsLabel:'{day}, {kind}: {n} words. Show the words',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} words',dayWordsMore:'and {n} more',
       authTitle:'VocVoc',authSub:'Learn and review your words on your device.',authName:'Display name',authEmail:'Email',authContinue:'Continue',authNameError:'Enter your display name.',authEmailError:'Enter a valid email address.',
       authNote:'Your details are stored only on this device for now.',
@@ -116,6 +118,7 @@
       aboutTitle:'About',version:'Version',aboutWords:'The order of the ready-made words is based on the frequency list hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium and payment in this version are simulations: there is no real payment or server.',docUpdated:'Last updated',docContents:'On this page',docDraft:'Draft',leadHelp:'A short guide to using VocVoc.',leadPrivacy:'Explains what is stored and where.',leadTerms:'The rules that apply when you use VocVoc.',aboutData:'Your data',aboutDataValue:'Only on this device',aboutCredits:'Credits'
     },
     fr:{
+      setLearning:'Apprentissage',setLook:'Apparence',setVoice:'Lecture à voix haute',setAi:'IA',setData:'Mes données',
       nav:'Navigation principale',today:'Aujourd’hui',words:'Mots',study:'Étudier',ai:'IA',stats:'Statistiques',profile:'Profil',back:'Retour',menu:'Menu',menuClose:'Fermer le menu',addedWords:'Mots ajoutés',addedTapClose:'Touchez pour fermer',orbNewWord:'Nouveaux mots',orbMemorized:'Mémorisé',photoAdd:'Ajouter une photo',photoChange:'Changer la photo',photoRemove:'Supprimer la photo',photoView:'Agrandir la photo de profil',photoRemoveTitle:'Supprimer la photo ?',photoRemoveText:'Votre photo de profil est effacée de cet appareil. Vous pourrez la rajouter plus tard.',photoRemoveYes:'Supprimer',photoTitle:'Photo de profil',photoHelp:'Faites glisser pour la placer, pincez ou utilisez le curseur pour zoomer. La partie à l’intérieur du cercle est utilisée.',photoZoom:'Zoom',photoStage:'Zone de la photo : les flèches la déplacent, + et - zooment',photoSave:'Enregistrer',photoCancel:'Annuler',photoBad:'Ce fichier n’a pas pu être ouvert comme image. Choisissez une image de 15 Mo maximum.',photoSaveFailed:'La photo n’a pas pu être enregistrée : il n’y a pas assez de place sur cet appareil.',dayWordsLabel:'{day}, {kind} : {n} mots. Afficher les mots',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} mots',dayWordsMore:'et {n} de plus',
       authTitle:'VocVoc',authSub:'Apprenez et révisez vos mots sur votre appareil.',authName:'Nom affiché',authEmail:'E-mail',authContinue:'Continuer',authNameError:'Saisissez votre nom affiché.',authEmailError:'Saisissez une adresse e-mail valide.',
       authNote:'Vos informations ne sont pour l’instant conservées que sur cet appareil.',
@@ -148,6 +151,7 @@
       aboutTitle:'À propos',version:'Version',aboutWords:'L’ordre des mots prêts à l’emploi s’appuie sur la liste de fréquence hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium et le paiement de cette version sont des simulations : il n’y a ni vrai paiement ni serveur.',docUpdated:'Dernière mise à jour',docContents:'Sur cette page',docDraft:'Brouillon',leadHelp:'Un court guide pour utiliser VocVoc.',leadPrivacy:'Explique ce qui est conservé et où.',leadTerms:'Les règles qui s’appliquent à l’utilisation de VocVoc.',aboutData:'Vos données',aboutDataValue:'Uniquement sur cet appareil',aboutCredits:'Crédits'
     },
     de:{
+      setLearning:'Lernen',setLook:'Darstellung',setVoice:'Vorlesen',setAi:'KI',setData:'Meine Daten',
       nav:'Hauptnavigation',today:'Heute',words:'Wörter',study:'Lernen',ai:'KI',stats:'Statistik',profile:'Profil',back:'Zurück',menu:'Menü',menuClose:'Menü schließen',addedWords:'Hinzugefügte Wörter',addedTapClose:'Zum Schließen tippen',orbNewWord:'Neue Wörter',orbMemorized:'Gelernt',photoAdd:'Foto hinzufügen',photoChange:'Foto ändern',photoRemove:'Foto entfernen',photoView:'Profilfoto vergrößern',photoRemoveTitle:'Foto entfernen?',photoRemoveText:'Ihr Profilfoto wird von diesem Gerät gelöscht. Sie können es später wieder hinzufügen.',photoRemoveYes:'Entfernen',photoTitle:'Profilfoto',photoHelp:'Zum Platzieren ziehen, zum Zoomen zwei Finger oder den Regler verwenden. Der Teil im Kreis wird verwendet.',photoZoom:'Zoom',photoStage:'Fotobereich: Pfeiltasten verschieben, + und - zoomen',photoSave:'Speichern',photoCancel:'Abbrechen',photoBad:'Diese Datei konnte nicht als Bild geöffnet werden. Wählen Sie ein Bild bis 15 MB.',photoSaveFailed:'Das Foto konnte nicht gespeichert werden: Auf diesem Gerät ist nicht genug Platz.',dayWordsLabel:'{day}, {kind}: {n} Wörter. Wörter anzeigen',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} Wörter',dayWordsMore:'und {n} weitere',
       authTitle:'VocVoc',authSub:'Lernen und wiederholen Sie Ihre Wörter auf Ihrem Gerät.',authName:'Anzeigename',authEmail:'E-Mail',authContinue:'Weiter',authNameError:'Geben Sie Ihren Anzeigenamen ein.',authEmailError:'Geben Sie eine gültige E-Mail-Adresse ein.',
       authNote:'Ihre Angaben werden vorerst nur auf diesem Gerät gespeichert.',
@@ -180,6 +184,7 @@
       aboutTitle:'Über',version:'Version',aboutWords:'Die Reihenfolge der fertigen Wörter beruht auf der Häufigkeitsliste hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium und Zahlung in dieser Version sind Simulationen: Es gibt keine echte Zahlung und keinen Server.',docUpdated:'Zuletzt aktualisiert',docContents:'Auf dieser Seite',docDraft:'Entwurf',leadHelp:'Ein kurzer Leitfaden zur Nutzung von VocVoc.',leadPrivacy:'Erklärt, was wo gespeichert wird.',leadTerms:'Die Regeln für die Nutzung von VocVoc.',aboutData:'Ihre Daten',aboutDataValue:'Nur auf diesem Gerät',aboutCredits:'Quellen'
     },
     es:{
+      setLearning:'Aprendizaje',setLook:'Apariencia',setVoice:'Lectura en voz alta',setAi:'IA',setData:'Mis datos',
       nav:'Navegación principal',today:'Hoy',words:'Palabras',study:'Estudiar',ai:'IA',stats:'Estadísticas',profile:'Perfil',back:'Atrás',menu:'Menú',menuClose:'Cerrar menú',addedWords:'Palabras añadidas',addedTapClose:'Toca para cerrar',orbNewWord:'Palabras nuevas',orbMemorized:'Memorizado',photoAdd:'Añadir foto',photoChange:'Cambiar foto',photoRemove:'Quitar foto',photoView:'Ampliar la foto de perfil',photoRemoveTitle:'¿Quitar la foto?',photoRemoveText:'Tu foto de perfil se borra de este dispositivo. Puedes volver a añadirla más tarde.',photoRemoveYes:'Quitar',photoTitle:'Foto de perfil',photoHelp:'Arrastra para colocarla; pellizca o usa el control deslizante para ampliar. Se usa la parte que queda dentro del círculo.',photoZoom:'Zoom',photoStage:'Zona de la foto: las flechas la mueven, + y - amplían',photoSave:'Guardar',photoCancel:'Cancelar',photoBad:'Este archivo no se pudo abrir como imagen. Elige una imagen de hasta 15 MB.',photoSaveFailed:'No se pudo guardar la foto: no hay espacio suficiente en este dispositivo.',dayWordsLabel:'{day}, {kind}: {n} palabras. Mostrar las palabras',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} palabras',dayWordsMore:'y {n} más',
       authTitle:'VocVoc',authSub:'Aprende y repasa tus palabras en tu dispositivo.',authName:'Nombre visible',authEmail:'Correo electrónico',authContinue:'Continuar',authNameError:'Escribe tu nombre visible.',authEmailError:'Escribe un correo electrónico válido.',
       authNote:'Por ahora tu información se guarda solo en este dispositivo.',
@@ -212,6 +217,7 @@
       aboutTitle:'Acerca de',version:'Versión',aboutWords:'El orden de las palabras listas se basa en la lista de frecuencia hermitdave/FrequencyWords (CC BY-SA 4.0).',aboutSim:'Premium y el pago de esta versión son simulaciones: no hay pago ni servidor reales.',docUpdated:'Última actualización',docContents:'En esta página',docDraft:'Borrador',leadHelp:'Una guía breve para usar VocVoc.',leadPrivacy:'Explica qué se guarda y dónde.',leadTerms:'Las normas que se aplican al usar VocVoc.',aboutData:'Tus datos',aboutDataValue:'Solo en este dispositivo',aboutCredits:'Créditos'
     },
     it:{
+      setLearning:'Apprendimento',setLook:'Aspetto',setVoice:'Lettura ad alta voce',setAi:'IA',setData:'I miei dati',
       nav:'Navigazione principale',today:'Oggi',words:'Parole',study:'Studia',ai:'IA',stats:'Statistiche',profile:'Profilo',back:'Indietro',menu:'Menu',menuClose:'Chiudi il menu',addedWords:'Parole aggiunte',addedTapClose:'Tocca per chiudere',orbNewWord:'Parole nuove',orbMemorized:'Memorizzato',photoAdd:'Aggiungi una foto',photoChange:'Cambia foto',photoRemove:'Rimuovi foto',photoView:'Ingrandisci la foto del profilo',photoRemoveTitle:'Rimuovere la foto?',photoRemoveText:'La tua foto del profilo viene eliminata da questo dispositivo. Potrai aggiungerla di nuovo più tardi.',photoRemoveYes:'Rimuovi',photoTitle:'Foto del profilo',photoHelp:'Trascina per posizionarla, pizzica o usa il cursore per ingrandire. Viene usata la parte dentro il cerchio.',photoZoom:'Zoom',photoStage:'Area della foto: le frecce la spostano, + e - ingrandiscono',photoSave:'Salva',photoCancel:'Annulla',photoBad:'Questo file non si può aprire come immagine. Scegli un’immagine fino a 15 MB.',photoSaveFailed:'Non è stato possibile salvare la foto: su questo dispositivo non c’è abbastanza spazio.',dayWordsLabel:'{day}, {kind}: {n} parole. Mostra le parole',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} parole',dayWordsMore:'e altre {n}',
       authTitle:'VocVoc',authSub:'Impara e ripassa le tue parole sul tuo dispositivo.',authName:'Nome visualizzato',authEmail:'E-mail',authContinue:'Continua',authNameError:'Inserisci il tuo nome visualizzato.',authEmailError:'Inserisci un indirizzo e-mail valido.',
       authNote:'Per ora le tue informazioni restano solo su questo dispositivo.',
@@ -424,6 +430,10 @@
     study:'<rect x="3" y="7" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/>',
     stats:'<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
     menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+    look:'<path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1.2-1.6-1.2-2.8 0-.9.8-1.5 1.8-1.5H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7.2" r="1"/><circle cx="15" cy="7.6" r="1"/>',
+    voice:'<path d="M4 9.5h3.5L12 5.5v13l-4.500-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/>',
+    ai:'<path d="M12 3l1.9 5.1L19 10l-5.100 1.9L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M18.500 15.500l.9 2.100 2.100.9-2.100.9-.9 2.100-.9-2.100-2.100-.9 2.100-.9z"/>',
+    data:'<ellipse cx="12" cy="6" rx="7.500" ry="3"/><path d="M4.500 6v12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3V6M4.500 12c0 1.700 3.400 3 7.500 3s7.500-1.300 7.500-3"/>',
     settings:'<circle cx="12" cy="12" r="3.2"/><path d="M19.1 13.4a7.4 7.4 0 0 0 0-2.8l2-1.55-2-3.45-2.45 1a7.4 7.4 0 0 0-2.4-1.4L13.9 2h-3.8l-.35 3.2a7.4 7.4 0 0 0-2.4 1.4l-2.45-1-2 3.45 2 1.55a7.4 7.4 0 0 0 0 2.8l-2 1.55 2 3.45 2.45-1a7.4 7.4 0 0 0 2.4 1.4l.35 3.2h3.8l.35-3.2a7.4 7.4 0 0 0 2.4-1.4l2.45 1 2-3.45-2-1.55z"/>',
     profile:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
     words:'<path d="M9 6h11"/><path d="M9 12h11"/><path d="M9 18h11"/><path d="M4 6h.01"/><path d="M4 12h.01"/><path d="M4 18h.01"/>',
@@ -1690,9 +1700,31 @@
   // The settings themselves (the panels with their dropdowns, the backup, archive and reset rows) are the app's own markup: the body of the Settings panel in index.html, with
   // its ids and handlers. This page shows that same body in place of the old full-screen dialog and gives it back to the dialog when the page is left (the old interface
   // still opens it as a dialog). A limit that was typed and not left yet is saved when the page is left.
+  // The page shows the panels by subject. They are the app's own rows, only moved into a card per subject; a row that arrives later (the AI key) joins on the next visit or frame.
+  const SETTINGS_GROUPS=[
+    ['setLearning','study',['nativeLanguageDropdown','targetLanguageDropdown','difficultyDropdown','dailyLimitCombo']],
+    ['setLook','look',['appLanguageDropdown','themeDropdown','fontSizeDropdown']],
+    ['setVoice','voice',['voiceDropdown','voiceSpeedDropdown','voiceListenBtn','speechArticleDropdown']],
+    ['setAi','ai',['aiKeyControls']],
+    ['setData','data',['backupControls','archiveShowBtn','resetProgressBtn']]
+  ];
+  function groupSettings(body){
+    for(const [key,glyph,ids] of SETTINGS_GROUPS){
+      let group=body.querySelector(':scope > [data-group="'+key+'"]');
+      if(!group){
+        group=h('section',{class:'settings-group','data-group':key},h('h2',{class:'settings-group-title'},h('span',{class:'settings-group-icon','aria-hidden':'true'},icon(glyph)),h('span',{})),h('div',{class:'settings-card'}));
+        body.append(group);
+      }
+      group.querySelector('h2>span:last-child').textContent=t(key);
+      const card=group.querySelector('.settings-card');
+      for(const id of ids){const row=document.getElementById(id)?.closest('.settings-row');if(row&&row.parentElement!==card)card.append(row);}
+      if(key==='setVoice'){const missing=body.querySelector(':scope > p.settings-hint');if(missing)card.append(missing);}
+    }
+  }
   function settingsScreen(){
     const body=document.querySelector('.settings-panel-body');
     if(typeof syncSettingsPanel==='function')syncSettingsPanel();                    // the panels show what is saved
+    groupSettings(body);requestAnimationFrame(()=>groupSettings(body));
     const node=page(heading(t('rowSettings')),body);
     node.classList.add('v2-settings');
     return node;

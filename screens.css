@@ -728,3 +728,24 @@ body.v2 #historyPanel.words-open #wordsPanelHead{padding-top:calc(14px + env(saf
 body .v2-popup-close{margin:0 -6px 0 0}
 body .v2-study-bar{margin-top:-4px;margin-right:-4px}
 body .v2-drawer-head{height:64px;padding-right:12px}
+/* Settings page: one card per subject, its rows divided by hairlines */
+body .v2-settings .settings-panel-body{gap:20px}
+.v2-settings .settings-group{min-width:0}
+.v2-settings .settings-group:not(:has(.settings-row)){display:none}
+.v2-settings .settings-group-title{display:flex;align-items:center;gap:10px;margin:0 2px 8px;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.v2-settings .settings-group-icon{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:color-mix(in srgb,var(--primary) 16%,transparent);color:var(--primary)}
+.v2-settings .settings-group-icon svg{width:17px;height:17px}
+.v2-settings .settings-card{border:1px solid var(--border);border-radius:var(--ui-panel-radius,16px);background:var(--card-bg)}
+.v2-settings .settings-card>.settings-row{--ui-control-h:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;box-sizing:border-box;margin:0;padding:10px 14px;border:0;border-radius:0;background:transparent}
+.v2-settings .settings-card>.settings-row[hidden]{display:none}
+.v2-settings .settings-card>.settings-row~.settings-row:not([hidden]){border-top:1px solid var(--border)}
+.v2-settings .settings-card>.settings-row>label{flex:1 1 auto;min-width:0;margin:0!important;color:var(--text);font-size:var(--font-md);font-weight:500}
+.v2-settings .settings-card>.settings-row>.ui-button{flex:none;width:clamp(132px,48%,220px);min-height:40px;margin:0}
+.v2-settings .settings-card>details.settings-row{display:block;padding-top:19px;padding-bottom:19px}
+.v2-settings .settings-card>details.settings-row>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:500;font-size:var(--font-md);color:var(--text)}
+.v2-settings .settings-card>details.settings-row>summary::-webkit-details-marker{display:none}
+.v2-settings .settings-card>details.settings-row>summary::after{content:"›";font-size:1.22rem;line-height:1;color:var(--text-muted);transition:transform .18s ease}
+.v2-settings .settings-card>details.settings-row[open]>summary::after{transform:rotate(90deg)}
+.v2-settings .settings-card>details.settings-row .ui-panel-actions{margin-top:12px}
+.v2-settings .settings-card>p.settings-hint{margin:0;padding:0 14px 12px}
+.v2-settings .settings-dropdown .ui-dropdown-label{min-width:0;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap}
