@@ -1,6 +1,6 @@
 {
-  "version": "1.45.21",
-  "fingerprint": "651cbec2e445d570b2d7042f35ce089e0cba7afbfc13c22ef855692146b5e756",
+  "version": "1.45.22",
+  "fingerprint": "81e6763dc506df25d93fe1b48e7afb9d946781d75691919b5e1400a5b3cbb618",
   "files": [
     "a11y.js",
     "ai-tasks.js",

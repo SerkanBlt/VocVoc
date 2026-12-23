@@ -156,7 +156,10 @@
     const auto=h('input',{type:'checkbox',checked:true,onchange:()=>{handsFree=auto.checked;}});
     const controls=h('div',{class:'v2-ai-controls'},Rec?mic:null,input,sendBtn);
     const setBusy=value=>{busy=value;for(const b of [mic,sendBtn,endBtn,input])b.disabled=value;};
-    const line=(who,text)=>{log.append(h('p',{class:'v2-ai-line '+who},h('strong',{class:'sr-only',text:t(who==='me'?'you':'tutor')+': '}),text));log.scrollTop=log.scrollHeight;};
+    const line=(who,text)=>{
+      const meta=h('span',{class:'v2-ai-meta'},new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}),who==='me'?h('span',{class:'v2-ai-ticks','aria-hidden':'true',text:'✓✓'}):null);
+      log.append(h('p',{class:'v2-ai-line '+who},h('strong',{class:'sr-only',text:t(who==='me'?'you':'tutor')+': '}),text,meta));log.scrollTop=log.scrollHeight;
+    };
     async function turn(){
       setBusy(true);status(state,t('thinking'));
       try{
@@ -210,7 +213,7 @@
     const chosenLine=h('p',{class:'v2-muted',hidden:true});
     const card=h('div',{class:'v2-card v2-chat'},setupBox,chosenLine,
       Rec?h('label',{class:'v2-ai-check'},auto,' ',t('handsFree')):h('p',{class:'v2-muted',text:t('noVoiceInput')}),
-      log,state,controls,h('div',{class:'v2-actions'},endBtn));
+      h('div',{class:'v2-actions'},endBtn),log,state,controls);
     const view=kit.page(kit.heading(t('chatPage')),card);
     // whatever grows under the talk, its last message stays in sight
     const follow=new ResizeObserver(()=>{log.scrollTop=log.scrollHeight;});follow.observe(log);

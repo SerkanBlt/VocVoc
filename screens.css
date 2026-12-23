@@ -703,9 +703,20 @@ body .ui-panel-close:focus-visible{outline:2px solid var(--primary);outline-offs
 .v2-chat .v2-ai-log{display:flex;flex-direction:column;gap:6px}
 .v2-chat.v2-chat-live .v2-ai-log{flex:1 1 0;min-height:0;max-height:none}
 .v2-chat .v2-ai-log>:first-child{margin-top:auto}
-.v2-chat .v2-ai-line{box-sizing:border-box;max-width:82%;margin:0;padding:8px 12px;border-radius:16px;line-height:1.4;overflow-wrap:anywhere}
-.v2-chat .v2-ai-line.tutor{align-self:flex-start;background:color-mix(in srgb,var(--text) 9%,var(--card-bg));border-bottom-left-radius:4px}
-.v2-chat .v2-ai-line.me{align-self:flex-end;background:color-mix(in srgb,var(--primary) 24%,var(--card-bg));color:var(--text);border-bottom-right-radius:4px}
+/* the talk looks like WhatsApp: own lines green on the right, a tail at the top corner, the time at the bottom */
+.v2-chat{--v2-bubble-me:#d9fdd3;--v2-bubble-other:#eef0f2}
+:root[data-theme="dark"] .v2-chat{--v2-bubble-me:#144d37;--v2-bubble-other:#242626}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .v2-chat{--v2-bubble-me:#144d37;--v2-bubble-other:#242626}}
+.v2-chat .v2-ai-log{padding:0 8px}
+.v2-chat.v2-chat-live .v2-ai-log{padding:10px 14px;border:1px solid var(--border);border-radius:var(--ui-panel-radius,16px)}
+.v2-chat .v2-ai-line{position:relative;box-sizing:border-box;max-width:82%;margin:0;padding:6px 9px;border-radius:8px;line-height:1.4;overflow-wrap:anywhere;color:var(--text)}
+.v2-chat .v2-ai-line::before{content:'';position:absolute;top:0;width:8px;height:12px;background:inherit}
+.v2-chat .v2-ai-line.tutor{align-self:flex-start;background:var(--v2-bubble-other);border-top-left-radius:0}
+.v2-chat .v2-ai-line.tutor::before{right:100%;clip-path:polygon(0 0,100% 0,100% 100%)}
+.v2-chat .v2-ai-line.me{align-self:flex-end;background:var(--v2-bubble-me);border-top-right-radius:0}
+.v2-chat .v2-ai-line.me::before{left:100%;clip-path:polygon(0 0,100% 0,0 100%)}
+.v2-chat .v2-ai-meta{float:right;margin:8px 0 -3px 10px;font-size:.72rem;line-height:1;color:var(--text-muted);white-space:nowrap}
+.v2-chat .v2-ai-ticks{margin-left:4px;color:#34a7dc;letter-spacing:-.3em;padding-right:.3em}
 /* Flip in full screen, held sideways: a bigger word */
 @media(orientation:landscape){
   #flipOverlay.flip-full .flip-word{font-size:clamp(3rem,14vw,12rem)}
