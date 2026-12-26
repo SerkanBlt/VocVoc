@@ -238,6 +238,7 @@ Dört özellik: **Sohbet odası** (kelimelerinle sesli sohbet; sonunda değerlen
 - **Google Gemini (1.44.0).** Ayarlar'daki *Sağlayıcı* seçimiyle kullanıcı Anthropic yerine kendi Google Gemini anahtarını (aistudio.google.com) kullanabilir; her sağlayıcının anahtarı ayrı saklanır (`VOCVOC_GEMINI_KEY`, seçim `VOCVOC_AI_PROVIDER`). Hızlı görevler `gemini-3.1-flash-lite`, diğerleri `gemini-3.8-flash` kullanır (`ai-tasks.js` → `GEMINI_MODELS`). Ücretsiz katmanda kullanım sınırları vardır ve Google gönderilen içeriği ürünlerini geliştirmek için kullanabilir; Ayarlar'daki açıklama bunu söyler. CSP: `connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com`.
 - **Logo (1.48.0):** yeni VocVoc logosu uygulama simgesinde, üst çubukta, menüde ve ilk ekranda.
 - **Yazı tipi (1.49.0):** uygulamanın tamamında Nunito (uygulamayla birlikte gelir, çevrimdışı çalışır).
+- **Üst çubuk hizası (1.49.3):** menü, logo, uygulama adı, ayraç ve sayfa başlığı aynı hizada.
 - **Yerel deneme:** `node tools/ai-dev-server.js` klasörü ve uç noktayı sunar; anahtarsız örnek yanıtlar (`AI_MOCK=1`) verir, `ANTHROPIC_API_KEY` verilirse gerçek servisi kullanır.
 - **Depolama:** Gelen kutusu ve hata günlüğü ayrı bir IndexedDB'dedir (`VOCVOC_INBOX`, `messages` ve `mistakes`; en çok 200 mesaj, 500 hata). Yedeğe girmez, ilerleme sıfırlamasından etkilenmez.
 - **Ses:** Konuşmayı yazıya ve yazıyı sese tarayıcının Web Speech API'si çevirir (Chrome/Android iyi; iOS Safari'de giriş sınırlı, yazarak devam edilir).
