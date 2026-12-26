@@ -74,7 +74,7 @@
       statsSummaryTotal:'Toplam kelime',statsMemorized:'Ezberlenen',statsStreak:'Seri (gün)',statsLongest:'En uzun seri',
       statsWeek:'Son 7 gün',legendAdded:'Eklenen',legendMemorized:'Ezberlenen',dayLabel:'{day}: {added} eklendi, {memorized} ezberlendi, {tests} test',
       statsCurve:'Ezberlenen kelime (son 30 gün)',curveSummary:'30 gün önce {from}, şimdi {to} ezberlenmiş kelime.',
-      statsTests:'Testler',testsCount:'Test',testsAccuracy:'Ortalama başarı',testsBest:'En iyi',testsNone:'Henüz tamamlanmış test yok. Bir test bitirince sonuçların burada görünür.',lastTests:'Son testler',modeActive:'Test',modeRecall:'Hatırla',modeCloze:'Boşluk',studyWrite:"Kelimeyi Yaz",studyWriteSub:"{n} kelimenin cümlesinden 10 soru, boşluğa yaz",quizNeedWrite:"Kelimeyi Yaz için cümlesi olan en az 10 kelime gerekir. Şu an {n} var.",modeWrite:"Yaz",mixTitle:"Test dağılımı",mixSummary:"Test dağılımı: {parts}.",mixCount:"{n} test",studySuggest:"Hadi bugün şunlara çalışalım;",
+      statsTests:'Testler',testsCount:'Test',testsAccuracy:'Ortalama başarı',testsBest:'En iyi',testsNone:'Henüz tamamlanmış test yok. Bir test bitirince sonuçların burada görünür.',lastTests:'Son testler',modeActive:'Test',modeRecall:'Hatırla',modeCloze:'Boşluk',studyWrite:"Kelimeyi Yaz",studyWriteSub:"{n} kelimenin cümlesinden 10 soru, boşluğa yaz",quizNeedWrite:"Kelimeyi Yaz için cümlesi olan en az 10 kelime gerekir. Şu an {n} var.",modeWrite:"Yaz",mixTitle:"Test dağılımı",mixSummary:"Test dağılımı: {parts}.",mixCount:"{n} test",studySuggest:"Hadi bugün buna çalışalım",
       statsAnalysis:'Geçmiş analizi',hardestTitle:'En çok yanıldığın kelimeler',hardestNone:'Henüz yanlış yaptığın kelime yok.',speedTitle:'Ortalama ezberleme süresi',speedValue:'{n} gün ({m} kelimeye göre)',speedNone:'Henüz ezberlenmiş kelime yok.',
       statsFootnote:'Rakamlar kelimelerin eklenme ve ezberlenme zamanlarından ve tamamladığın testlerden hesaplanır. Arşive aldığın kelimeler ezberlenen sayısına girmez. Test geçmişi ve rozetler bu cihazda tutulur ve JSON yedeğine girer.',
       badgesSummary:'{n} / {m} rozet kazanıldı',badgesEarned:'Kazandıkların',badgesStarted:'Başladıkların',badgesWaiting:'Bekleyenler',badgesNoneEarned:'Henüz kazandığın rozet yok. Bir kelimeyi ezberlediğinde ilk rozetin gelir.',badgesNoneStarted:'Başladığın ama henüz kazanmadığın rozet yok.',badgesNoneWaiting:'Bekleyen rozet kalmadı: hepsine başladın.',badgeEarned:'Kazanıldı: {date}',badgeProgress:'{n} / {m}',newBadgeTitle:'Yeni rozet!',newBadgesTitle:'{n} yeni rozet!',
@@ -109,7 +109,7 @@
       statsSummaryTotal:'Total words',statsMemorized:'Memorized',statsStreak:'Streak (days)',statsLongest:'Longest streak',
       statsWeek:'Last 7 days',legendAdded:'Added',legendMemorized:'Memorized',dayLabel:'{day}: {added} added, {memorized} memorized, {tests} tests',
       statsCurve:'Memorized words (last 30 days)',curveSummary:'30 days ago {from}, now {to} memorized words.',
-      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Average score',testsBest:'Best',testsNone:'No finished test yet. Your results appear here once you finish one.',lastTests:'Latest tests',modeActive:'Test',modeRecall:'Recall',modeCloze:'Blank',studyWrite:"Write the Word",studyWriteSub:"10 questions from the sentences of {n} words, type the missing word",quizNeedWrite:"Write the Word needs at least 10 words that have an example sentence. You have {n}.",modeWrite:"Write",mixTitle:"Tests by kind",mixSummary:"Tests by kind: {parts}.",mixCount:"{n} tests",studySuggest:"Let's work on these today:",
+      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Average score',testsBest:'Best',testsNone:'No finished test yet. Your results appear here once you finish one.',lastTests:'Latest tests',modeActive:'Test',modeRecall:'Recall',modeCloze:'Blank',studyWrite:"Write the Word",studyWriteSub:"10 questions from the sentences of {n} words, type the missing word",quizNeedWrite:"Write the Word needs at least 10 words that have an example sentence. You have {n}.",modeWrite:"Write",mixTitle:"Tests by kind",mixSummary:"Tests by kind: {parts}.",mixCount:"{n} tests",studySuggest:"Let’s work on this today",
       statsAnalysis:'History analysis',hardestTitle:'Words you miss most',hardestNone:'No missed words yet.',speedTitle:'Average time to memorize',speedValue:'{n} days (from {m} words)',speedNone:'No memorized words yet.',
       statsFootnote:'The numbers come from when words were added and memorized and from the tests you finished. Archived words are not counted as memorized. Test history and badges are kept on this device and are part of the JSON backup.',
       badgesSummary:'{n} / {m} badges earned',badgesEarned:'Earned',badgesStarted:'Started',badgesWaiting:'Waiting',badgesNoneEarned:'No badge earned yet. Memorize a word and your first one arrives.',badgesNoneStarted:'No badge is under way that you have not earned yet.',badgesNoneWaiting:'No badge is waiting: you have started them all.',badgeEarned:'Earned: {date}',badgeProgress:'{n} / {m}',newBadgeTitle:'New badge!',newBadgesTitle:'{n} new badges!',
@@ -144,7 +144,7 @@
       statsSummaryTotal:'Total des mots',statsMemorized:'Mémorisés',statsStreak:'Série (jours)',statsLongest:'Plus longue série',
       statsWeek:'7 derniers jours',legendAdded:'Ajoutés',legendMemorized:'Mémorisés',dayLabel:'{day} : {added} ajoutés, {memorized} mémorisés, {tests} tests',
       statsCurve:'Mots mémorisés (30 derniers jours)',curveSummary:'Il y a 30 jours : {from}. Maintenant : {to} mots mémorisés.',
-      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Score moyen',testsBest:'Meilleur',testsNone:'Aucun test terminé pour l’instant. Vos résultats apparaîtront ici dès que vous en aurez terminé un.',lastTests:'Derniers tests',modeActive:'Test',modeRecall:'Révision',modeCloze:'Trous',studyWrite:"Écrire le mot",studyWriteSub:"10 questions tirées des phrases de {n} mots, saisissez le mot manquant",quizNeedWrite:"Écrire le mot demande au moins 10 mots ayant une phrase d’exemple. Vous en avez {n}.",modeWrite:"Écriture",mixTitle:"Répartition des tests",mixSummary:"Répartition des tests : {parts}.",mixCount:"{n} tests",studySuggest:"Travaillons ceci aujourd’hui :",
+      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Score moyen',testsBest:'Meilleur',testsNone:'Aucun test terminé pour l’instant. Vos résultats apparaîtront ici dès que vous en aurez terminé un.',lastTests:'Derniers tests',modeActive:'Test',modeRecall:'Révision',modeCloze:'Trous',studyWrite:"Écrire le mot",studyWriteSub:"10 questions tirées des phrases de {n} mots, saisissez le mot manquant",quizNeedWrite:"Écrire le mot demande au moins 10 mots ayant une phrase d’exemple. Vous en avez {n}.",modeWrite:"Écriture",mixTitle:"Répartition des tests",mixSummary:"Répartition des tests : {parts}.",mixCount:"{n} tests",studySuggest:"Travaillons ceci aujourd’hui",
       statsAnalysis:'Analyse de l’historique',hardestTitle:'Les mots que vous ratez le plus',hardestNone:'Aucun mot raté pour l’instant.',speedTitle:'Temps moyen pour mémoriser',speedValue:'{n} jours (sur {m} mots)',speedNone:'Aucun mot mémorisé pour l’instant.',
       statsFootnote:'Les chiffres viennent des dates d’ajout et de mémorisation des mots et des tests terminés. Les mots archivés ne comptent pas comme mémorisés. L’historique des tests et les badges sont conservés sur cet appareil et font partie de la sauvegarde JSON.',
       badgesSummary:'{n} / {m} badges obtenus',badgesEarned:'Obtenus',badgesStarted:'Commencés',badgesWaiting:'À venir',badgesNoneEarned:'Aucun badge obtenu pour l’instant. Mémorisez un mot et le premier arrive.',badgesNoneStarted:'Aucun badge en cours que vous n’avez pas encore obtenu.',badgesNoneWaiting:'Aucun badge en attente : vous les avez tous commencés.',badgeEarned:'Obtenu le {date}',badgeProgress:'{n} / {m}',newBadgeTitle:'Nouveau badge !',newBadgesTitle:'{n} nouveaux badges !',
@@ -179,7 +179,7 @@
       statsSummaryTotal:'Wörter gesamt',statsMemorized:'Gelernt',statsStreak:'Serie (Tage)',statsLongest:'Längste Serie',
       statsWeek:'Letzte 7 Tage',legendAdded:'Hinzugefügt',legendMemorized:'Gelernt',dayLabel:'{day}: {added} hinzugefügt, {memorized} gelernt, {tests} Tests',
       statsCurve:'Gelernte Wörter (letzte 30 Tage)',curveSummary:'Vor 30 Tagen {from}, jetzt {to} gelernte Wörter.',
-      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Durchschnittliches Ergebnis',testsBest:'Bestes',testsNone:'Noch kein abgeschlossener Test. Ihre Ergebnisse erscheinen hier, sobald Sie einen beendet haben.',lastTests:'Letzte Tests',modeActive:'Test',modeRecall:'Wiederholen',modeCloze:'Lücke',studyWrite:"Wort schreiben",studyWriteSub:"10 Fragen aus den Sätzen von {n} Wörtern, tippen Sie das fehlende Wort",quizNeedWrite:"Wort schreiben braucht mindestens 10 Wörter mit einem Beispielsatz. Sie haben {n}.",modeWrite:"Schreiben",mixTitle:"Tests nach Art",mixSummary:"Tests nach Art: {parts}.",mixCount:"{n} Tests",studySuggest:"Das üben wir heute:",
+      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Durchschnittliches Ergebnis',testsBest:'Bestes',testsNone:'Noch kein abgeschlossener Test. Ihre Ergebnisse erscheinen hier, sobald Sie einen beendet haben.',lastTests:'Letzte Tests',modeActive:'Test',modeRecall:'Wiederholen',modeCloze:'Lücke',studyWrite:"Wort schreiben",studyWriteSub:"10 Fragen aus den Sätzen von {n} Wörtern, tippen Sie das fehlende Wort",quizNeedWrite:"Wort schreiben braucht mindestens 10 Wörter mit einem Beispielsatz. Sie haben {n}.",modeWrite:"Schreiben",mixTitle:"Tests nach Art",mixSummary:"Tests nach Art: {parts}.",mixCount:"{n} Tests",studySuggest:"Das üben wir heute",
       statsAnalysis:'Verlaufsanalyse',hardestTitle:'Wörter, die Sie am häufigsten verfehlen',hardestNone:'Noch keine falschen Wörter.',speedTitle:'Durchschnittliche Lernzeit',speedValue:'{n} Tage (bei {m} Wörtern)',speedNone:'Noch keine gelernten Wörter.',
       statsFootnote:'Die Zahlen stammen aus den Zeitpunkten, zu denen Wörter hinzugefügt und gelernt wurden, und aus den abgeschlossenen Tests. Archivierte Wörter zählen nicht als gelernt. Testverlauf und Abzeichen bleiben auf diesem Gerät und gehören zur JSON-Sicherung.',
       badgesSummary:'{n} / {m} Abzeichen erhalten',badgesEarned:'Erhalten',badgesStarted:'Begonnen',badgesWaiting:'Ausstehend',badgesNoneEarned:'Noch kein Abzeichen erhalten. Lernen Sie ein Wort, dann kommt das erste.',badgesNoneStarted:'Kein Abzeichen ist in Arbeit, das Sie noch nicht erhalten haben.',badgesNoneWaiting:'Kein Abzeichen steht aus: Sie haben alle begonnen.',badgeEarned:'Erhalten: {date}',badgeProgress:'{n} / {m}',newBadgeTitle:'Neues Abzeichen!',newBadgesTitle:'{n} neue Abzeichen!',
@@ -214,7 +214,7 @@
       statsSummaryTotal:'Palabras en total',statsMemorized:'Memorizadas',statsStreak:'Racha (días)',statsLongest:'Racha más larga',
       statsWeek:'Últimos 7 días',legendAdded:'Añadidas',legendMemorized:'Memorizadas',dayLabel:'{day}: {added} añadidas, {memorized} memorizadas, {tests} tests',
       statsCurve:'Palabras memorizadas (últimos 30 días)',curveSummary:'Hace 30 días {from}, ahora {to} palabras memorizadas.',
-      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Puntuación media',testsBest:'Mejor',testsNone:'Aún no hay ningún test terminado. Tus resultados aparecerán aquí cuando termines uno.',lastTests:'Últimos tests',modeActive:'Test',modeRecall:'Repaso',modeCloze:'Hueco',studyWrite:"Escribir la palabra",studyWriteSub:"10 preguntas con las frases de {n} palabras, escribe la palabra que falta",quizNeedWrite:"Escribir la palabra necesita al menos 10 palabras con una frase de ejemplo. Tienes {n}.",modeWrite:"Escritura",mixTitle:"Tests por tipo",mixSummary:"Tests por tipo: {parts}.",mixCount:"{n} tests",studySuggest:"Hoy practiquemos esto:",
+      statsTests:'Tests',testsCount:'Tests',testsAccuracy:'Puntuación media',testsBest:'Mejor',testsNone:'Aún no hay ningún test terminado. Tus resultados aparecerán aquí cuando termines uno.',lastTests:'Últimos tests',modeActive:'Test',modeRecall:'Repaso',modeCloze:'Hueco',studyWrite:"Escribir la palabra",studyWriteSub:"10 preguntas con las frases de {n} palabras, escribe la palabra que falta",quizNeedWrite:"Escribir la palabra necesita al menos 10 palabras con una frase de ejemplo. Tienes {n}.",modeWrite:"Escritura",mixTitle:"Tests por tipo",mixSummary:"Tests por tipo: {parts}.",mixCount:"{n} tests",studySuggest:"Hoy practiquemos esto",
       statsAnalysis:'Análisis del historial',hardestTitle:'Palabras que más fallas',hardestNone:'Aún no hay palabras falladas.',speedTitle:'Tiempo medio para memorizar',speedValue:'{n} días (con {m} palabras)',speedNone:'Aún no hay palabras memorizadas.',
       statsFootnote:'Las cifras salen de cuándo se añadieron y memorizaron las palabras y de los tests que terminaste. Las palabras archivadas no cuentan como memorizadas. El historial de tests y las insignias se guardan en este dispositivo y forman parte de la copia de seguridad JSON.',
       badgesSummary:'{n} / {m} insignias conseguidas',badgesEarned:'Conseguidas',badgesStarted:'Empezadas',badgesWaiting:'Pendientes',badgesNoneEarned:'Aún no has conseguido ninguna insignia. Memoriza una palabra y llegará la primera.',badgesNoneStarted:'No hay ninguna insignia en curso que aún no hayas conseguido.',badgesNoneWaiting:'No queda ninguna insignia pendiente: has empezado todas.',badgeEarned:'Conseguida: {date}',badgeProgress:'{n} / {m}',newBadgeTitle:'¡Nueva insignia!',newBadgesTitle:'¡{n} insignias nuevas!',
@@ -249,7 +249,7 @@
       statsSummaryTotal:'Parole totali',statsMemorized:'Memorizzate',statsStreak:'Serie (giorni)',statsLongest:'Serie più lunga',
       statsWeek:'Ultimi 7 giorni',legendAdded:'Aggiunte',legendMemorized:'Memorizzate',dayLabel:'{day}: {added} aggiunte, {memorized} memorizzate, {tests} test',
       statsCurve:'Parole memorizzate (ultimi 30 giorni)',curveSummary:'30 giorni fa {from}, ora {to} parole memorizzate.',
-      statsTests:'Test',testsCount:'Test',testsAccuracy:'Punteggio medio',testsBest:'Migliore',testsNone:'Nessun test completato per ora. I tuoi risultati compariranno qui quando ne finirai uno.',lastTests:'Ultimi test',modeActive:'Test',modeRecall:'Ripasso',modeCloze:'Spazio',studyWrite:"Scrivi la parola",studyWriteSub:"10 domande dalle frasi di {n} parole, scrivi la parola mancante",quizNeedWrite:"Scrivi la parola richiede almeno 10 parole con una frase di esempio. Ne hai {n}.",modeWrite:"Scrittura",mixTitle:"Test per tipo",mixSummary:"Test per tipo: {parts}.",mixCount:"{n} test",studySuggest:"Oggi esercitiamoci con:",
+      statsTests:'Test',testsCount:'Test',testsAccuracy:'Punteggio medio',testsBest:'Migliore',testsNone:'Nessun test completato per ora. I tuoi risultati compariranno qui quando ne finirai uno.',lastTests:'Ultimi test',modeActive:'Test',modeRecall:'Ripasso',modeCloze:'Spazio',studyWrite:"Scrivi la parola",studyWriteSub:"10 domande dalle frasi di {n} parole, scrivi la parola mancante",quizNeedWrite:"Scrivi la parola richiede almeno 10 parole con una frase di esempio. Ne hai {n}.",modeWrite:"Scrittura",mixTitle:"Test per tipo",mixSummary:"Test per tipo: {parts}.",mixCount:"{n} test",studySuggest:"Oggi esercitiamoci su questo",
       statsAnalysis:'Analisi della cronologia',hardestTitle:'Le parole che sbagli di più',hardestNone:'Ancora nessuna parola sbagliata.',speedTitle:'Tempo medio per memorizzare',speedValue:'{n} giorni (su {m} parole)',speedNone:'Ancora nessuna parola memorizzata.',
       statsFootnote:'I numeri derivano da quando le parole sono state aggiunte e memorizzate e dai test che hai completato. Le parole archiviate non contano come memorizzate. La cronologia dei test e i badge restano su questo dispositivo e fanno parte del backup JSON.',
       badgesSummary:'{n} / {m} badge ottenuti',badgesEarned:'Ottenuti',badgesStarted:'Iniziati',badgesWaiting:'In attesa',badgesNoneEarned:'Nessun badge ottenuto per ora. Memorizza una parola e arriva il primo.',badgesNoneStarted:'Nessun badge in corso che tu non abbia già ottenuto.',badgesNoneWaiting:'Nessun badge in attesa: li hai iniziati tutti.',badgeEarned:'Ottenuto: {date}',badgeProgress:'{n} / {m}',newBadgeTitle:'Nuovo badge!',newBadgesTitle:'{n} nuovi badge!',
@@ -1323,19 +1323,26 @@
   ];
   const offered=kind=>!kind.offered||kind.offered();                              // Masculine or feminine exists only when the learned language has genders
   const kindColor=index=>'var(--v2-chart-'+(index+1)+')';
-  // "Let's work on these today": the two ways of studying used least so far, as links. Ways that cannot be used yet (too few words) are left out when two others exist.
+  // "Let's work on this today": the way of studying used least so far; its card wears the orange frame. Ways that cannot be used yet (too few words) are passed over.
   // A Flip set is ten cards turned over; the others count tests taken or links of the Watch/Listen list opened.
-  function suggestion(usage){
+  function suggested(usage){
     const {active,memorized}=counts();
     const ways=[
-      ...TEST_KINDS.filter(offered).map(kind=>({uses:usage[kind.mode]||0,ready:kind.size()>=(kind.min||10),name:kind.name(),go:()=>navigate(kind.route)})),
-      {uses:Math.floor((usage.flip||0)/10),ready:active+memorized>0,name:t('studyFlip'),go:()=>navigate('flip')},
-      {uses:usage.watch||0,ready:true,name:t('watchTitle'),go:()=>navigate('watch')}
-    ].map((way,order)=>({...way,order}));
-    const pool=ways.filter(way=>way.ready).length>=2?ways.filter(way=>way.ready):ways;
-    const chosen=[...pool].sort((a,b)=>a.uses-b.uses||a.order-b.order).slice(0,2);
-    return h('p',{class:'v2-suggest'},t('studySuggest')+' ',
-      chosen.flatMap((way,index)=>[index?', ':null,h('button',{type:'button',class:'v2-link',onclick:way.go},way.name)]));
+      ...TEST_KINDS.filter(offered).map(kind=>({id:kind.mode,uses:usage[kind.mode]||0,ready:kind.size()>=(kind.min||10)})),
+      {id:'flip',uses:Math.floor((usage.flip||0)/10),ready:active+memorized>0},
+      {id:'watch',uses:usage.watch||0,ready:true}
+    ];
+    return ways.filter(way=>way.ready).sort((a,b)=>a.uses-b.uses)[0]?.id;                 // a stable sort: among equals, the first on the page
+  }
+  // The frame of the suggested card: a small dot goes round it, and after every turn a little balloon says what it is for.
+  function markSuggested(card){
+    const NS='http://www.w3.org/2000/svg',ring=document.createElementNS(NS,'svg'),dot=document.createElementNS(NS,'rect');
+    ring.setAttribute('class','v2-orbit');ring.setAttribute('aria-hidden','true');
+    dot.setAttribute('width','100%');dot.setAttribute('height','100%');dot.setAttribute('pathLength','100');
+    ring.append(dot);
+    card.classList.add('v2-suggested');
+    card.append(ring,h('span',{class:'v2-suggest-bubble','aria-hidden':'true',text:t('studySuggest')}),h('span',{class:'sr-only',text:t('studySuggest')}));
+    return card;
   }
   // A ring: one arc for each kind of test, as long as its share of all the tests (a 2 px gap between arcs); the total is in the middle.
   const DONUT_R=46,DONUT_LENGTH=2*Math.PI*DONUT_R;
@@ -1372,6 +1379,7 @@
   }
   function studyScreen(){
     const stats=currentStats(),tests=stats.tests,usage=stats.usage;
+    const pick=suggested(usage),framed=(id,node)=>id===pick?markSuggested(node):node;
     const card=(glyph,title,sub,run,focusKey)=>h('button',{type:'button',class:'v2-study-card','data-v2-focus':focusKey||null,onclick:run},
       h('span',{class:'v2-study-glyph','aria-hidden':'true',text:glyph}),
       h('span',{},h('span',{class:'v2-study-title',text:title}),h('span',{class:'v2-study-sub',text:sub})));
@@ -1382,10 +1390,10 @@
         h('span',{class:'v2-study-head'},h('span',{class:'v2-study-title',text:kind.name()}),
           h('span',{class:'v2-study-count',title:fill(t('mixCount'),{n:tests.byMode[kind.mode]||0}),text:String(tests.byMode[kind.mode]||0)})),
         h('span',{class:'v2-study-sub',text:kind.sub(kind.size())})));
-    return page(heading(t('studyTitle')),suggestion(usage),
-      TEST_KINDS.filter(offered).map(testCard),
-      card('⇄',t('studyFlip'),t('studyFlipSub'),()=>navigate('flip')),
-      card('▶',t('watchTitle'),fill(t('watchCount'),{n:readWatch().length}),()=>navigate('watch'),'watch'));
+    return page(heading(t('studyTitle')),
+      TEST_KINDS.filter(offered).map(kind=>framed(kind.mode,testCard(kind))),
+      framed('flip',card('⇄',t('studyFlip'),t('studyFlipSub'),()=>navigate('flip'))),
+      framed('watch',card('▶',t('watchTitle'),fill(t('watchCount'),{n:readWatch().length}),()=>navigate('watch'),'watch')));
   }
 
   /* ---------- Today: daily goal, ready-made words, counts and the last seven days ---------- */

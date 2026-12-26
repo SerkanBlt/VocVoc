@@ -1367,9 +1367,9 @@ async function main(){
   assert.deepEqual(await page.evaluate(()=>[JSON.parse(localStorage.getItem('VOCVOC_ACTIVITY_V1')).testsTaken,document.getElementById('v2Celebrate')?.classList.contains('v2-on')||false]),[1,false]);   // remembered, not announced again
   // resetting the progress deletes the finished tests and the badges as well, and the pages follow
   await page.evaluate(()=>{location.hash='#/today';});await page.waitForSelector('#v2Screen[data-route="today"] .v2-pack-text');
-  assert.match(await page.locator('#v2Screen').textContent(),/[1-9]\d* \/ 26 rozet kazanıldı/);
+  assert.match(await page.locator('#v2Screen').textContent(),/[1-9]\d* \/ 30 rozet kazanıldı/);
   await page.evaluate(()=>resetAllProgress());
-  await page.waitForFunction(()=>/0 \/ 26 rozet kazanıldı/.test(document.getElementById('v2Screen').textContent));
+  await page.waitForFunction(()=>/0 \/ 30 rozet kazanıldı/.test(document.getElementById('v2Screen').textContent));
   assert.deepEqual(await page.evaluate(()=>{const record=JSON.parse(localStorage.getItem('VOCVOC_ACTIVITY_V1')||'null');return record?[record.testsTaken,record.quizzes.length,Object.keys(record.badges).length]:[0,0,0];}),[0,0,0]);
   await page.evaluate(()=>{location.hash='#/study';});await page.waitForSelector('#v2Screen[data-route="study"] .v2-study-card');
   assert.equal(await page.locator('#v2Screen .v2-testlist li').count(),0,'no finished test is listed after the reset');
@@ -1429,7 +1429,7 @@ async function main(){
   // badges (free): earned ones with their real dates first, the others with their progress
   {
    const {c,p}=await open(false);await route(p,'today');
-   assert.equal(await p.locator('.v2-badges-section > .v2-muted').textContent(),'8 / 26 rozet kazanıldı');                  // the seven that were there, and the first Recall test (this history has one)
+   assert.equal(await p.locator('.v2-badges-section > .v2-muted').textContent(),'8 / 30 rozet kazanıldı');                  // the seven that were there, and the first Recall test (this history has one)
    assert.equal(await p.locator('.v2-days').count(),1);                                                // right under the last seven days
    assert.equal(await p.locator('.v2-days').evaluate(node=>node.closest('.v2-card').nextElementSibling.className),'v2-badges-section');
    const names=selector=>p.locator(selector).evaluateAll(nodes=>nodes.map(node=>node.querySelector('h3').textContent));
@@ -1445,15 +1445,15 @@ async function main(){
    assert.deepEqual(await fifty.evaluate(card=>[card.classList.contains('v2-earned'),card.querySelector('.v2-badge-icon svg')!==null,getComputedStyle(card.querySelector('.v2-badge-icon')).backgroundImage,[...card.querySelectorAll('.v2-tier-dot')].map(dot=>/^linear-gradient\(135deg, rgb\(\d+, \d+, \d+\), rgb\(124, 58, 237\)\)$/.test(getComputedStyle(dot).backgroundImage))]),[false,true,'none',[true,true]],'quiet again for the next goal, the goals reached are gradients');
    // three tabs: Earned (open, with counts), Started (closest first, with their progress), Waiting (nothing done yet)
    const tabLabels=()=>p.locator('.v2-subtab').evaluateAll(nodes=>nodes.map(node=>node.textContent.replace(/\s+/g,' ').trim()+(node.getAttribute('aria-selected')==='true'?'*':'')));
-   assert.deepEqual(await tabLabels(),['Kazandıkların 6*','Başladıkların 1','Bekleyenler 10']);
+   assert.deepEqual(await tabLabels(),['Kazandıkların 6*','Başladıkların 1','Bekleyenler 11']);
    assert.deepEqual(await p.evaluate(()=>[document.querySelector('.v2-subtabs').getAttribute('role'),[...document.querySelectorAll('.v2-subtab')].map(tab=>[tab.getAttribute('role'),tab.tabIndex]),document.getElementById('v2BadgePanel').getAttribute('role'),document.getElementById('v2BadgePanel').getAttribute('aria-labelledby')]),['tablist',[['tab',0],['tab',-1],['tab',-1]],'tabpanel','v2BadgeTab-earned']);
    await p.getByRole('tab',{name:/Başladıkların/}).click();
    assert.deepEqual(await names('.v2-badge'),['Koleksiyoncu']);                                        // started, no goal reached yet (the cards with a goal reached are under Earned)
    await p.getByRole('tab',{name:/Bekleyenler/}).click();
-   assert.deepEqual(await names('.v2-badge'),['Hedef tamam','İlk 10 puan','İlk eşleştirme','Flip meraklısı','A1 tamam','A2 tamam','B1 tamam','B2 tamam','C1 tamam','C2 tamam']);
-   assert.deepEqual(await tabLabels(),['Kazandıkların 6','Başladıkların 1','Bekleyenler 10*']);
+   assert.deepEqual(await names('.v2-badge'),['Hedef tamam','İlk 10 puan','İlk eşleştirme','Flip meraklısı','Petek 2. seviye','A1 tamam','A2 tamam','B1 tamam','B2 tamam','C1 tamam','C2 tamam']);
+   assert.deepEqual(await tabLabels(),['Kazandıkların 6','Başladıkların 1','Bekleyenler 11*']);
    await route(p,'study');await route(p,'today');                                                       // the tab you picked stays picked
-   assert.deepEqual(await tabLabels(),['Kazandıkların 6','Başladıkların 1','Bekleyenler 10*']);
+   assert.deepEqual(await tabLabels(),['Kazandıkların 6','Başladıkların 1','Bekleyenler 11*']);
    // the keyboard moves between the tabs: arrows (they wrap), Home and End; the focus follows
    await p.getByRole('tab',{name:/Bekleyenler/}).focus();await p.keyboard.press('ArrowRight');
    assert.deepEqual([await p.evaluate(()=>document.activeElement.id),(await tabLabels())[0]],['v2BadgeTab-earned','Kazandıkların 6*']);
@@ -2016,10 +2016,10 @@ async function main(){
    const cards=[...document.querySelectorAll('.v2-study-card-test')];
    return [cards.map(card=>card.querySelector('.v2-study-title').textContent).join(),cards.map(card=>card.querySelector('.v2-study-count').textContent).join(),cards.every(card=>{const count=card.querySelector('.v2-study-count').getBoundingClientRect(),box=card.getBoundingClientRect();return count.left>box.left+box.width/2&&box.right-count.right<=24;}),!!document.querySelector('#v2Screen .v2-donut'),!!document.querySelector('#v2Screen .v2-dot')];
   }),['Test,Hatırla,Boşluk Doldurma,Eşleştirme,Kelimeyi Yaz','0,0,0,0,0',true,false,false]);
-  // "Let's work on these today": the two ways of studying used least, as links; Recall is left out (no memorized words yet), the others have not been used: the first two in the order of the page
-  assert.deepEqual(await p.evaluate(()=>[document.querySelector('.v2-suggest').textContent.startsWith('Hadi bugün şunlara çalışalım; '),[...document.querySelectorAll('.v2-suggest .v2-link')].map(node=>node.textContent),document.querySelector('.v2-suggest').firstElementChild.tagName]),[true,['Test','Boşluk Doldurma'],'BUTTON']);
-  await p.locator('.v2-suggest .v2-link',{hasText:'Boşluk Doldurma'}).click();await p.waitForSelector('#v2Screen[data-route="cloze"]');
-  assert.equal(await p.evaluate(()=>location.hash),'#/cloze');
+  // "Let's work on this today": the card of the way of studying used least wears the frame (nothing used yet: the first on the page) and opens it as any card does
+  assert.deepEqual(await p.evaluate(()=>{const cards=[...document.querySelectorAll('.v2-suggested')];return [cards.length,cards[0].querySelector('.v2-study-title').textContent,cards[0].querySelector('.v2-suggest-bubble').textContent,!!cards[0].querySelector('.v2-orbit rect')];}),[1,'Test','Hadi bugün buna çalışalım',true]);
+  await p.locator('.v2-suggested').click();await p.waitForSelector('#v2Screen[data-route="test"]');
+  assert.equal(await p.evaluate(()=>location.hash),'#/test');
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card');
   // Write the Word: the sentence with the blank and its translation, a field (not four words to choose from), a check button
   assert.match(await p.locator('.v2-study-card',{hasText:'Kelimeyi Yaz'}).textContent(),/\d+ kelimenin cümlesinden 10 soru, boşluğa yaz/);
@@ -2061,7 +2061,7 @@ async function main(){
   assert.deepEqual([saved.testsTaken,saved.quizzes.at(-1).mode,saved.quizzes.at(-1).score,saved.modes],[1,'write',9,{active:0,recall:0,cloze:0,match:0,write:1}]);
   // the Study page: its number, the line of tests names it, and the links no longer offer it
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card-test');
-  assert.deepEqual(await p.evaluate(()=>[[...document.querySelectorAll('.v2-study-count')].map(node=>node.textContent).join(),document.querySelector('.v2-study-card-test[data-v2-focus="write"] .v2-study-count').title,!!document.querySelector('#v2Screen .v2-donut'),[...document.querySelectorAll('.v2-suggest .v2-link')].map(node=>node.textContent),document.querySelector('.v2-testlist li .v2-muted').textContent]),['0,0,0,0,1','1 test',false,['Test','Boşluk Doldurma'],'Yaz']);
+  assert.deepEqual(await p.evaluate(()=>[[...document.querySelectorAll('.v2-study-count')].map(node=>node.textContent).join(),document.querySelector('.v2-study-card-test[data-v2-focus="write"] .v2-study-count').title,!!document.querySelector('#v2Screen .v2-donut'),document.querySelector('.v2-suggested .v2-study-title').textContent]),['0,0,0,0,1','1 test',false,'Test']);
   // the example sentences of the word under the Flip card, in small type, on both sides; not their meaning, not their pronunciation
   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open [data-flip-face="front"]');
   const shown=await p.evaluate(()=>{
@@ -2327,7 +2327,7 @@ async function main(){
   await p.goto(url+'?ui=v2');await ready(p);await p.waitForSelector('#v2Screen[data-route="today"] .v2-pack-text');
   const activity=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('VOCVOC_ACTIVITY_V1')||'{}'));
   const badgeList=()=>p.evaluate(()=>VocVocStats.compute({words:[],quizzes:[],today:'2026-10-17'}).badges.length);
-  assert.equal(await badgeList(),26);
+  assert.equal(await badgeList(),30);
   // the first look only records what is already true (no fanfare); then a Flip card turned over counts, every time
   const evaluate=()=>p.evaluate(()=>window.dispatchEvent(new Event('vocvoc-storage-committed')));   // the page looks at the badges after every change of the data
   await evaluate();
@@ -2368,7 +2368,7 @@ async function main(){
   // the Badges list: the new ones are there, earned ones are gradients whose second colour is purple, the level badge shows its level
   await p.evaluate(()=>{location.hash='#/today';});await p.waitForSelector('.v2-badges-section');
   await p.locator('#v2BadgeTab-earned').click();                                                       // the tab that was picked when the list was first drawn stays picked
-  assert.match(await p.locator('.v2-badges-section p.v2-muted').first().textContent(),/ \/ 26 rozet kazanıldı/);
+  assert.match(await p.locator('.v2-badges-section p.v2-muted').first().textContent(),/ \/ 30 rozet kazanıldı/);
   const earned=await p.evaluate(()=>[...document.querySelectorAll('.v2-badges .v2-badge-icon,.v2-badges .v2-tier-dot')].filter(icon=>!icon.querySelector('svg')).map(icon=>({name:icon.closest('.v2-badge').querySelector('h3').textContent,glyph:icon.textContent,image:getComputedStyle(icon).backgroundImage})));   // a gradient wherever a goal is reached (a card that works towards its next goal has a lock instead)
   assert(earned.every(item=>/^linear-gradient\(135deg, rgb\(\d+, \d+, \d+\), rgb\(124, 58, 237\)\)$/.test(item.image)),'every earned badge ends in purple: '+JSON.stringify(earned.map(item=>item.image)));
   assert.equal(earned.find(item=>item.name==='A1 tamam')?.glyph,'A1');
@@ -3178,8 +3178,7 @@ async function main(){
    ['#/today',[['#v2Screen h1'],['.v2-goal-label'],['.v2-goal-value'],['.v2-pack .v2-goal-label'],['.v2-pack-text'],['.v2-goal .ui-button'],['.v2-goal-words'],['.v2-stat strong'],['.v2-stat span'],['#v2Dashboard .v2-day-label'],['#v2Dashboard .v2-day-num'],['#v2Dashboard .v2-legend'],['#v2Dashboard .v2-card h2'],['.v2-subtab[aria-selected="true"]'],['.v2-subtab[aria-selected="false"]'],['.v2-subtab-count']]],
    ['#/test',[['.v2-study-bar h1'],['#v2QuizCount'],['.v2-close'],['#v2QuizHost .quiz-option'],['#v2QuizHost .quiz-word-v91']]],
    ['#/cloze',[['.v2-study-bar h1'],['#v2QuizCount'],['#v2QuizHost .quiz-option'],['#v2QuizHost .quiz-word-v91'],['#v2QuizHost .quiz-cloze-hint']]],
-   ['#/study',[['.v2-appbar .v2-brand'],['.v2-bar-title'],['.v2-avatar-dot'],['.v2-menu-btn'],['.v2-study-title'],['.v2-study-sub'],['.v2-suggest'],['.v2-link'],['.v2-study-count'],['#v2Screen h1'],['.v2-card h2'],['.v2-statline .v2-stat strong'],['.v2-statline .v2-stat span'],
-    ['.v2-testlist .v2-bullet-great'],['.v2-testlist .v2-bullet-good'],['.v2-testlist .v2-bullet-fair'],['.v2-testlist .v2-bullet-low'],['.v2-test-day'],['.v2-testlist .v2-muted'],['.v2-testlist strong']]],
+   ['#/study',[['.v2-appbar .v2-brand'],['.v2-bar-title'],['.v2-avatar-dot'],['.v2-menu-btn'],['.v2-study-title'],['.v2-study-sub'],['.v2-study-count'],['#v2Screen h1']]],
    ['#/stats',[['.v2-locked h2'],['.v2-locked p'],['.v2-locked .ui-button']]],
    ['#/profile',[['.v2-profile-name'],['.v2-chip'],['.v2-profile-head .v2-muted'],['.v2-row'],['.v2-row-end'],['.v2-row[data-danger]'],['.v2-page > .v2-muted']]],
    ['#/premium',[['.v2-back'],['.v2-plan-free .v2-plan-name'],['.v2-plan-free .v2-plan-amount'],['.v2-plan-free .v2-plan-unit'],['.v2-plan-free .v2-feature-list li'],['.v2-plan-premium .v2-plan-name'],['.v2-plan-premium .v2-plan-amount'],['.v2-plan-premium .v2-plan-unit'],['.v2-plan-premium .v2-plan-sub'],['.v2-plan-premium .v2-plan-caption'],['.v2-plan-premium .v2-feature-list li'],['.v2-plan-premium .v2-plan-ribbon'],['.v2-billing-btn[aria-pressed="true"]'],['.v2-billing-btn[aria-pressed="false"]'],['.v2-billing-tag'],['.v2-plan-premium .v2-plan-btn'],['.v2-page > .v2-muted']]],
@@ -3201,7 +3200,7 @@ async function main(){
    await page.evaluate(()=>markMemorized('contrast0'));await page.waitForFunction(()=>VocVocData.getWordProgress('contrast0').status==='memorized');
    await page.waitForSelector('#v2Celebrate.v2-on');await measureAll([['.v2-celebrate-kicker'],['.v2-celebrate-name'],['.v2-celebrate-desc'],['.v2-medal']]);   // the new-badge card
    await page.evaluate(()=>toggleHistoryDetail('contrast0'));await page.waitForSelector('#historyDetails.open .v2-speak');await measureAll([['#historyDetails .v2-speak']]);await page.evaluate(()=>closeHistoryDetail());
-   for(const [hash,list] of [['#/stats',[['.v2-statline-4 .v2-stat strong'],['.v2-statline-4 .v2-stat span'],['.v2-day-label'],['.v2-day-num'],['.v2-legend'],['.v2-curve-range'],['.v2-card h2'],['.v2-card h3'],['.v2-card .v2-muted'],['.v2-page > .v2-muted']]],['#/today',[['.v2-badge-body h3'],['.v2-badge-body p.v2-muted'],['.v2-badge-date'],['.v2-badge-icon'],['.v2-badges-section > .v2-muted'],['.v2-badges-section h2']]]]){await page.evaluate(h=>{location.hash=h;},hash);await page.waitForSelector(`#v2Screen[data-route="${hash.slice(2)}"] h1`);await measureAll(list);}
+   for(const [hash,list] of [['#/stats',[['.v2-statline-4 .v2-stat strong'],['.v2-statline-4 .v2-stat span'],['.v2-day-label'],['.v2-day-num'],['.v2-legend'],['.v2-curve-range'],['.v2-card h2'],['.v2-card h3'],['.v2-card .v2-muted'],['.v2-page > .v2-muted'],['.v2-test-day'],['.v2-testlist .v2-muted'],['.v2-testlist strong']]],['#/today',[['.v2-badge-body h3'],['.v2-badge-body p.v2-muted'],['.v2-badge-date'],['.v2-badge-icon'],['.v2-badges-section > .v2-muted'],['.v2-badges-section h2']]]]){await page.evaluate(h=>{location.hash=h;},hash);await page.waitForSelector(`#v2Screen[data-route="${hash.slice(2)}"] h1`);await measureAll(list);}
    await page.locator('.v2-menu-btn').click();await measureAll([['.v2-drawer-head .v2-brand'],['.v2-nav-item'],['.v2-nav-item[aria-current="page"]'],['.v2-nav-settings'],['.v2-drawer-close']]);await page.keyboard.press('Escape');   // the open menu
    // the pills under the Daily button, the words of a day, the photo dialog, an idiom in the word panel
    await page.evaluate(()=>{location.hash='#/today';});await page.waitForSelector('#v2Screen[data-route="today"] .v2-pack-text');

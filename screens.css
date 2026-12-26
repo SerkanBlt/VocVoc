@@ -517,7 +517,15 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-plan-btn-quiet{background:transparent;color:#fff;border-color:rgba(255,255,255,.75)}
 .v2-plan-btn-quiet:hover{background:rgba(255,255,255,.14);border-color:#fff}
 /* Study page: the line of suggestions and the number of tests taken of each kind on each test card; Statistics: the ring of them with its legend */
-.v2-suggest{margin:0 0 14px;line-height:1.6;font-weight:600}
+/* The card to study today: an orange frame, a dot that goes round it once in 6 s and, after each turn, a balloon for a moment. */
+.v2-study-card.v2-suggested{position:relative;margin-top:14px;border-color:var(--v2-orange)}
+.v2-orbit{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}
+.v2-orbit rect{rx:var(--ui-panel-radius,16px);fill:none;stroke:var(--v2-orange);stroke-width:9;stroke-linecap:round;stroke-dasharray:.01 99.99;animation:v2-orbit 6s linear infinite}
+.v2-suggest-bubble{position:absolute;left:28px;top:-13px;z-index:1;padding:3px 10px;border-radius:999px;background:var(--v2-grad-orange);color:#fff;font-size:.8rem;font-weight:700;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;animation:v2-bubble 6s ease 6s infinite}
+.v2-suggest-bubble::after{content:"";position:absolute;left:14px;top:100%;border:5px solid transparent;border-top-color:var(--v2-grad-orange);border-bottom:0}
+@keyframes v2-orbit{to{stroke-dashoffset:-100}}
+@keyframes v2-bubble{0%{opacity:0;transform:translateY(4px) scale(.9)}6%,40%{opacity:1;transform:none}48%,100%{opacity:0;transform:none}}
+@media(prefers-reduced-motion:reduce){.v2-orbit{display:none}.v2-suggest-bubble{animation:none;opacity:1}}
 .v2-link{display:inline;margin:0;padding:2px 0;border:0;border-bottom:2px solid currentColor;background:transparent;color:var(--primary);font:inherit;font-weight:700;cursor:pointer;border-radius:2px}
 .v2-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .v2-study-text{min-width:0;flex:1}
