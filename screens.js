@@ -1617,10 +1617,27 @@
     box.querySelector('.v2-donut-label').textContent=kind?kind.name():t('testsCount');
     box.querySelector('.v2-donut-share').textContent=kind?Math.round(value/total*100)+'%':'';
   }
+  // The ring also goes through its parts by itself, the largest first, then shows the total again, and starts over. A touch stops it for a while.
+  // Not for those who ask for less motion.
+  function mixTour(box,byMode){
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const order=TEST_KINDS.map((kind,index)=>({index,value:byMode[kind.mode]||0})).filter(part=>part.value).sort((a,b)=>b.value-a.value).map(part=>part.index);
+    if(order.length<2)return;
+    let step=0,timer=0,seen=false;
+    const show=index=>{if(index===null){if(box.dataset.picked)mixPick(box,byMode,Number(box.dataset.picked));}else if(box.dataset.picked!==String(index))mixPick(box,byMode,index);};
+    const tick=()=>{
+      if(box.isConnected)seen=true;else if(seen)return;                              // the page was left
+      show(step<order.length?order[step]:null);step=(step+1)%(order.length+1);
+      timer=setTimeout(tick,2200);
+    };
+    const hold=()=>{clearTimeout(timer);if(box.dataset.auto){show(null);delete box.dataset.auto;}step=0;timer=setTimeout(()=>{box.dataset.auto='1';tick();},8000);};
+    box.addEventListener('pointerdown',hold);box.addEventListener('keydown',hold);
+    timer=setTimeout(()=>{box.dataset.auto='1';tick();},2500);
+  }
   // How many tests of each kind were taken: the same ring as on the Study page, with a legend that says every number and share (the colours alone are not the message).
   function mixSection(byMode){
     const total=TEST_KINDS.reduce((sum,kind)=>sum+(byMode[kind.mode]||0),0);
-    return h('section',{class:'v2-card'},h('h2',{text:t('mixTitle')}),
+    const section=h('section',{class:'v2-card'},h('h2',{text:t('mixTitle')}),
       total
         ?h('div',{class:'v2-mix',
             onclick:event=>{const box=event.currentTarget,arc=event.target.closest?.('.v2-donut-arc[data-mix]');if(arc)mixPick(box,byMode,Number(arc.dataset.mix));else if(box.dataset.picked&&!event.target.closest?.('.v2-mix-legend'))mixPick(box,byMode,Number(box.dataset.picked));},
@@ -1629,6 +1646,9 @@
             h('ul',{class:'v2-mix-legend'},TEST_KINDS.map((kind,index)=>h('li',{'data-mix':String(index)},h('span',{class:'v2-dot','aria-hidden':'true',style:'background:'+kindColor(index)}),
               h('span',{class:'v2-mix-name',text:kind.name()}),h('strong',{text:String(byMode[kind.mode]||0)}),h('span',{class:'v2-muted v2-mix-share',text:Math.round((byMode[kind.mode]||0)/total*100)+'%'})))))
         :h('p',{class:'v2-muted',text:t('testsNone')}));
+    const box=section.querySelector('.v2-mix');
+    if(box)mixTour(box,byMode);
+    return section;
   }
   function testsPanel(tests){
     const accuracy=tests.accuracy===null?'–':Math.round(tests.accuracy*100)+'%',best=tests.best?tests.best.score+'/'+tests.best.total:'–';
