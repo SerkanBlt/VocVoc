@@ -1,11 +1,13 @@
 {
-  "version": "1.48.0",
-  "fingerprint": "e7587c52b9d06fe891ef0a054a0147902a27fc0ec247118879e777ca2fdcb21f",
+  "version": "1.49.0",
+  "fingerprint": "d480f60f3790580315b4356c7265070434ffa23901c13822ede706d0c876c7af",
   "files": [
     "a11y.js",
     "ai-tasks.js",
     "ai-ui.js",
     "ai.js",
+    "fonts/nunito-latin-ext.woff2",
+    "fonts/nunito-latin.woff2",
     "icons/apple-touch-icon.png",
     "icons/icon-192.png",
     "icons/icon-512.png",
