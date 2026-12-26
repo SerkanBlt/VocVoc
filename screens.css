@@ -532,6 +532,11 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-donut-label{text-anchor:middle;font-size:10px;fill:var(--text-muted)}
 .v2-mix{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .v2-mix-ring{width:100%;max-width:440px;margin:0 auto}
+.v2-donut-arc[data-mix]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.v2-donut-arc[data-mix]:focus-visible{stroke-width:20}
+.v2-donut-arc,.v2-mix-legend li{transition:opacity .2s ease}
+.v2-donut-arc.v2-mix-faded,.v2-page .v2-mix-legend li.v2-mix-faded{opacity:.25}
+.v2-mix[data-picked] .v2-donut-label{font-size:8px}
 .v2-mix-legend{list-style:none;margin:0;padding:0}
 .v2-page .v2-mix-legend li{display:flex;align-items:center;gap:8px;margin:0;padding:6px 0;border-bottom:1px solid var(--border)}
 .v2-page .v2-mix-legend li:last-child{border-bottom:0}

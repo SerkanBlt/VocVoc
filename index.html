@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.27">
+  <meta name="vocvoc-shell" content="1.45.28">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -927,9 +927,11 @@ input.ui-input:focus{
 #v2QuizHost>.hex-card{margin-bottom:10px;padding:14px 16px}
 #v2QuizHost>.hex-stage{margin-bottom:0}
 #v2QuizHost .hex-card .quiz-head-v91{margin-bottom:0}
-.hex-words{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;width:100%;margin:0;padding:0;list-style:none;font-size:.92rem;line-height:1.3}
-.hex-words li{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-.hex-words li.found{color:var(--success);font-weight:700}
+.hex-words{display:flex;flex-wrap:wrap;gap:8px;width:100%;margin:0;padding:0;list-style:none;font-size:.92rem;line-height:1.3}
+.hex-words li{box-sizing:border-box;max-width:100%;margin:0;padding:6px 12px;border:1px solid var(--border);border-radius:999px;overflow-wrap:anywhere}
+.hex-words li.found{opacity:.45;text-decoration:line-through}
+#v2QuizHost ul.hex-words{padding:0}
+#v2QuizHost ul.hex-words li{margin:0}
 .hex-words small{color:var(--text-muted)}
 .hex-typed{align-self:center;min-height:1.6em;font-size:1.3rem;font-weight:700;letter-spacing:.08em}
 .hex-cell{cursor:pointer;outline:none;transition:opacity .5s ease}
@@ -2303,10 +2305,10 @@ body{
 .flip-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .flip-close svg{display:block;width:28px;height:28px}
 .flip-sound{display:flex;align-items:center;justify-content:center}
-.flip-bottom{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:12px;margin-top:auto;padding:calc((clamp(140px,30vh,280px) - 96px) / 2) 8px 0}
+.flip-bottom{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:12px;margin-top:auto;padding:calc((clamp(140px,30vh,280px) - 96px) / 2) 0 0}
 .flip-side{display:flex;align-items:flex-end;gap:8px;min-width:0}
-.flip-side-left{justify-content:flex-end}
-.flip-side-right{justify-content:flex-start}
+.flip-side-left{justify-content:flex-start}
+.flip-side-right{justify-content:flex-end}
 /* the filters sit in the row of the x, flush left like the x is flush right */
 .flip-filters{position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:3;display:flex;align-items:center;justify-content:flex-start;height:44px;gap:var(--ui-panel-gap,12px);margin:0}
 .flip-filters .ui-pill{font-size:var(--font-sm);background:var(--card-bg)}
@@ -5662,79 +5664,22 @@ function hexAssign(cells,free,words){
   };
   return place(0)?paths:null;
 }
-// Only when the words that are left cannot be spelled where they are (one was taken along cells another needed): they are laid out as a new comb.
-function relayoutHexCells(q){
-  const free=q.cells.map((_,i)=>i).filter(i=>!q.cells[i].gone),trail=hexTrail(free.length),places=[];
-  let k=0;
-  for(const item of shuffle(q.words.filter(w=>!w.found))){
-    item.path=item.letters.map(letter=>{
-      const i=free.splice(free.findIndex(n=>q.cells[n].letter===letter),1)[0];
-      return i;
-    });
-    for(const i of item.path)places.push([q.cells[i],trail[k++]]);
-  }
-  for(const [cell,place] of places){cell.x=place.x;cell.y=place.y;}
+// The comb never moves, so the words that are left must stay spelled where they are. When the path the user drew takes cells another word
+// needs, that word gets a new path on the letters that stay; when there is none, the found word's own cells are the ones that go.
+function hexTake(q,word,path){
+  const others=q.words.filter(w=>!w.found&&w!==word),used=new Set(path);
+  if(!others.some(w=>w.path.some(i=>used.has(i))))return path;
+  const free=q.cells.map((_,i)=>i).filter(i=>!q.cells[i].gone&&!used.has(i));
+  const paths=hexAssign(q.cells,free,others.map(w=>w.letters));
+  if(!paths)return word.path;
+  others.forEach((w,n)=>{w.path=paths[n];});
+  return path;
 }
-// The letters that are left close up towards the middle without losing their arrangement: a whole word moves a step, or a single letter moves to a free place where it
-// still touches the letters before and after it in its word. Every word stays spelled along touching cells.
-function mergeHexCells(q){
-  const words=q.words.filter(w=>!w.found),alive=q.cells.map((_,i)=>i).filter(i=>!q.cells[i].gone);
-  if(!alive.length)return;
-  if(words.some(w=>w.path.some(i=>q.cells[i].gone))){
-    const paths=hexAssign(q.cells,alive,words.map(w=>w.letters));
-    if(!paths){relayoutHexCells(q);return;}
-    words.forEach((w,n)=>{w.path=paths[n];});
-  }
-  const middle=alive.reduce((s,i)=>({x:s.x+q.cells[i].x/alive.length,y:s.y+q.cells[i].y/alive.length}),{x:0,y:0});
-  const far=p=>(p.x-middle.x)**2+(p.y-middle.y)**2,shift=(p,[dq,dr])=>({x:p.x+dq+dr/2,y:p.y+dr*.866});
-  const vacant=(p,own)=>alive.every(i=>own.has(i)||Math.hypot(q.cells[i].x-p.x,q.cells[i].y-p.y)>.9);
-  const move=(i,p)=>{q.cells[i].x=p.x;q.cells[i].y=p.y;};
-  for(let pass=0,moved=true;moved&&pass<200;pass++){
-    moved=false;
-    for(const word of words){
-      const own=new Set(word.path),now=word.path.reduce((s,i)=>s+far(q.cells[i]),0);
-      let best=null,least=now-.01;
-      for(const step of HEX_STEPS){
-        const next=word.path.map(i=>shift(q.cells[i],step)),sum=next.reduce((s,p)=>s+far(p),0);
-        if(sum<least&&next.every(p=>vacant(p,own))){best=next;least=sum;}
-      }
-      if(best){word.path.forEach((i,n)=>move(i,best[n]));moved=true;}
-    }
-    for(const word of words)word.path.forEach((i,n)=>{
-      const ties=[word.path[n-1],word.path[n+1]].filter(t=>t!==undefined).map(t=>q.cells[t]);
-      if(!ties.length)return;
-      let best=null,least=far(q.cells[i])-.01;
-      for(const step of HEX_STEPS){
-        const p=shift(ties[0],step);
-        if(far(p)<least&&ties.every(t=>hexTouch(t,p))&&vacant(p,new Set([i]))){best=p;least=far(p);}
-      }
-      if(best){move(i,best);moved=true;}
-    });
-  }
-}
-// The part of the comb the board shows: the letters that are left, as large as the board allows.
+// The part of the comb the board shows: the whole of it, found words included, so that it stays the same through a question.
 function hexView(cells){
-  const left=cells.filter(c=>!c.gone),shown=left.length?left:cells;
-  const xs=shown.map(c=>c.x*100),ys=shown.map(c=>c.y*100),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const xs=cells.map(c=>c.x*100),ys=cells.map(c=>c.y*100),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const width=Math.max(300,maxX-minX+108),height=Math.max(300,maxY-minY+120);
   return [(minX+maxX)/2-width/2,(minY+maxY)/2-height/2,width,height];
-}
-function spreadHexBoard(q){
-  const board=quizHost().querySelector(".hex-board");
-  if(!board)return;
-  const from=q.cells.map(c=>({x:c.x,y:c.y})),view=board.getAttribute("viewBox").split(" ").map(Number);
-  q.path=[];paintHexPath(q);
-  mergeHexCells(q);
-  const to=q.cells.map(c=>({x:c.x,y:c.y})),next=hexView(q.cells),still=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  const run=q.spread=(q.spread||0)+1,began=performance.now();
-  const frame=now=>{
-    if(!board.isConnected||q.spread!==run)return;
-    const part=still?1:Math.min(1,Math.max(0,now-began)/600),eased=1-(1-part)**3,mix=(a,b)=>a+(b-a)*eased;
-    board.setAttribute("viewBox",view.map((value,i)=>mix(value,next[i])).join(" "));
-    board.querySelectorAll(".hex-cell").forEach(g=>{const i=Number(g.dataset.hex);g.setAttribute("transform",`translate(${mix(from[i].x,to[i].x)*100} ${mix(from[i].y,to[i].y)*100})`);});
-    if(part<1)requestAnimationFrame(frame);
-  };
-  requestAnimationFrame(frame);
 }
 function buildHexQuestion(words){
   const lists=shuffle([...words]).map(entry=>({word:entry.word,meaning:entry.meaning,letters:hexLetters(entry.word),found:false}));
@@ -5770,7 +5715,7 @@ function renderHexQuestion(area){
   area.innerHTML=`<div class="card quiz-card hex-card">
     <div class="quiz-head-v91">
       <div class="hex-level">${esc(t("hexLevel").replace("{n}",quizSession.level))}</div>
-      <ul class="hex-words">${q.words.map((w,i)=>`<li data-hex-word="${i}"${w.found?' class="found"':""}>${w.found?`<span${langAttr()}>${esc(w.word)}</span>`:`${esc(quizPrompt(w.meaning,w.word))} <small>(${w.letters.length})</small>`}</li>`).join("")}</ul>
+      <ul class="hex-words">${q.words.map((w,i)=>`<li data-hex-word="${i}"${w.found?' class="found"':""}>${esc(quizPrompt(w.meaning,w.word))} <small>(${w.letters.length})</small></li>`).join("")}</ul>
       <div class="hex-typed" aria-live="polite"${langAttr()}></div>
     </div>
   </div><div class="card quiz-card hex-stage quiz-fill">
@@ -5806,20 +5751,21 @@ function submitHexPath(){
     window.announce?.(t("wrong"));flash();return;
   }
   session.taps+=path.length;session.hits+=path.length;
-  word.found=true;path.forEach(i=>{q.cells[i].gone=true;});
+  const taken=hexTake(q,word,path);
+  word.found=true;taken.forEach(i=>{q.cells[i].gone=true;});
   window.announce?.(`${t("correct")}: ${word.word}`);
   noteStudy(word.word,"quiz");
-  const cells=path.map(hexElement);
+  const cells=taken.map(hexElement);
   cells.forEach(g=>{g?.classList.add("lit");g?.removeAttribute("tabindex");});
   const item=quizHost().querySelector(`[data-hex-word="${q.words.indexOf(word)}"]`);
-  if(item){item.classList.add("found");item.innerHTML=`<span${langAttr()}>${esc(word.word)}</span>`;}
+  item?.classList.add("found");
   const last=q.words.every(w=>w.found);
   if(last){session.answered=true;if(!q.mistakes)session.score++;}
   const reading=window.VocVocSpeech?.say(spokenForm(word.word))||Promise.resolve();
   Promise.all([new Promise(resolve=>setTimeout(resolve,500)),reading]).then(()=>{
     cells.forEach(g=>g?.classList.add("gone"));
     if(quizSession!==session)return;
-    if(!last){setTimeout(()=>{if(quizSession===session&&session.questions[session.index]===q)spreadHexBoard(q);},400);return;}
+    if(!last)return;
     setTimeout(()=>{
       if(quizSession!==session)return;
       session.index++;session.answered=false;

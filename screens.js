@@ -1339,7 +1339,7 @@
   function mixDonut(byMode){
     const NS='http://www.w3.org/2000/svg',total=TEST_KINDS.reduce((sum,kind)=>sum+(byMode[kind.mode]||0),0);
     const svg=document.createElementNS(NS,'svg');
-    svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('class','v2-donut');svg.setAttribute('role','img');
+    svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('class','v2-donut');svg.setAttribute('role','group');
     svg.setAttribute('aria-label',fill(t('mixSummary'),{parts:TEST_KINDS.map(kind=>kind.name()+' '+(byMode[kind.mode]||0)).join(', ')}));
     const ring=(color,length,offset,title)=>{
       const circle=document.createElementNS(NS,'circle');
@@ -1355,13 +1355,16 @@
       const value=byMode[kind.mode]||0;
       if(!value||!total)return;
       const share=value/total*DONUT_LENGTH,gap=value===total?0:2;
-      svg.append(ring(kindColor(index),Math.max(.5,share-gap),offset+gap/2,kind.name()+': '+value+' ('+Math.round(value/total*100)+'%)'));
+      const title=kind.name()+': '+value+' ('+Math.round(value/total*100)+'%)',arc=ring(kindColor(index),Math.max(.5,share-gap),offset+gap/2,title);
+      arc.dataset.mix=String(index);arc.setAttribute('tabindex','0');arc.setAttribute('role','button');arc.setAttribute('aria-pressed','false');arc.setAttribute('aria-label',title);
+      svg.append(arc);
       offset+=share;
     });
     const number=document.createElementNS(NS,'text'),label=document.createElementNS(NS,'text');
     number.setAttribute('x','60');number.setAttribute('y','62');number.setAttribute('class','v2-donut-total');number.textContent=String(total);
     label.setAttribute('x','60');label.setAttribute('y','78');label.setAttribute('class','v2-donut-label');label.textContent=t('testsCount');
-    svg.append(number,label);
+    const part=document.createElementNS(NS,'text');part.setAttribute('x','60');part.setAttribute('y','88');part.setAttribute('class','v2-donut-label v2-donut-share');
+    svg.append(number,label,part);
     return svg;
   }
   function studyScreen(){
@@ -1554,13 +1557,30 @@
     return h('section',{class:'v2-card'},h('h2',{text:t('statsCurve')}),svg,
       h('p',{class:'v2-muted v2-curve-range','aria-hidden':'true',text:series[0].total+' → '+series[series.length-1].total}));
   }
+  // A part of the ring that is tapped stays bright, the others and their legend rows fade and the middle tells about it; a second tap (or one beside the ring) takes it back.
+  function mixPick(box,byMode,index){
+    const total=TEST_KINDS.reduce((sum,kind)=>sum+(byMode[kind.mode]||0),0),picked=box.dataset.picked===String(index)?null:index;
+    if(picked===null)delete box.dataset.picked;else box.dataset.picked=String(picked);
+    box.querySelectorAll('[data-mix]').forEach(part=>{
+      const on=part.dataset.mix===String(picked);
+      part.classList.toggle('v2-mix-faded',picked!==null&&!on);
+      if(part.hasAttribute('aria-pressed'))part.setAttribute('aria-pressed',String(on));
+    });
+    const kind=picked===null?null:TEST_KINDS[picked],value=kind?byMode[kind.mode]||0:total;
+    box.querySelector('.v2-donut-total').textContent=String(value);
+    box.querySelector('.v2-donut-label').textContent=kind?kind.name():t('testsCount');
+    box.querySelector('.v2-donut-share').textContent=kind?Math.round(value/total*100)+'%':'';
+  }
   // How many tests of each kind were taken: the same ring as on the Study page, with a legend that says every number and share (the colours alone are not the message).
   function mixSection(byMode){
     const total=TEST_KINDS.reduce((sum,kind)=>sum+(byMode[kind.mode]||0),0);
     return h('section',{class:'v2-card'},h('h2',{text:t('mixTitle')}),
       total
-        ?h('div',{class:'v2-mix'},h('div',{class:'v2-mix-ring'},mixDonut(byMode)),
-            h('ul',{class:'v2-mix-legend'},TEST_KINDS.map((kind,index)=>h('li',{},h('span',{class:'v2-dot','aria-hidden':'true',style:'background:'+kindColor(index)}),
+        ?h('div',{class:'v2-mix',
+            onclick:event=>{const box=event.currentTarget,arc=event.target.closest?.('.v2-donut-arc[data-mix]');if(arc)mixPick(box,byMode,Number(arc.dataset.mix));else if(box.dataset.picked&&!event.target.closest?.('.v2-mix-legend'))mixPick(box,byMode,Number(box.dataset.picked));},
+            onkeydown:event=>{const arc=event.target.closest?.('.v2-donut-arc[data-mix]');if(arc&&(event.key==='Enter'||event.key===' ')){event.preventDefault();mixPick(event.currentTarget,byMode,Number(arc.dataset.mix));}}},
+          h('div',{class:'v2-mix-ring'},mixDonut(byMode)),
+            h('ul',{class:'v2-mix-legend'},TEST_KINDS.map((kind,index)=>h('li',{'data-mix':String(index)},h('span',{class:'v2-dot','aria-hidden':'true',style:'background:'+kindColor(index)}),
               h('span',{class:'v2-mix-name',text:kind.name()}),h('strong',{text:String(byMode[kind.mode]||0)}),h('span',{class:'v2-muted v2-mix-share',text:Math.round((byMode[kind.mode]||0)/total*100)+'%'})))))
         :h('p',{class:'v2-muted',text:t('testsNone')}));
   }
