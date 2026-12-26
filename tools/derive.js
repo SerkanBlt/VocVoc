@@ -13,6 +13,8 @@ const root=path.resolve(__dirname,'..');
 const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminine)','isim (nötr)':'noun (neuter)','isim (eril/dişil)':'noun (masculine/feminine)',isim:'noun',fiil:'verb',sıfat:'adjective',zarf:'adverb',edat:'preposition',bağlaç:'conjunction',zamir:'pronoun',belirleyici:'determiner',ünlem:'interjection',sayı:'numeral',kalıp:'phrase',
   // the labels of a source written for French speakers (tr-fr)
   nom:'noun',verbe:'verb',adjectif:'adjective',adverbe:'adverb',préposition:'preposition',postposition:'postposition',conjonction:'conjunction',pronom:'pronoun',déterminant:'determiner',interjection:'interjection',numéral:'numeral',locution:'phrase'},
+  // the English labels of a source (tr-en), for a German speaker
+  de:{noun:'Nomen',verb:'Verb',adjective:'Adjektiv',adverb:'Adverb',preposition:'Präposition',postposition:'Postposition',conjunction:'Konjunktion',pronoun:'Pronomen',determiner:'Determinativ',interjection:'Interjektion',numeral:'Zahlwort',phrase:'Wendung'},
   // the Turkish labels of a source, for a French speaker
   fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (nötr)':'nom (neutre)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution'}};
 // only a source written with Turkish respellings can give an English respelling
@@ -23,6 +25,8 @@ const RESPELL={en:convert,fr:(text,options)=>{
 }};
 const {convert:trFr}=require('./respell/tr-to-fr.js');
 const {respell:enFr}=require('./respell/en-fr.js');
+RESPELL.de=(text,options)=>{if(!options.turkish)throw new Error('a German respelling is made only from a Turkish source');return trDe(text);};
+const {convert:trDe}=require('./respell/tr-to-de.js');
 
 const srcDir=pair=>path.join(root,'wordbase',pair,'src');
 const lines=file=>fs.readFileSync(file,'utf8').split('\n').filter(line=>line.trim());

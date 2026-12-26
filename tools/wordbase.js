@@ -23,6 +23,10 @@ const TYPE_PATTERN=new RegExp(`^${TYPE_LABEL}(?:/${TYPE_LABEL})*$`);
 // The same list for a French-speaking learner (native fr).
 const TYPE_LABEL_FR='(?:nom(?: \\((?:masculin|féminin|neutre|masculin\\/féminin)\\))?|verbe|adjectif|adverbe|préposition|postposition|conjonction|pronom|déterminant|interjection|numéral|locution)';
 const TYPE_PATTERN_FR=new RegExp(`^${TYPE_LABEL_FR}(?:/${TYPE_LABEL_FR})*$`);
+// And for a German-speaking learner (native de).
+const TYPE_LABEL_DE='(?:Nomen|Verb|Adjektiv|Adverb|Präposition|Postposition|Konjunktion|Pronomen|Determinativ|Interjektion|Zahlwort|Wendung)';
+const TYPE_PATTERN_DE=new RegExp(`^${TYPE_LABEL_DE}(?:/${TYPE_LABEL_DE})*$`);
+const RESPELLING_DE=/^[a-zA-ZäöüÄÖÜßı0-9 ,.;:!?'’\-–—()…/"«»]+$/;          // ı: the Turkish dotless i has no German letter
 // A respelling is written with the letters of the learner's own language and ordinary punctuation: no IPA, no q, w, x.
 const RESPELLING=/^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const RESPELLING_FR=/^[a-zA-ZàâäçéèêëîïôöùûüœÀÂÇÉÈÊÎÔÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
@@ -324,10 +328,12 @@ function lintWord(raw,{native='tr',target='fr'}={}){
     for(const message of respellingRuleProblems(source,text,{native,target}))warnings.push(`${where}: ${message}`);
     if(native==='tr'&&(!RESPELLING.test(text)||FORBIDDEN_LETTER.test(text)))errors.push(`${where}: respelling must use Turkish letters only (no IPA, q, w, x): ${text}`);
     if(native==='fr'&&(!RESPELLING_FR.test(text)||FORBIDDEN_LETTER.test(text)))errors.push(`${where}: respelling must use French letters only (no IPA, q, w, x): ${text}`);
+    if(native==='de'&&!RESPELLING_DE.test(text))errors.push(`${where}: respelling must use German letters only (no IPA): ${text}`);
     if(native==='en'&&!RESPELLING_EN.test(text))errors.push(`${where}: respelling must use plain English letters (no IPA, no accents): ${text}`);
   };
   if(native==='tr'&&!TYPE_PATTERN.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='en'&&!TYPE_PATTERN_EN.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
+  if(native==='de'&&!TYPE_PATTERN_DE.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='fr'&&!TYPE_PATTERN_FR.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(raw.m.length>80)warnings.push('meaning is long (over 80 characters)');
   if(!Array.isArray(raw.e)||raw.e.length!==2)errors.push('e: exactly two examples');

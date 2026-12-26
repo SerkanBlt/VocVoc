@@ -915,6 +915,69 @@
       ]
     },
     {
+      "id": "tr-de",
+      "target": "tr",
+      "native": "de",
+      "version": 1,
+      "words": 3184,
+      "levels": {
+        "A1": 690,
+        "A2": 902,
+        "B1": 1592
+      },
+      "orderBytes": 32805,
+      "chunks": [
+        {
+          "id": "A1-01",
+          "level": "A1",
+          "words": 345,
+          "bytes": 120409
+        },
+        {
+          "id": "A1-02",
+          "level": "A1",
+          "words": 345,
+          "bytes": 112099
+        },
+        {
+          "id": "A2-01",
+          "level": "A2",
+          "words": 451,
+          "bytes": 154031
+        },
+        {
+          "id": "A2-02",
+          "level": "A2",
+          "words": 451,
+          "bytes": 161228
+        },
+        {
+          "id": "B1-01",
+          "level": "B1",
+          "words": 398,
+          "bytes": 172618
+        },
+        {
+          "id": "B1-02",
+          "level": "B1",
+          "words": 398,
+          "bytes": 158199
+        },
+        {
+          "id": "B1-03",
+          "level": "B1",
+          "words": 398,
+          "bytes": 173135
+        },
+        {
+          "id": "B1-04",
+          "level": "B1",
+          "words": 398,
+          "bytes": 163357
+        }
+      ]
+    },
+    {
       "id": "tr-en",
       "target": "tr",
       "native": "en",

@@ -130,7 +130,7 @@ describe('The compact form and its content rules',()=>{
     assert.deepEqual(withRespelling('bonjur, madam'),[]);
     assert.deepEqual(withRespelling('şö, ğ, ı, ü, â'),[]);
     for(const bad of ['bɔ̃ʒuʁ','quand','wagon','taxi','bon<b>'])assert(withRespelling(bad).some(message=>/Turkish letters/.test(message)),bad);
-    assert.deepEqual(lint(compact('a',{e:[['Voici a.','bɔ̃','İşte a.'],compact('a').e[1]]}),{native:'de'}).errors,[],'a native language without rules here (de) has no alphabet check');
+    assert.deepEqual(lint(compact('a',{e:[['Voici a.','bɔ̃','İşte a.'],compact('a').e[1]]}),{native:'es'}).errors,[],'a native language without rules here (es) has no alphabet check');
   });
   it('checks phrases: at most two, each with its sentence, respelling and translations',()=>{
     const phrase=['non, merci','non, mersi','hayır, teşekkürler','Un dessert ? Non, merci.','en deser? non, mersi','Tatlı? Hayır, teşekkürler.'];
@@ -166,6 +166,11 @@ describe('The compact form and its content rules',()=>{
     assert.equal(convert('el anyo pasado, baho la mesa.',{spanish:true}),'èl a-gno pa-ssa-do, ba-kho la mé-ssa.');
     assert.equal(convert('kvando, banyo, occi.',{italian:true}),'kouann-do, ba-gno, od-dji.');
     assert.equal(convert('anna, nonno.',{italian:true}),'a-nna, no-nno.');
+  });
+  it('respells Turkish for a German reader: tsch, sch, w, j, a sharp ß before a vowel, ai and ej, ch closing a syllable',()=>{
+    const {convert}=require('../tools/respell/tr-to-de.js');
+    assert.equal(convert('Merhaba, nasılsın?'),'mer-ha-ba, na-ßıl-ßın?');
+    assert.equal(convert('Çay, değil, dağ, Ahmet, yeşil vazo.'),'tschai, de-il, dah, ach-met, je-schil wa-so.');
   });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
