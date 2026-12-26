@@ -239,6 +239,7 @@ Dört özellik: **Sohbet odası** (kelimelerinle sesli sohbet; sonunda değerlen
 - **Logo (1.48.0):** yeni VocVoc logosu uygulama simgesinde, üst çubukta, menüde ve ilk ekranda.
 - **Yazı tipi (1.49.0):** uygulamanın tamamında Nunito (uygulamayla birlikte gelir, çevrimdışı çalışır).
 - **Üst çubuk hizası (1.49.3):** menü, logo, uygulama adı, ayraç ve sayfa başlığı aynı hizada.
+- **İkon ve yazı hizası (1.49.7):** yazı tipi satır kutusunda ortalandı; menü, düğme ve listelerde metinler ikonlarıyla aynı hizada.
 - **Yerel deneme:** `node tools/ai-dev-server.js` klasörü ve uç noktayı sunar; anahtarsız örnek yanıtlar (`AI_MOCK=1`) verir, `ANTHROPIC_API_KEY` verilirse gerçek servisi kullanır.
 - **Depolama:** Gelen kutusu ve hata günlüğü ayrı bir IndexedDB'dedir (`VOCVOC_INBOX`, `messages` ve `mistakes`; en çok 200 mesaj, 500 hata). Yedeğe girmez, ilerleme sıfırlamasından etkilenmez.
 - **Ses:** Konuşmayı yazıya ve yazıyı sese tarayıcının Web Speech API'si çevirir (Chrome/Android iyi; iOS Safari'de giriş sınırlı, yazarak devam edilir).
