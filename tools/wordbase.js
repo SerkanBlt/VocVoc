@@ -31,6 +31,10 @@ const RESPELLING_DE=/^[a-zA-ZäöüÄÖÜßı0-9 ,.;:!?'’\-–—()…/"«»]+
 const TYPE_LABEL_ES='(?:sustantivo|verbo|adjetivo|adverbio|preposición|posposición|conjunción|pronombre|determinante|interjección|numeral|locución)';
 const TYPE_PATTERN_ES=new RegExp(`^${TYPE_LABEL_ES}(?:/${TYPE_LABEL_ES})*$`);
 const RESPELLING_ES=/^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜöÖı0-9 ,.;:!¡?¿'’\-–—()…/"«»]+$/;          // ı, ö, ü: Turkish sounds with no Spanish letter
+// And for an Italian-speaking learner (native it).
+const TYPE_LABEL_IT='(?:sostantivo|verbo|aggettivo|avverbio|preposizione|posposizione|congiunzione|pronome|determinante|interiezione|numerale|locuzione)';
+const TYPE_PATTERN_IT=new RegExp(`^${TYPE_LABEL_IT}(?:/${TYPE_LABEL_IT})*$`);
+const RESPELLING_IT=/^[a-zA-ZàèéìòùÀÈÉÌÒÙüÜöÖı0-9 ,.;:!?'’\-–—()…/"«»]+$/;          // ı, ö, ü: Turkish sounds with no Italian letter
 // A respelling is written with the letters of the learner's own language and ordinary punctuation: no IPA, no q, w, x.
 const RESPELLING=/^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const RESPELLING_FR=/^[a-zA-ZàâäçéèêëîïôöùûüœÀÂÇÉÈÊÎÔÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
@@ -334,12 +338,14 @@ function lintWord(raw,{native='tr',target='fr'}={}){
     if(native==='fr'&&(!RESPELLING_FR.test(text)||FORBIDDEN_LETTER.test(text)))errors.push(`${where}: respelling must use French letters only (no IPA, q, w, x): ${text}`);
     if(native==='de'&&!RESPELLING_DE.test(text))errors.push(`${where}: respelling must use German letters only (no IPA): ${text}`);
     if(native==='es'&&!RESPELLING_ES.test(text))errors.push(`${where}: respelling must use Spanish letters only (no IPA): ${text}`);
+    if(native==='it'&&!RESPELLING_IT.test(text))errors.push(`${where}: respelling must use Italian letters only (no IPA): ${text}`);
     if(native==='en'&&!RESPELLING_EN.test(text))errors.push(`${where}: respelling must use plain English letters (no IPA, no accents): ${text}`);
   };
   if(native==='tr'&&!TYPE_PATTERN.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='en'&&!TYPE_PATTERN_EN.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='de'&&!TYPE_PATTERN_DE.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='es'&&!TYPE_PATTERN_ES.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
+  if(native==='it'&&!TYPE_PATTERN_IT.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(native==='fr'&&!TYPE_PATTERN_FR.test(raw.t))warnings.push(`type "${raw.t}" is not in the list of labels`);
   if(raw.m.length>80)warnings.push('meaning is long (over 80 characters)');
   if(!Array.isArray(raw.e)||raw.e.length!==2)errors.push('e: exactly two examples');

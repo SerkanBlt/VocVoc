@@ -130,7 +130,7 @@ describe('The compact form and its content rules',()=>{
     assert.deepEqual(withRespelling('bonjur, madam'),[]);
     assert.deepEqual(withRespelling('şö, ğ, ı, ü, â'),[]);
     for(const bad of ['bɔ̃ʒuʁ','quand','wagon','taxi','bon<b>'])assert(withRespelling(bad).some(message=>/Turkish letters/.test(message)),bad);
-    assert.deepEqual(lint(compact('a',{e:[['Voici a.','bɔ̃','İşte a.'],compact('a').e[1]]}),{native:'it'}).errors,[],'a native language without rules here (it) has no alphabet check');
+    assert.deepEqual(lint(compact('a',{e:[['Voici a.','bɔ̃','İşte a.'],compact('a').e[1]]}),{native:'pt'}).errors,[],'a native language without rules here (pt) has no alphabet check');
   });
   it('checks phrases: at most two, each with its sentence, respelling and translations',()=>{
     const phrase=['non, merci','non, mersi','hayır, teşekkürler','Un dessert ? Non, merci.','en deser? non, mersi','Tatlı? Hayır, teşekkürler.'];
@@ -176,6 +176,11 @@ describe('The compact form and its content rules',()=>{
     const {convert}=require('../tools/respell/tr-to-es.js');
     assert.equal(convert('Merhaba, nasılsın?'),'mer-ja-ba, na-sıl-sın?');
     assert.equal(convert('Çay, değil, dağ, genç, şehir, cam.'),'chai, de-il, daa, guench, she-jir, dyam.');
+  });
+  it('respells Turkish for an Italian reader: soft c and g with i where Italian needs it, gh, sh, j for y, ai and ei, a long vowel for a closing ğ',()=>{
+    const {convert}=require('../tools/respell/tr-to-it.js');
+    assert.equal(convert('Merhaba, nasılsın?'),'mer-ha-ba, na-sıl-sın?');
+    assert.equal(convert('Çay, cam, üç, genç, değil, dağ, yok, şehir.'),"ciai, giam, üc', ghenc', de-il, daa, jok, she-hir.");
   });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
