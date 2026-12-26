@@ -38,7 +38,7 @@ function merge(source,target,dir){
   const problems=[];let files=0,words=0;
   for(const name of fs.readdirSync(dir).filter(name=>name.endsWith('.out.jsonl')).sort()){
     const file=name.replace('.out.jsonl','.jsonl'),originals=lines(path.join(srcDir(source),file)).map(line=>{const raw=JSON.parse(line);fillRespellings(raw,source);return raw;});    // empty respellings come from the source's engine
-    const say=(text,sentence)=>RESPELL[native](text,{german:source.startsWith('de-'),source:sentence});
+    const say=(text,sentence)=>RESPELL[native](text,{german:source.startsWith('de-'),spanish:source.startsWith('es-'),source:sentence});
     let translated;
     try{translated=lines(path.join(dir,name)).map(line=>JSON.parse(line));}catch(error){problems.push(`${name}: not valid JSON (${error.message})`);continue;}
     if(translated.length!==originals.length){problems.push(`${name}: ${translated.length} lines for ${originals.length} words`);continue;}

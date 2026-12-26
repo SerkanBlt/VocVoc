@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.47.0">
+  <meta name="vocvoc-shell" content="1.47.1">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -3410,7 +3410,7 @@ function setDropdownText(id,value,text){
 }
 // The pairs whose words are ready, named <learning>-<original>. A language can be chosen only when it makes one of these pairs; choosing the language
 // the other box already has swaps the two (learning French with Turkish as original -> choosing Turkish as learning language makes French the original).
-const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en"]);
+const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en"]);
 // the settings to change for "field becomes value", or null when that would not be a pair with words
 function languageChangePatch(field,value){
   const settings=VocVocData.getDb().settings,native=settings.nativeLanguage||"tr",target=settings.targetLanguage||"fr",patch={[field]:value};

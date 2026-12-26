@@ -158,6 +158,7 @@ describe('The compact form and its content rules',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
     assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');
     assert.equal(convert('jö vudre mua osi'),'zhuh vood-reh mwah oh-see');
+    assert.equal(convert('oy ay un bueno, mi anyo',{spanish:true}),'oy eye oon bweh-noh, mee ahn-yoh');
   });
   it('checks synonyms and antonyms: at most four, never the word itself, never twice',()=>{
     assert.deepEqual(lint(compact('grand',{s:['énorme','vaste'],a:['petit']})).errors,[]);

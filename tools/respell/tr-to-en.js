@@ -2,7 +2,7 @@
    syllable by syllable: "bonjur" -> "bohn-zhoor". One token for one word, punctuation kept. */
 'use strict';
 const SOUND={a:'ah',e:'eh',i:'ee',ı:'uh',o:'oh',ö:'uh',u:'oo',ü:'ew',â:'ah',î:'ee',û:'oo',b:'b',c:'j',ç:'ch',d:'d',f:'f',g:'g',ğ:'',h:'h',j:'zh',k:'k',l:'l',m:'m',n:'n',p:'p',r:'r',s:'s',ş:'sh',t:'t',v:'v',w:'w',y:'y',z:'z'};
-const VOWEL=/[aeiıoöuüâîûAOY]/;
+const VOWEL=/[aeiıoöuüâîûAOYE]/;
 // German (profile {german:true}): the diphthongs are one sound, a closed i is short, an h that closes a syllable is the ich/ach sound
 const GERMAN={A:'igh',O:'ow',Y:'oy'};
 
@@ -19,8 +19,12 @@ function syllables(word){
   out.push(word.slice(start));
   return out;
 }
-function word(raw,{german=false,longI=true}={}){
+function word(raw,{german=false,spanish=false,longI=true}={}){
   const glided=raw.toLowerCase().replace(/u(?=[aei])/g,'w').replace(/ü(?=i)/g,'w');   // oi "ua" -> wah, "üi" -> wee
+  if(spanish){      // profile {spanish:true}: ay, ey, oy, au before a consonant or at the end are one sound; u before a vowel is a w
+    const sounds=raw.toLowerCase().replace(/ay(?![aeiou])/g,'A').replace(/ey(?![aeiou])/g,'E').replace(/oy(?![aeiou])/g,'Y').replace(/au/g,'O').replace(/u(?=[aeio])/g,'w');
+    return syllables(sounds).map(part=>[...part].map((letter,i)=>letter==='A'?(i?'igh':'eye'):letter==='E'?'ay':letter==='O'?'ow':letter==='Y'?'oy':SOUND[letter]??letter).join('')).join('-');
+  }
   if(!german)return syllables(glided).map(part=>[...part].map(letter=>SOUND[letter]??letter).join('')).join('-');
   const marked=raw.toLowerCase().replace(/ay/g,'A').replace(/au/g,'O').replace(/oy/g,'Y');
   return syllables(marked).map(part=>{
@@ -36,10 +40,10 @@ function word(raw,{german=false,longI=true}={}){
   }).join('-');
 }
 // options.source: the German sentence the pronunciation belongs to (word for word), to know which i is long
-function convert(text,{german=false,source}={}){
+function convert(text,{german=false,spanish=false,source}={}){
   const spelled=german&&source?String(source).replace(/[’']/g,'').match(/\p{L}+/gu)||[]:[];
   const same=spelled.length===(String(text).match(/\p{L}+/gu)||[]).length;
   let at=0;
-  return String(text).replace(/\p{L}+/gu,match=>{const original=same?spelled[at++]:'';return word(match,{german,longI:!original||/ie|ih/i.test(original)});});
+  return String(text).replace(/\p{L}+/gu,match=>{const original=same?spelled[at++]:'';return word(match,{german,spanish,longI:!original||/ie|ih/i.test(original)});});
 }
 module.exports={convert,word,syllables};
