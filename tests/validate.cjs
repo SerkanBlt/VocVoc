@@ -179,12 +179,12 @@ describe('No AI and no API key (static guards)',()=>{
     assert(/const PACK_CACHE='vocvoc-packs-v1'/.test(wordbaseJs)&&!/vocvoc-packs/.test(sw),'the pack files live in their own cache that the worker never touches');
   });
   it('a language can be picked only when it makes a pair with words (swapping with the other box when needed); the others are visible and disabled',()=>{
-    assert(html.includes('const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr","es-fr","it-fr","tr-de"]);'));
+    assert(html.includes('const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr","es-fr","it-fr","tr-de","tr-es"]);'));
     assert(html.includes('const patch=languageChangePatch(field,value);\n  if(current===value||!patch){syncUiDropdown(dropdownId,current);return;}'),'a language that makes no open pair cannot be chosen even by calling the function');
     assert(html.includes('VocVocData.changeLanguage(change.patch)'),'the swap is committed in one change');
     assert(html.includes('const pair=OPEN_PAIRS.find(open=>open.endsWith("-"+value));if(pair)patch.targetLanguage=pair.split("-")[0];'),'an original language without a course for the current learned language (German) moves the learned language to one it has');
-    // the markup is the state for French learned with Turkish as the original language: native Turkish, English, French (swapping) or German (with Turkish learned), learned French, English or (swapping) Turkish
-    for(const [list,open] of [['nativeLanguageDropdown',['tr','en','fr','de']],['targetLanguageDropdown',['fr','en','de','es','it','tr']]]){
+    // the markup is the state for French learned with Turkish as the original language: native Turkish, English, French (swapping), German or Spanish (with Turkish learned), learned French, English or (swapping) Turkish
+    for(const [list,open] of [['nativeLanguageDropdown',['tr','en','fr','de','es']],['targetLanguageDropdown',['fr','en','de','es','it','tr']]]){
       const body=html.slice(html.indexOf('id="'+list+'"'),html.indexOf('</div>',html.indexOf('id="'+list+'"')+300));
       const options=[...body.matchAll(/<button type="button" class="ui-dropdown-option([^"]*)" data-value="(\w+)"([^>]*)>/g)];
       assert.equal(options.length,6,list);

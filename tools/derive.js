@@ -15,6 +15,8 @@ const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminin
   nom:'noun',verbe:'verb',adjectif:'adjective',adverbe:'adverb',préposition:'preposition',postposition:'postposition',conjonction:'conjunction',pronom:'pronoun',déterminant:'determiner',interjection:'interjection',numéral:'numeral',locution:'phrase'},
   // the English labels of a source (tr-en), for a German speaker
   de:{noun:'Nomen',verb:'Verb',adjective:'Adjektiv',adverb:'Adverb',preposition:'Präposition',postposition:'Postposition',conjunction:'Konjunktion',pronoun:'Pronomen',determiner:'Determinativ',interjection:'Interjektion',numeral:'Zahlwort',phrase:'Wendung'},
+  // the English labels of a source (tr-en), for a Spanish speaker
+  es:{noun:'sustantivo',verb:'verbo',adjective:'adjetivo',adverb:'adverbio',preposition:'preposición',postposition:'posposición',conjunction:'conjunción',pronoun:'pronombre',determiner:'determinante',interjection:'interjección',numeral:'numeral',phrase:'locución'},
   // the Turkish labels of a source, for a French speaker
   fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (nötr)':'nom (neutre)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution'}};
 // only a source written with Turkish respellings can give an English respelling
@@ -27,6 +29,8 @@ const {convert:trFr}=require('./respell/tr-to-fr.js');
 const {respell:enFr}=require('./respell/en-fr.js');
 RESPELL.de=(text,options)=>{if(!options.turkish)throw new Error('a German respelling is made only from a Turkish source');return trDe(text);};
 const {convert:trDe}=require('./respell/tr-to-de.js');
+RESPELL.es=(text,options)=>{if(!options.turkish)throw new Error('a Spanish respelling is made only from a Turkish source');return trEs(text);};
+const {convert:trEs}=require('./respell/tr-to-es.js');
 
 const srcDir=pair=>path.join(root,'wordbase',pair,'src');
 const lines=file=>fs.readFileSync(file,'utf8').split('\n').filter(line=>line.trim());
