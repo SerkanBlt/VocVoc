@@ -159,6 +159,7 @@
 
   // body: {task, payload}. env: ANTHROPIC_API_KEY, or GEMINI_API_KEY with provider 'gemini'; AI_MOCK='1' answers with fixed examples.
   async function handle(body, env, fetchImpl, { direct = false, provider = 'anthropic', sleep = pause } = {}) {
+    if (body && body.task === 'status') return env.AI_MOCK === '1' || env.ANTHROPIC_API_KEY || env.GEMINI_API_KEY ? [200, { ready: true }] : [503, { error: 'not configured' }];   // asks nothing of a model
     const make = TASKS[body && body.task];
     if (!make || typeof body.payload !== 'object' || body.payload === null) return [400, { error: 'bad task' }];
     if (env.AI_MOCK === '1') return [200, MOCK[body.task](body.payload)];

@@ -563,6 +563,7 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-inbox-btn .v2-icon svg{width:24px;height:24px}
 .v2-inbox-badge{position:absolute;top:4px;right:2px;min-width:18px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:var(--v2-danger);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center}
 .v2-inbox-badge[hidden]{display:none}
+.v2-study-card:disabled{opacity:.45;cursor:default}
 .v2-ai-status{margin:0 0 12px;padding:10px 12px;border:1px solid var(--border);border-radius:12px;background:var(--card-bg)}
 .v2-ai-error{color:var(--v2-danger);border-color:var(--v2-danger)}
 .v2-ai-msg-head{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:0;border:0;background:none;color:var(--text);font:inherit;text-align:left;cursor:pointer;flex-wrap:wrap}

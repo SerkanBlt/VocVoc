@@ -488,7 +488,12 @@
   function aiScreen(){
     const card=(glyph,title,sub,route)=>kit.h('button',{type:'button',class:'v2-study-card',onclick:()=>kit.navigate(route)},
       kit.h('span',{class:'v2-study-glyph','aria-hidden':'true',text:glyph}),kit.h('span',{},kit.h('span',{class:'v2-study-title',text:title}),kit.h('span',{class:'v2-study-sub',text:sub})));
-    return kit.page(kit.heading(t('aiTab')),card('💬',t('chatCard'),t('chatSub'),'chat'),card('📖',t('storyCard'),t('storySub'),'story'),card('✍',t('sentenceCard'),t('sentenceSub'),'sentence'));
+    const cards=[card('💬',t('chatCard'),t('chatSub'),'chat'),card('📖',t('storyCard'),t('storySub'),'story'),card('✍',t('sentenceCard'),t('sentenceSub'),'sentence')];
+    const state=kit.h('div',{role:'status','aria-live':'polite',hidden:true}),open=value=>{for(const button of cards)button.disabled=!value;};
+    // with an own key and a network the cards work at once; otherwise they wait until the service at this address has answered
+    open(!!AI().userKey.get()&&navigator.onLine!==false);
+    AI().connected().then(value=>{open(value);if(!value)showError(state,{aiCode:navigator.onLine===false?'offline':'unavailable'},null);});
+    return kit.page(kit.heading(t('aiTab')),state,...cards);
   }
 
   /* ---------- Settings: the user's own Anthropic API key ---------- */

@@ -136,6 +136,16 @@
     return data;
   }
 
+  // Is there a way to a model: the user's own key, or else a service at this address that says it is set up. Asking costs nothing.
+  async function connected(){
+    if(root.navigator&&root.navigator.onLine===false)return false;
+    if(userKey.get())return true;
+    try{
+      const response=await root.fetch(ENDPOINT,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({task:'status',payload:{}}),cache:'no-store'});
+      return response.ok&&(await response.json())?.ready===true;
+    }catch(_){return false;}
+  }
+
   // What the service needs to know about the user: the two languages, the level and the words of the list (the ones still being learned come first).
   function context(){
     const data=typeof VocVocData!=='undefined'?VocVocData:root.VocVocData,settings=data.getSettings(),entries=data.getProgressEntries().filter(entry=>entry.status!=='archived');
@@ -157,7 +167,7 @@
   }
 
   const api=Object.freeze({AREAS,userKey,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,restoreInbox,logMistakes,listMistakes,markReported,clearMistakes,call,context,analyzeMistakes,
-    available:()=>true});
+    available:()=>true,connected});
   root.VocVocAI=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
