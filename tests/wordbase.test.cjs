@@ -154,6 +154,11 @@ describe('The compact form and its content rules',()=>{
     assert(lint(word('isim (eril)','luh shah dohr'),{native:'en',target:'fr'}).warnings.some(message=>/type "isim/.test(message)));
     assert(lint(word('noun (masculine)','lö şa dor'),{native:'en',target:'fr'}).errors.some(message=>/plain English letters/.test(message)));
   });
+  it('respells English for a French reader from the pronunciation table: -ne for a final n, to/the by the next sound',()=>{
+    const {respell}=require('../tools/respell/en-fr.js');
+    assert.equal(respell('I go to the park.'),'aï gô te ze park.');
+    assert.equal(respell('The apple is green.'),'zi apel iz grine.');
+  });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
     assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');
