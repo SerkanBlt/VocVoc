@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.46.0">
+  <meta name="vocvoc-shell" content="1.46.1">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -42,7 +42,7 @@
     .card { background:var(--card-bg); border-radius:12px; padding:24px; border:1px solid var(--border); box-shadow:0 4px 6px -1px rgba(0,0,0,.05); margin-bottom:20px; }
     .word-header { display:flex; align-items:baseline; gap:12px; border-bottom:2px solid var(--accent-bg); padding-bottom:12px; margin-bottom:16px; }
     .word-title { font-weight:700; color:var(--primary); }
-    .gender-dot { display:inline-block; flex:none; align-self:flex-start; width:.4em; height:.4em; min-width:6px; min-height:6px; margin-left:.15em; border-radius:50%; vertical-align:super; box-shadow:0 0 0 1px rgba(255,255,255,.85); }
+    .gender-dot { display:inline-block; flex:none; align-self:flex-start; width:.4em; height:.4em; min-width:6px; min-height:6px; margin:0 2px 0 .15em; border-radius:50%; vertical-align:super; box-shadow:0 0 0 1px rgba(255,255,255,.85); }
     .gender-m { background:#3b82f6; }
     .gender-f { background:#ec4899; }
     .word-type { font-style:italic; color:var(--text-muted); font-size:.9rem; }

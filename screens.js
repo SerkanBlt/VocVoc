@@ -1336,24 +1336,36 @@
     const ready=ways.filter(way=>way.ready),pool=ready.length>=2?ready:ways;
     return [...pool].sort((a,b)=>a.uses-b.uses).slice(0,2).map(way=>way.id);             // a stable sort: among equals, the first on the page
   }
-  // The frame of the suggested card: a small dot goes round it, and after every turn a little balloon says what it is for.
+  // The frame of the suggested card: a small dot goes round on the middle of the border, and after every turn a little balloon says what it is for.
+  // The dot is moved by a transform (not by dashes on a drawn line, which some phone browsers leave standing still); its path is measured from the card.
+  function orbitFrames(card,from){
+    const css=getComputedStyle(card),border=parseFloat(css.borderTopWidth)||0,width=card.offsetWidth-border,height=card.offsetHeight-border;
+    const radius=Math.max(0,Math.min((parseFloat(css.borderTopLeftRadius)||0)-border/2,width/2,height/2)),flat=width-2*radius,side=height-2*radius,arc=Math.PI*radius/2;
+    const around=2*(flat+side)+4*arc,quarter=Math.PI/2;
+    const corner=(x,y,turn,done)=>[x+radius*Math.cos(turn*quarter+done/radius),y+radius*Math.sin(turn*quarter+done/radius)];
+    const stretches=[                                                               // clockwise from the left end of the top edge
+      [flat,d=>[radius+d,0]],[arc,d=>corner(width-radius,radius,-1,d)],[side,d=>[width,radius+d]],[arc,d=>corner(width-radius,height-radius,0,d)],
+      [flat,d=>[width-radius-d,height]],[arc,d=>corner(radius,height-radius,1,d)],[side,d=>[0,height-radius-d]],[arc,d=>corner(radius,radius,2,d)]];
+    const point=along=>{
+      let left=((along%around)+around)%around;
+      for(const [length,at] of stretches){if(length>0&&left<=length)return at(left);left-=length;}
+      return [radius,0];
+    };
+    const start=Math.max(0,from()-radius),steps=240;
+    return Array.from({length:steps+1},(_,i)=>{const [x,y]=point(start+around*i/steps);return {transform:'translate('+(x-border/2).toFixed(2)+'px,'+(y-border/2).toFixed(2)+'px)'};});   // measured from inside the border
+  }
   function markSuggested(card,lap){
-    const NS='http://www.w3.org/2000/svg',ring=document.createElementNS(NS,'svg'),dot=document.createElementNS(NS,'rect');
-    ring.setAttribute('class','v2-orbit');ring.setAttribute('aria-hidden','true');
-    dot.setAttribute('width','100%');dot.setAttribute('height','100%');dot.setAttribute('pathLength','100');
-    ring.append(dot);
+    const dot=h('span',{class:'v2-orbit','aria-hidden':'true'}),bubble=h('span',{class:'v2-suggest-bubble','aria-hidden':'true',text:t('studySuggest')});
     card.classList.add('v2-suggested');
     card.style.setProperty('--lap',lap+'s');
-    const bubble=h('span',{class:'v2-suggest-bubble','aria-hidden':'true',text:t('studySuggest')});
-    card.append(ring,bubble,h('span',{class:'sr-only',text:t('studySuggest')}));
-    const sized=new ResizeObserver(()=>{                                            // the path starts at the left end of the top edge; measured once the card has a size
-      const width=card.clientWidth,height=card.clientHeight;if(!width||!height)return;
-      sized.disconnect();
-      const radius=Math.min(parseFloat(getComputedStyle(card).borderTopLeftRadius)||0,width/2,height/2),around=2*(width+height)-(8-2*Math.PI)*radius;
-      const x=bubble.offsetLeft+Math.random()*bubble.offsetWidth;
-      dot.style.setProperty('--from',(-Math.max(0,x-radius)/around*100).toFixed(2));
-    });
-    sized.observe(card);
+    card.append(dot,bubble,h('span',{class:'sr-only',text:t('studySuggest')}));
+    const spot=Math.random();                                                       // somewhere under the balloon
+    let run=null;
+    new ResizeObserver(()=>{
+      if(!card.offsetWidth||!card.offsetHeight)return;
+      const frames=orbitFrames(card,()=>bubble.offsetLeft+spot*bubble.offsetWidth);
+      if(run)run.effect.setKeyframes(frames);else run=dot.animate(frames,{duration:lap*1000,iterations:Infinity});
+    }).observe(card);
     return card;
   }
   // A ring: one rounded part for each kind of test, as wide as its share of all the tests; each shades from its colour outside to black inside. The total is in the middle.
