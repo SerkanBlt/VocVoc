@@ -1,6 +1,6 @@
 {
-  "version": "1.47.1",
-  "fingerprint": "cc9d5073d495e15f536cd5e69373cadc62601b1544e816984b96085f468ac8af",
+  "version": "1.48.0",
+  "fingerprint": "e7587c52b9d06fe891ef0a054a0147902a27fc0ec247118879e777ca2fdcb21f",
   "files": [
     "a11y.js",
     "ai-tasks.js",
@@ -9,6 +9,7 @@
     "icons/apple-touch-icon.png",
     "icons/icon-192.png",
     "icons/icon-512.png",
+    "icons/logo.svg",
     "icons/maskable-512.png",
     "index.html",
     "manifest.webmanifest",

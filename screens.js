@@ -2469,7 +2469,7 @@
       h('input',{id,class:'ui-input',type,maxlength:type==='email'?'254':'40',autocomplete,value,'aria-required':'true','aria-describedby':id+'Error',onkeydown:event=>{if(event.key==='Enter'){event.preventDefault();finishAuth();}}}),
       h('p',{id:id+'Error',class:'v2-field-error',role:'alert'}));
     auth.replaceChildren(h('div',{class:'v2-auth-card',lang:lang()},
-      h('h1',{id:'v2AuthTitle',tabindex:'-1',text:t(edit?'rowEditProfile':'authTitle')}),edit?null:h('p',{text:t('authSub')}),
+      h('h1',{id:'v2AuthTitle',tabindex:'-1',class:edit?null:'v2-auth-logo',text:t(edit?'rowEditProfile':'authTitle')}),edit?null:h('p',{text:t('authSub')}),
       field('v2AuthName',t('authName'),'text',known.name,'name'),
       field('v2AuthEmail',t('authEmail'),'email',known.email,'email'),
       h('div',{class:'v2-auth-buttons'},
