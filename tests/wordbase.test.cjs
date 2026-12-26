@@ -182,6 +182,12 @@ describe('The compact form and its content rules',()=>{
     assert.equal(convert('Merhaba, nasılsın?'),'mer-ha-ba, na-sıl-sın?');
     assert.equal(convert('Çay, cam, üç, genç, değil, dağ, yok, şehir.'),"ciai, giam, üc', ghenc', de-il, daa, jok, she-hir.");
   });
+  it('respells English for a German reader: ß for a voiceless s before a vowel, w for v, u for w, the weak forms of a, the and to',()=>{
+    const {respell}=require('../tools/respell/en-de.js');
+    assert.equal(respell('I want to see the very old city.'),'ai uant te ßie se weri ould ßiti.');
+    assert.equal(respell('Stop! The apple is in a box.'),'ßtap! si äpel is in e baks.');
+    assert.equal(respell('A café.'),respell('A cafe.'));
+  });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
     assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');

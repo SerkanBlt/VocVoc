@@ -83,4 +83,4 @@ function respell(text){
   });
   return parts.join('').toLowerCase();
 }
-module.exports={respell,unknownWords:()=>[...unknown]};
+module.exports={respell,phonesOf,unknownWords:()=>[...unknown]};
