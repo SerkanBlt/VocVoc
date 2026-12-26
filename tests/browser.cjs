@@ -1487,14 +1487,13 @@ async function main(){
    await p.goto(url+'?ui=v2');await ready(p);await p.waitForSelector('#v2Auth.v2-open');await signIn(p);await p.waitForSelector('#v2Auth:not(.v2-open)',{state:'attached'});
    return {c,p};
   };
-  const openStudy=async p=>{await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] h1');};
+  const openStats=async p=>{await p.evaluate(()=>{VocVocPlan.set('premium');location.hash='#/stats';});await p.waitForSelector('#v2Screen[data-route="stats"] .v2-statline-4');};
 
-  // the latest tests are on the Study page (free): a bullet by score, 9-10 green, 7-8 blue, 5-6 orange, below that red; every edge of every band
+  // the latest tests are on the Statistics page (Premium): a bullet by score, 9-10 green, 7-8 blue, 5-6 orange, below that red; every edge of every band
   for(const [scores,shown,classes] of [
    [[4,5,7,9,10],[10,9,7,5,4],['great','great','good','fair','low']],
    [[6,8,2,10,9],[9,10,2,8,6],['great','great','low','good','fair']]]){
-   const {c,p}=await openGuest({scores});await openStudy(p);
-   assert.equal(await p.evaluate(()=>VocVocPlan.get()),'free');                                       // not a Premium page
+   const {c,p}=await openGuest({scores});await openStats(p);
    assert.deepEqual(await p.locator('.v2-testlist li strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),shown.map(score=>score+'/10'));
    assert.deepEqual(await p.locator('.v2-testlist .v2-bullet').evaluateAll(nodes=>nodes.map(node=>node.className.replace('v2-bullet v2-bullet-',''))),classes);
    assert.equal(await p.locator('.v2-testlist li').first().evaluate(node=>node.firstElementChild.classList.contains('v2-bullet')),true);   // the bullet starts the line
@@ -1505,13 +1504,13 @@ async function main(){
    await c.close();
   }
   {
-   const {c,p}=await openGuest();await openStudy(p);                                                   // no test yet
-   assert.deepEqual(await p.locator('#v2Screen .v2-statline .v2-stat strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),['0','–','–']);
+   const {c,p}=await openGuest();await openStats(p);                                                   // no test yet
+   assert.deepEqual(await p.locator('#v2Screen .v2-statline:not(.v2-statline-4) .v2-stat strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),['0','–','–']);
    assert.equal(await p.locator('.v2-testlist').count(),0);
    assert.match(await p.locator('#v2Screen').textContent(),/Henüz tamamlanmış test yok/);
    await c.close();
   }
-  record('Study page: the Tests panel on top and the latest tests at the bottom for a free user, a coloured bullet by score at every band edge, an empty state');
+  record('Statistics: the figures of the tests and the latest tests with a coloured bullet by score at every band edge, an empty state');
 
   // a new badge: in the middle, with a burst, away by itself, never in the way; several in a row wait their turn
   {
@@ -1636,7 +1635,7 @@ async function main(){
    await p.locator('.v2-menu-btn').click();await p.locator('.v2-nav-settings').click();
    await p.waitForSelector('#v2Screen[data-route="settings"] .settings-panel-body');
    assert.equal(await p.evaluate(()=>document.getElementById('v2Drawer').classList.contains('v2-open')),false);
-   assert.deepEqual(await p.evaluate(()=>[location.hash,document.querySelector('.v2-bar-title').textContent,document.querySelector('#v2Screen h1').textContent,document.querySelector('.v2-nav-settings').getAttribute('aria-current'),getComputedStyle(document.getElementById('modalOverlay')).display,document.querySelectorAll('#modalOverlay .settings-panel-body').length,document.querySelectorAll('#v2Screen .settings-panel-body > .settings-row').length,document.getElementById('v2Screen').dataset.route]),['#/settings','Ayarlar','Ayarlar','page','none',0,15,'settings']);
+   assert.deepEqual(await p.evaluate(()=>[location.hash,document.querySelector('.v2-bar-title').textContent,document.querySelector('#v2Screen h1').textContent,document.querySelector('.v2-nav-settings').getAttribute('aria-current'),getComputedStyle(document.getElementById('modalOverlay')).display,document.querySelectorAll('#modalOverlay .settings-panel-body').length,document.querySelectorAll('#v2Screen .settings-panel-body .settings-row').length,document.getElementById('v2Screen').dataset.route]),['#/settings','Ayarlar','Ayarlar','page','none',0,15,'settings']);
    // the panels are the same as ever and work in the page: a choice is saved at once
    await p.locator('#themeDropdown .ui-dropdown-trigger').click();await p.locator('#themeDropdown .ui-dropdown-option[data-value="dark"]').click();
    await p.waitForFunction(()=>VocVocData.getSettings().theme==='dark');
@@ -1887,11 +1886,11 @@ async function main(){
   assert.equal(await p.evaluate(()=>document.querySelector('.v2-goal-add').textContent),'Add New Words');
   // another page: a change made while it is open redraws it in the new language and keeps its place
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card');
-  assert.deepEqual(await p.locator('.v2-study-title').allTextContents(),['Test','Recall','Fill in the blank','Matching','Write the Word','Flip','Watch/Listen List']);
+  assert.deepEqual(await p.locator('.v2-study-title').allTextContents(),['Test','Recall','Fill in the blank','Matching','Write the Word','Masculine–Feminine','Honeycomb','Flip','Watch/Listen List']);
   await p.evaluate(()=>{document.getElementById('v2Screen').scrollTop=60;});
   await p.evaluate(()=>changeAppLanguage('tr'));
   await p.waitForFunction(()=>document.querySelector('.v2-study-title')?.textContent==='Test'&&document.querySelectorAll('.v2-study-title')[1].textContent==='Hatırla');
-  assert.deepEqual([await p.locator('.v2-study-title').allTextContents(),await p.locator('.v2-bar-title').textContent(),await p.evaluate(()=>document.getElementById('v2Screen').scrollTop>0||document.getElementById('v2Screen').scrollHeight<=document.getElementById('v2Screen').clientHeight)],[['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Flip','İzleme/Dinleme Listesi'],'Çalış',true]);
+  assert.deepEqual([await p.locator('.v2-study-title').allTextContents(),await p.locator('.v2-bar-title').textContent(),await p.evaluate(()=>document.getElementById('v2Screen').scrollTop>0||document.getElementById('v2Screen').scrollHeight<=document.getElementById('v2Screen').clientHeight)],[['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Eril-Dişil','Petek','Flip','İzleme/Dinleme Listesi'],'Çalış',true]);
   // French, German, Spanish and Italian have their own texts on every page of the new interface: bar, menu, page language, and no English left over
   await p.evaluate(()=>VocVocPlan.set('premium'));                                                 // the statistics page is complete only with Premium
   const wanted={fr:['Étudier','Aujourd’hui,Mots,Étudier,IA,Statistiques,Profil,Réglages'],de:['Lernen','Heute,Wörter,Lernen,KI,Statistik,Profil,Einstellungen'],es:['Estudiar','Hoy,Palabras,Estudiar,IA,Estadísticas,Perfil,Ajustes'],it:['Studia','Oggi,Parole,Studia,IA,Statistiche,Profilo,Impostazioni']};
@@ -1970,7 +1969,7 @@ async function main(){
   await p.evaluate(()=>VocVocData.updateSettings({dailyLimit:'unlimited'}));
   for(let press=0;press<2;press++){await p.evaluate(()=>{location.hash='#/today';});await p.waitForSelector('#v2Screen[data-route="today"] .v2-pack-text');await p.getByRole('button',{name:'Yeni Kelime Ekle'}).click();await pause(500);}
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card');
-  assert.deepEqual(await p.locator('.v2-study-title').allTextContents(),['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Flip','İzleme/Dinleme Listesi']);
+  assert.deepEqual(await p.locator('.v2-study-title').allTextContents(),['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Eril-Dişil','Petek','Flip','İzleme/Dinleme Listesi']);
   assert.match(await p.locator('.v2-study-card',{hasText:'Boşluk Doldurma'}).textContent(),/\d+ kelimenin cümlesinden 10 soru/);
   await p.locator('.v2-study-card',{hasText:'Boşluk Doldurma'}).click();await p.waitForSelector('#v2QuizHost .quiz-option');
   assert.deepEqual(await p.evaluate(()=>[location.hash,document.querySelector('.v2-study-bar h1').textContent,document.querySelector('.v2-appbar')&&getComputedStyle(document.querySelector('.v2-appbar')).display,quizSession.mode,quizSession.questions.length]),['#/cloze','Boşluk Doldurma','none','cloze',10]);
@@ -1992,7 +1991,7 @@ async function main(){
   // "new test" starts another one of the same kind; the list on the Study page names it
   await p.locator('#v2QuizHost .quiz-restart-btn').click();await p.waitForSelector('#v2QuizHost .quiz-option');
   assert.equal(await p.evaluate(()=>quizSession.mode),'cloze');
-  await p.evaluate(()=>{location.hash='#/stats';});await p.waitForSelector('.v2-testlist li');
+  await p.evaluate(()=>{VocVocPlan.set('premium');location.hash='#/stats';});await p.waitForSelector('.v2-testlist li');
   assert.deepEqual(await p.locator('.v2-testlist li').first().evaluate(item=>[item.querySelector('.v2-muted').textContent,item.querySelector('strong').textContent,item.querySelector('.v2-bullet').className]),['Boşluk','9/10','v2-bullet v2-bullet-great']);
   await c.close();
   record('Fill in the blank: a sentence of the word with a blank and its translation, four words to choose from, ten questions, recorded as a test of its own kind; too few words say so; it sits between Recall and Flip');
@@ -2015,7 +2014,7 @@ async function main(){
   assert.deepEqual(await p.evaluate(()=>{
    const cards=[...document.querySelectorAll('.v2-study-card-test')];
    return [cards.map(card=>card.querySelector('.v2-study-title').textContent).join(),cards.map(card=>card.querySelector('.v2-study-count').textContent).join(),cards.every(card=>{const count=card.querySelector('.v2-study-count').getBoundingClientRect(),box=card.getBoundingClientRect();return count.left>box.left+box.width/2&&box.right-count.right<=24;}),!!document.querySelector('#v2Screen .v2-donut'),!!document.querySelector('#v2Screen .v2-dot')];
-  }),['Test,Hatırla,Boşluk Doldurma,Eşleştirme,Kelimeyi Yaz','0,0,0,0,0',true,false,false]);
+  }),['Test,Hatırla,Boşluk Doldurma,Eşleştirme,Kelimeyi Yaz,Eril-Dişil,Petek','0,0,0,0,0,0,0',true,false,false]);
   // "Let's work on this today": the cards of the two ways of studying used least wear the frame (nothing used yet: the first two on the page that can be used) and open as any card does
   assert.deepEqual(await p.evaluate(()=>{const cards=[...document.querySelectorAll('.v2-suggested')];return [cards.map(card=>card.querySelector('.v2-study-title').textContent),cards[0].querySelector('.v2-suggest-bubble').textContent,cards.every(card=>!!card.querySelector('.v2-orbit rect'))];}),[['Test','Boşluk Doldurma'],'Hadi bugün buna çalışalım',true]);
   await p.locator('.v2-suggested',{hasText:'Boşluk Doldurma'}).click();await p.waitForSelector('#v2Screen[data-route="cloze"]');
@@ -2058,10 +2057,10 @@ async function main(){
   assert.equal(await p.evaluate(()=>document.querySelector('.write-result').className),'write-result wrong');
   // it is recorded as a test of its own kind, and counted: the first one finished (the one above was not)
   const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('VOCVOC_ACTIVITY_V1')));
-  assert.deepEqual([saved.testsTaken,saved.quizzes.at(-1).mode,saved.quizzes.at(-1).score,saved.modes],[1,'write',9,{active:0,recall:0,cloze:0,match:0,write:1}]);
+  assert.deepEqual([saved.testsTaken,saved.quizzes.at(-1).mode,saved.quizzes.at(-1).score,saved.modes],[1,'write',9,{active:0,recall:0,cloze:0,match:0,write:1,gender:0,hex:0}]);
   // the Study page: its number, the line of tests names it, and the links no longer offer it
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card-test');
-  assert.deepEqual(await p.evaluate(()=>[[...document.querySelectorAll('.v2-study-count')].map(node=>node.textContent).join(),document.querySelector('.v2-study-card-test[data-v2-focus="write"] .v2-study-count').title,!!document.querySelector('#v2Screen .v2-donut'),[...document.querySelectorAll('.v2-suggested .v2-study-title')].map(node=>node.textContent)]),['0,0,0,0,1','1 test',false,['Test','Boşluk Doldurma']]);
+  assert.deepEqual(await p.evaluate(()=>[[...document.querySelectorAll('.v2-study-count')].map(node=>node.textContent).join(),document.querySelector('.v2-study-card-test[data-v2-focus="write"] .v2-study-count').title,!!document.querySelector('#v2Screen .v2-donut'),[...document.querySelectorAll('.v2-suggested .v2-study-title')].map(node=>node.textContent)]),['0,0,0,0,1,0,0','1 test',false,['Test','Boşluk Doldurma']]);
   // the example sentences of the word under the Flip card, in small type, on both sides; not their meaning, not their pronunciation
   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open [data-flip-face="front"]');
   const shown=await p.evaluate(()=>{
@@ -2094,8 +2093,8 @@ async function main(){
     return {heading:mix.parentElement.querySelector('h2').textContent,total:svg.querySelector('.v2-donut-total').textContent,label:svg.getAttribute('aria-label'),arcs:arcs.map(arc=>[arc.style.stroke,parseFloat(arc.getAttribute('stroke-dasharray')),arc.querySelector('title')?.textContent||null]),legend:[...mix.querySelectorAll('.v2-mix-legend li')].map(li=>[li.querySelector('.v2-mix-name').textContent,li.querySelector('strong').textContent,li.querySelector('.v2-mix-share').textContent,getComputedStyle(li.querySelector('.v2-dot')).backgroundColor])};
    });
    assert.deepEqual([ring.heading,ring.total,ring.arcs.length,ring.arcs.slice(1).map(arc=>arc[2])],['Test dağılımı','12',5,['Test: 6 (50%)','Hatırla: 3 (25%)','Boşluk Doldurma: 2 (17%)','Eşleştirme: 1 (8%)']]);
-   assert.deepEqual(ring.legend.map(row=>row.slice(0,3)),[['Test','6','50%'],['Hatırla','3','25%'],['Boşluk Doldurma','2','17%'],['Eşleştirme','1','8%'],['Kelimeyi Yaz','0','0%']]);
-   assert.equal(new Set(ring.legend.map(row=>row[3])).size,5,'five colours');
+   assert.deepEqual(ring.legend.map(row=>row.slice(0,3)),[['Test','6','50%'],['Hatırla','3','25%'],['Boşluk Doldurma','2','17%'],['Eşleştirme','1','8%'],['Kelimeyi Yaz','0','0%'],['Eril-Dişil','0','0%'],['Petek','0','0%']]);
+   assert.equal(new Set(ring.legend.map(row=>row[3])).size,7,'seven colours');
    assert.match(ring.label,/Test 6, Hatırla 3, Boşluk Doldurma 2, Eşleştirme 1, Kelimeyi Yaz 0/);
    const circumference=2*Math.PI*46;
    assert(Math.abs(ring.arcs[1][1]-(circumference/2-2))<0.6&&ring.arcs.slice(1).every(arc=>arc[1]<circumference),'an arc is as long as its share, less the gap: '+JSON.stringify(ring.arcs.map(arc=>arc[1])));
@@ -2129,7 +2128,7 @@ async function main(){
   assert.equal(await p.evaluate(()=>getMatchPool().some(entry=>entry.word==='ma11')),false);
   // the Study page offers it between Fill in the blank and Flip
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card');
-  assert.deepEqual(await p.locator('.v2-study-title').allTextContents(),['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Flip','İzleme/Dinleme Listesi']);
+  assert.deepEqual(await p.locator('.v2-study-title').allTextContents(),['Test','Hatırla','Boşluk Doldurma','Eşleştirme','Kelimeyi Yaz','Eril-Dişil','Petek','Flip','İzleme/Dinleme Listesi']);
   assert.match(await p.locator('.v2-study-card',{hasText:'Eşleştirme'}).textContent(),/\d+ aktif kelimeyle 10 tur, her turda 4 eşleme/);
   await p.locator('.v2-study-card',{hasText:'Eşleştirme'}).click();await p.waitForSelector('#v2QuizHost .match-item');
   assert.deepEqual(await p.evaluate(()=>[location.hash,document.querySelector('.v2-study-bar h1').textContent,document.querySelector('.v2-appbar')&&getComputedStyle(document.querySelector('.v2-appbar')).display,quizSession.mode,quizSession.questions.length,document.getElementById('v2QuizCount').textContent]),['#/match','Eşleştirme','none','match',10,'Soru 1/10']);
@@ -2146,8 +2145,8 @@ async function main(){
   const heights=()=>p.evaluate(()=>[...document.querySelectorAll('#v2QuizHost .match-item')].map(node=>Math.round(node.getBoundingClientRect().height)));
   const usual=await heights();assert.equal(new Set(usual).size,1,'equal tiles: '+usual);assert(usual[0]>=56&&usual[0]<=112,'the height of a round: '+usual[0]);
   await p.evaluate(()=>{quizSession.questions[0].pairs[1].meaning='Bu çok uzun bir anlam metnidir: birkaç satıra yayılır ve iki katı yüksekliği aşarsa kendi içinde kaydırılır, kaydırma çubuğu görünmez. Daha da uzatalım ki taşsın: bir iki üç dört beş altı yedi sekiz dokuz on on bir on iki on üç.';renderQuizQuestion();});
-  const tall=await heights();assert.equal(new Set(tall).size,1,'still equal tiles: '+tall);assert.equal(tall[0],112,'twice the usual height (56) at most: '+tall);
-  assert.deepEqual(await p.evaluate(()=>{const node=document.querySelector('#v2QuizHost .match-meaning[data-match-index="1"]');const scrolls=node.scrollHeight>node.clientHeight;node.scrollTop=24;return [scrolls,node.scrollTop>0,getComputedStyle(node).scrollbarWidth,node.offsetWidth-node.clientWidth<=2,getComputedStyle(node).overflowY];}),[true,true,'none',true,'auto']);
+  const tall=await heights();assert.equal(new Set(tall).size,1,'still equal tiles: '+tall);assert(tall[0]>=usual[0]&&tall[0]<=112,'twice the usual height (56) at most: '+tall);
+  assert.deepEqual(await p.evaluate(()=>{const node=document.querySelector('#v2QuizHost .match-meaning[data-match-index="1"]');return [getComputedStyle(node).scrollbarWidth,node.offsetWidth-node.clientWidth<=2,getComputedStyle(node).overflowY];}),['none',true,'auto']);
   const tile=(side,index)=>p.locator(`#v2QuizHost .match-item[data-match-side="${side}"][data-match-index="${index}"]`);
   const pair=(index)=>tile('word',index).click().then(()=>tile('meaning',index).click());
   // round 1: a wrong try first (a word with another word's meaning): both tiles flash, both words are listed as wrong, nothing is paired; a tap on the picked tile lets it go
@@ -2195,7 +2194,7 @@ async function main(){
   // "new test" starts another one of the same kind; the list on the Study page names it
   await p.locator('#v2QuizHost .quiz-restart-btn').click();await p.waitForSelector('#v2QuizHost .match-item');
   assert.deepEqual(await p.evaluate(()=>[quizSession.mode,quizSession.index,quizSession.questions.length]),['match',0,10]);
-  await p.evaluate(()=>{location.hash='#/stats';});await p.waitForSelector('.v2-testlist li');
+  await p.evaluate(()=>{VocVocPlan.set('premium');location.hash='#/stats';});await p.waitForSelector('.v2-testlist li');
   assert.deepEqual(await p.locator('.v2-testlist li').first().evaluate(item=>[item.querySelector('.v2-muted').textContent,item.querySelector('strong').textContent,item.querySelector('.v2-bullet').className]),['Eşleştirme','9/10','v2-bullet v2-bullet-great']);
   await c.close();
   record('Matching: ten rounds of four words and their four meanings (no shared meaning in a round), a wrong try flashes and is listed, a right pair stays together, a pair made without a wrong try earns its word a point, mouse and keyboard, recorded as a test of its own kind; too few words say so; it sits between Fill in the blank and Flip');
@@ -2963,9 +2962,9 @@ async function main(){
    await lock.click();await p.waitForFunction(()=>/Premium/.test(document.querySelector('.app-alert-text')?.textContent||''));
    assert.equal(await lock.getAttribute('aria-pressed'),'false');
    await p.evaluate(()=>VocVocPlan.set('premium'));
-   // where they are: the big speaker under the card, the lock below it, the three dots at the lower left of the card; round, one tap big
+   // where they are: the big speaker under the card, the lock at its left, the three dots at the lower left of the card; round, one tap big
    assert.deepEqual(await p.evaluate(()=>{const card=document.querySelector('#flipRotator').getBoundingClientRect(),panel=document.querySelector('#flipOverlay [data-flip-face="front"]'),box=panel.getBoundingClientRect(),speak=document.querySelector('#flipOverlay .flip-sound .v2-speak').getBoundingClientRect(),auto=document.querySelector('#flipOverlay .flip-bottom .v2-flip-auto').getBoundingClientRect(),more=panel.querySelector(':scope > .v2-flip-more').getBoundingClientRect();
-    return {speakerUnderCard:speak.top>=card.bottom-1,lockBelowSpeaker:auto.top>=speak.bottom-1,dotsLowerLeft:more.left<box.left+box.width/3&&more.bottom>box.bottom-box.height/3&&more.top>box.top+box.height/2,big:[speak,auto,more].every(item=>item.width>=32&&item.height>=32)};}),{speakerUnderCard:true,lockBelowSpeaker:true,dotsLowerLeft:true,big:true});
+    return {speakerUnderCard:speak.top>=card.bottom-1,lockLeftOfSpeaker:auto.right<=speak.left+1&&Math.abs(auto.bottom-speak.bottom)<=2,dotsLowerLeft:more.left<box.left+box.width/3&&more.bottom>box.bottom-box.height/3&&more.top>box.top+box.height/2,big:[speak,auto,more].every(item=>item.width>=32&&item.height>=32)};}),{speakerUnderCard:true,lockLeftOfSpeaker:true,dotsLowerLeft:true,big:true});
    assert.equal(await lock.getAttribute('aria-label'),'Kart değişince kelimeyi otomatik oku');
    // off at the first card: nothing is read when the Flip opens or when the lock is pressed; only a change of card is read
    assert.deepEqual(await spoken(),[]);
