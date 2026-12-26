@@ -2016,10 +2016,10 @@ async function main(){
    const cards=[...document.querySelectorAll('.v2-study-card-test')];
    return [cards.map(card=>card.querySelector('.v2-study-title').textContent).join(),cards.map(card=>card.querySelector('.v2-study-count').textContent).join(),cards.every(card=>{const count=card.querySelector('.v2-study-count').getBoundingClientRect(),box=card.getBoundingClientRect();return count.left>box.left+box.width/2&&box.right-count.right<=24;}),!!document.querySelector('#v2Screen .v2-donut'),!!document.querySelector('#v2Screen .v2-dot')];
   }),['Test,Hatırla,Boşluk Doldurma,Eşleştirme,Kelimeyi Yaz','0,0,0,0,0',true,false,false]);
-  // "Let's work on this today": the card of the way of studying used least wears the frame (nothing used yet: the first on the page) and opens it as any card does
-  assert.deepEqual(await p.evaluate(()=>{const cards=[...document.querySelectorAll('.v2-suggested')];return [cards.length,cards[0].querySelector('.v2-study-title').textContent,cards[0].querySelector('.v2-suggest-bubble').textContent,!!cards[0].querySelector('.v2-orbit rect')];}),[1,'Test','Hadi bugün buna çalışalım',true]);
-  await p.locator('.v2-suggested').click();await p.waitForSelector('#v2Screen[data-route="test"]');
-  assert.equal(await p.evaluate(()=>location.hash),'#/test');
+  // "Let's work on this today": the cards of the two ways of studying used least wear the frame (nothing used yet: the first two on the page that can be used) and open as any card does
+  assert.deepEqual(await p.evaluate(()=>{const cards=[...document.querySelectorAll('.v2-suggested')];return [cards.map(card=>card.querySelector('.v2-study-title').textContent),cards[0].querySelector('.v2-suggest-bubble').textContent,cards.every(card=>!!card.querySelector('.v2-orbit rect'))];}),[['Test','Boşluk Doldurma'],'Hadi bugün buna çalışalım',true]);
+  await p.locator('.v2-suggested',{hasText:'Boşluk Doldurma'}).click();await p.waitForSelector('#v2Screen[data-route="cloze"]');
+  assert.equal(await p.evaluate(()=>location.hash),'#/cloze');
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card');
   // Write the Word: the sentence with the blank and its translation, a field (not four words to choose from), a check button
   assert.match(await p.locator('.v2-study-card',{hasText:'Kelimeyi Yaz'}).textContent(),/\d+ kelimenin cümlesinden 10 soru, boşluğa yaz/);
@@ -2061,7 +2061,7 @@ async function main(){
   assert.deepEqual([saved.testsTaken,saved.quizzes.at(-1).mode,saved.quizzes.at(-1).score,saved.modes],[1,'write',9,{active:0,recall:0,cloze:0,match:0,write:1}]);
   // the Study page: its number, the line of tests names it, and the links no longer offer it
   await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('#v2Screen[data-route="study"] .v2-study-card-test');
-  assert.deepEqual(await p.evaluate(()=>[[...document.querySelectorAll('.v2-study-count')].map(node=>node.textContent).join(),document.querySelector('.v2-study-card-test[data-v2-focus="write"] .v2-study-count').title,!!document.querySelector('#v2Screen .v2-donut'),document.querySelector('.v2-suggested .v2-study-title').textContent]),['0,0,0,0,1','1 test',false,'Test']);
+  assert.deepEqual(await p.evaluate(()=>[[...document.querySelectorAll('.v2-study-count')].map(node=>node.textContent).join(),document.querySelector('.v2-study-card-test[data-v2-focus="write"] .v2-study-count').title,!!document.querySelector('#v2Screen .v2-donut'),[...document.querySelectorAll('.v2-suggested .v2-study-title')].map(node=>node.textContent)]),['0,0,0,0,1','1 test',false,['Test','Boşluk Doldurma']]);
   // the example sentences of the word under the Flip card, in small type, on both sides; not their meaning, not their pronunciation
   await p.evaluate(()=>{location.hash='#/flip';});await p.waitForSelector('#flipOverlay.open [data-flip-face="front"]');
   const shown=await p.evaluate(()=>{

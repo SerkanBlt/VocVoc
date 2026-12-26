@@ -1323,7 +1323,8 @@
   ];
   const offered=kind=>!kind.offered||kind.offered();                              // Masculine or feminine exists only when the learned language has genders
   const kindColor=index=>'var(--v2-chart-'+(index+1)+')';
-  // "Let's work on this today": the way of studying used least so far; its card wears the orange frame. Ways that cannot be used yet (too few words) are passed over.
+  // "Let's work on this today": the two ways of studying used least so far; their cards wear the orange frame. Ways that cannot be used yet (too few words) are left out
+  // when two others exist.
   // A Flip set is ten cards turned over; the others count tests taken or links of the Watch/Listen list opened.
   function suggested(usage){
     const {active,memorized}=counts();
@@ -1332,7 +1333,8 @@
       {id:'flip',uses:Math.floor((usage.flip||0)/10),ready:active+memorized>0},
       {id:'watch',uses:usage.watch||0,ready:true}
     ];
-    return ways.filter(way=>way.ready).sort((a,b)=>a.uses-b.uses)[0]?.id;                 // a stable sort: among equals, the first on the page
+    const ready=ways.filter(way=>way.ready),pool=ready.length>=2?ready:ways;
+    return [...pool].sort((a,b)=>a.uses-b.uses).slice(0,2).map(way=>way.id);             // a stable sort: among equals, the first on the page
   }
   // The frame of the suggested card: a small dot goes round it, and after every turn a little balloon says what it is for.
   function markSuggested(card){
@@ -1379,7 +1381,7 @@
   }
   function studyScreen(){
     const stats=currentStats(),tests=stats.tests,usage=stats.usage;
-    const pick=suggested(usage),framed=(id,node)=>id===pick?markSuggested(node):node;
+    const picks=suggested(usage),framed=(id,node)=>picks.includes(id)?markSuggested(node):node;
     const card=(glyph,title,sub,run,focusKey)=>h('button',{type:'button',class:'v2-study-card','data-v2-focus':focusKey||null,onclick:run},
       h('span',{class:'v2-study-glyph','aria-hidden':'true',text:glyph}),
       h('span',{},h('span',{class:'v2-study-title',text:title}),h('span',{class:'v2-study-sub',text:sub})));
