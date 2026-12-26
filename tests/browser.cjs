@@ -2744,15 +2744,10 @@ async function main(){
    await c.addInitScript(()=>localStorage.setItem('VOCVOC_PROFILE',JSON.stringify({name:'Test',email:'test@example.com'})));
    await p.goto(url+'?ui=v2');await ready(p);await p.waitForSelector('#v2Screen[data-route="today"] .v2-goal-actions');
    assert.deepEqual(await p.locator('.v2-goal-actions button').allTextContents(),['Yeni Kelime Ekle','Kelimelerime Git']);
-   // the two buttons are the same size, and wear the two gradients: Add New Words green to purple, Go to My Words orange to purple, both from the lower left to the upper right
-   const look=await p.evaluate(()=>[...document.querySelectorAll('.v2-goal-actions button')].map(node=>{const box=node.getBoundingClientRect();return {w:box.width,h:box.height,image:getComputedStyle(node).backgroundImage,color:getComputedStyle(node).color};}));
-   assert(Math.abs(look[0].w-look[1].w)<=1&&Math.abs(look[0].h-look[1].h)<=1,'the two buttons are the same size: '+JSON.stringify(look));
-   assert(look.every(item=>/^linear-gradient/.test(item.image)&&item.color==='rgb(255, 255, 255)'));
-   assert(look[0].image.includes('rgb(21, 128, 61)')&&look[0].image.includes('rgb(109, 40, 217)'),'green to purple: '+look[0].image);
-   assert(look[1].image.includes('rgb(194, 65, 12)')&&look[1].image.includes('rgb(109, 40, 217)'),'orange to purple: '+look[1].image);
-   assert(look.every(item=>item.image.startsWith('linear-gradient(to right top,')),'from the lower left corner to the upper right one: '+look.map(item=>item.image));
-   assert(look[0].image.indexOf('rgb(21, 128, 61)')<look[0].image.indexOf('rgb(109, 40, 217)')&&look[1].image.indexOf('rgb(194, 65, 12)')<look[1].image.indexOf('rgb(109, 40, 217)'),'green and orange at the start (lower left), purple at the end (upper right)');
-   assert.equal(await p.evaluate(()=>{const [daily,words]=[...document.querySelectorAll('.v2-goal-actions button')].map(node=>node.getBoundingClientRect());return words.left>daily.right&&Math.abs(words.top-daily.top)<2;}),true);   // side by side
+   // Add New Words is the wide, three-colour main button; Go to My Words sits under it, quieter and outlined
+   const look=await p.evaluate(()=>[...document.querySelectorAll('.v2-goal-actions button')].map(node=>{const box=node.getBoundingClientRect(),css=getComputedStyle(node);return {w:box.width,h:box.height,top:box.top,bottom:box.bottom,image:css.backgroundImage,color:css.color};}));
+   assert(Math.abs(look[0].w-look[1].w)<=1&&look[0].h>look[1].h&&look[1].top>=look[0].bottom,'one above the other, the main one higher: '+JSON.stringify(look));
+   assert(/^linear-gradient\(to right,/.test(look[0].image)&&look[0].color==='rgb(255, 255, 255)'&&look[1].image==='none',JSON.stringify(look));
    await p.getByRole('button',{name:'Kelimelerime Git'}).click();
    await p.waitForFunction(()=>location.hash==='#/words'&&document.getElementById('v2Screen').hidden);                    // the Words page is the app's own home screen: the page of the new interface steps aside
    await p.evaluate(()=>{location.hash='#/today';});await p.waitForSelector('#v2Screen[data-route="today"] .v2-goal-actions');

@@ -574,11 +574,10 @@ describe('New interface (prototype)',()=>{
     assert(/FEATURES=Object\.freeze\(\{[^}]*speech:'premium'/.test(screensJs));
     assert(/if\(!VocVocPlan\.has\('speech'\)\)\{toast\(t\('speakLocked'\)\);return;\}/.test(screensJs),'a free user must not be able to start speech');
   });
-  it('Today has two buttons of the same size, "Add New Words" (green to purple) and "Go to My Words" (blue to purple), and Add New Words runs the app\'s own function',()=>{
+  it('Today has the main "Add New Words" button above a quieter "Go to My Words", and Add New Words runs the app\'s own function',()=>{
     assert(/class:'ui-button v2-goal-add'[^]*?onclick:\(\)=>\{addNewFromToday\(\);\}\},t\('addNew'\)/.test(screensJs)&&/class:'ui-button v2-goal-words'[^]*?onclick:\(\)=>navigate\('words'\)\},t\('goWords'\)/.test(screensJs));
     assert(/const result=await addNewWords\(\);\s*if\(result\.status==='added'\)/.test(screensJs));
-    assert(/\.v2-goal-actions \.ui-button\{flex:1 1 0;/.test(screensCss)&&!/\.v2-goal-actions \.ui-button:first-child/.test(screensCss),'both buttons share the width');
-    assert(/\.v2-goal-add\{background:linear-gradient\(to top right,var\(--v2-grad-green\),var\(--v2-grad-purple\)\)\}/.test(screensCss)&&/\.v2-goal-words\{background:linear-gradient\(to top right,var\(--v2-grad-orange\),var\(--v2-grad-purple\)\)\}/.test(screensCss),'both gradients run from the lower left to the upper right: green-purple and orange-purple');
+    assert(/\.v2-goal-actions\{display:flex;flex-direction:column;/.test(screensCss)&&/\.v2-goal-actions \.v2-goal-add\{[^}]*background:linear-gradient\(to right,var\(--v2-grad-orange\),#be185d,var\(--v2-grad-purple\)\)\}/.test(screensCss)&&/\.v2-goal-actions \.v2-goal-words\{[^}]*background:transparent;/.test(screensCss),'one wide main button above a quieter second one');
     const {TEXT}=load().win.VocVocScreens;
     assert.deepEqual([TEXT.tr.addNew,TEXT.tr.goWords],['Yeni Kelime Ekle','Kelimelerime Git']);
   });
