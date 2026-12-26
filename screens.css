@@ -529,13 +529,13 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-donut-arc{fill:none;stroke-width:16}
 .v2-donut-total{text-anchor:middle;font-size:26px;font-weight:700;fill:var(--text)}
 .v2-donut-label{text-anchor:middle;font-size:10px;fill:var(--text-muted)}
-.v2-mix{display:grid;grid-template-columns:128px minmax(0,1fr);gap:16px;align-items:center}
+.v2-mix{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.v2-mix-ring{width:100%;max-width:440px;margin:0 auto}
 .v2-mix-legend{list-style:none;margin:0;padding:0}
 .v2-page .v2-mix-legend li{display:flex;align-items:center;gap:8px;margin:0;padding:6px 0;border-bottom:1px solid var(--border)}
 .v2-page .v2-mix-legend li:last-child{border-bottom:0}
 .v2-mix-name{flex:1;min-width:0}
 .v2-mix-share{min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}
-@media(max-width:340px){.v2-mix{grid-template-columns:1fr}.v2-mix-ring{width:128px;margin:0 auto}}
 /* The Premium page: one Monthly / Yearly switch above the four plan cards; Premium Plus (blue-green) and Exclusive (dark with gold) are the same kind of card as Premium */
 .v2-billing-page{background:var(--accent-bg);margin:0 0 4px}
 .v2-billing-page .v2-billing-btn{color:var(--text)}

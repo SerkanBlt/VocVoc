@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.25">
+  <meta name="vocvoc-shell" content="1.45.26">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -891,7 +891,9 @@ input.ui-input:focus{
 #v2QuizHost>.quiz-card{flex:none}
 #v2QuizHost>.quiz-card.quiz-fill{display:flex;flex:1 0 auto;flex-direction:column;margin-bottom:0}
 #v2QuizHost>.quiz-sound{flex:none;min-height:0;height:96px;margin-top:calc((clamp(140px,30vh,280px) - 96px) / 2)}
-#v2QuizHost>.write-card+.quiz-sound{margin-top:auto;padding-top:calc((clamp(140px,30vh,280px) - 96px) / 2)}
+#v2QuizHost>.quiz-card:not(.quiz-result-card):not(.hex-card):not(.hex-stage){padding:0;border:0;background:transparent;box-shadow:none}
+#v2QuizHost>.write-card{margin-bottom:calc((clamp(140px,30vh,280px) - 96px) / 2)}
+#v2QuizHost>.write-card+.quiz-sound{margin-top:auto}
 #v2QuizHost .quiz-fill .quiz-options{flex:1 0 auto;grid-auto-rows:1fr;align-content:stretch}
 #v2QuizHost .quiz-fill .quiz-option{display:flex;align-items:center;justify-content:center;min-width:0;min-height:52px;padding:6px 10px;overflow:hidden}
 #v2QuizHost .quiz-option .quiz-fit{white-space:nowrap;line-height:1.3}
@@ -907,6 +909,7 @@ input.ui-input:focus{
 /* Masculine or feminine: the word in the middle, the two buttons beside the sound button, as big as it. */
 .gender-stage{display:flex;flex:1 0 auto;align-items:center;justify-content:center;min-height:140px;min-width:0}
 .gender-word{max-width:100%;font-weight:700;white-space:nowrap;line-height:1.3}
+.gender-meaning{flex:none;margin-bottom:12px;color:var(--text-muted);font-size:1.2rem;line-height:1.4;text-align:center}
 #v2QuizHost>.gender-row{display:flex;flex:none;align-items:center;justify-content:space-between;gap:8px;margin-top:calc((clamp(140px,30vh,280px) - 96px) / 2)}
 .gender-row .quiz-sound{min-height:0}
 .gender-btn{flex:none;width:96px;height:96px;padding:0 4px;border:3px solid transparent;border-radius:50%;color:#fff;font:inherit;font-size:1rem;font-weight:700;text-transform:capitalize;cursor:pointer}
@@ -917,18 +920,18 @@ input.ui-input:focus{
 .gender-btn.correct{opacity:1;border-color:var(--success);box-shadow:0 0 0 5px var(--success)}
 .gender-btn.wrong{opacity:1;box-shadow:0 0 0 5px var(--danger)}
 /* Honeycomb: the letters of a word in hexagons that touch one another. */
-.hex-board{flex:1 1 0;width:100%;min-height:300px;touch-action:manipulation;transition:opacity .5s ease}
+.hex-board{flex:1 1 0;width:100%;min-height:200px;touch-action:manipulation;transition:opacity .5s ease}
 .hex-board.fade{opacity:0}
 .hex-board{user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}      /* a touch changes the hexagon, never what is behind it */
 .hex-cell:focus{outline:none}
-#v2QuizHost>.hex-card{margin-bottom:10px}
+#v2QuizHost>.hex-card{margin-bottom:10px;padding:14px 16px}
+#v2QuizHost>.hex-stage{padding:12px;margin-bottom:0}
 #v2QuizHost .hex-card .quiz-head-v91{margin-bottom:0}
 .hex-words{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;width:100%;margin:0;padding:0;list-style:none;font-size:.92rem;line-height:1.3}
 .hex-words li{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .hex-words li.found{color:var(--success);font-weight:700}
 .hex-words small{color:var(--text-muted)}
 .hex-typed{align-self:center;min-height:1.6em;font-size:1.3rem;font-weight:700;letter-spacing:.08em}
-.hex-typed.note{font-size:.85rem;letter-spacing:0;font-weight:600;color:var(--danger);text-align:center}
 .hex-cell{cursor:pointer;outline:none;transition:opacity .5s ease}
 .hex-cell.sel polygon{fill:var(--primary);stroke:var(--primary)}
 .hex-cell.sel text{fill:var(--bg)}
@@ -2697,7 +2700,7 @@ const I18N={
     recallNeed:"Recall needs at least 10 active memorized words.",
     clozeNeed:"Fill in the blank needs at least 10 words that have an example sentence.",writeNeed:"Write the word needs at least 10 words that have an example sentence.",writeLabel:"Type the missing word",writePlaceholder:"Type the word",sortTag:"Tag",sortGroup:"Group",hsNoTag:"No tag",hsCount:"{n} selected",hsActions:"Actions",hsExit:"Finish selecting",hsArchive:"Send to the Archive",hsTag:"Tag",hsMemorize:"Add to Memorized",hsForget:"Remove from Memorized",hsTagTitle:"Tag the selected words",hsDoneArchive:"{n} words sent to the archive",hsDoneTag:"Tag “{tag}” added to {n} words",hsDoneMemorize:"{n} words added to Memorized",hsDoneForget:"{n} words removed from Memorized",hsTagFull:"{n} words already have the most tags and were skipped.",quizSound:"Read the sentence aloud",writeSpace:"Space",writeHint:"Hint: show the letters",writeErase:"Delete the last letter",writeCheck:"Check",writeNext:"Next word",writeAnswerIs:"Correct spelling:",archivedWord:"This word is archived. Reactivate it from Settings → Show archive.",
     dailyLimitReached:"Daily limit reached. Change it in Settings.",dailyLimitPremium:"A daily goal above 20 words comes with Premium.",
-    levelA1:"Beginner",levelA2:"Elementary",levelB1:"Intermediate",levelB2:"Upper intermediate",levelC1:"Advanced",levelC2:"Proficient",system:"System",light:"Light",dark:"Dark",genderNeed:"Masculine–Feminine needs at least 10 nouns with a gender.",hexNeed:"Honeycomb needs at least 5 single words of at most {n} letters.",hexLevel:"Level {n}",hexNewTest:"New 5-question test",hexAccuracy:"letters right",hexClean:"questions without a mistake",hexLevelAsk:"Three rounds in a row at 90% or more. Move on to level {n}?",hexGoUp:"Move to level {n}",hexStay:"Stay on this level",hexOtherWay:"Right word, but another word needs these letters: try another way",hexBoard:"Letters of the word",newTest:"New 10-question test",wordLabel:"Word",chooseWord:"Choose the correct word",wrongSelected:"Incorrect answers",unlimited:"Unlimited",settingsAction:"Settings",randomAction:"Random word",openDetails:"Open details",memorizedOpenDetails:"Memorized — open details",rememberCue:"Memorized",forgetCue:"Remove memorized",archiveCue:"↓ Archive",archiveToast:"Archived",undo:"Undo",wordFallback:"Word",detailsLoadError:"Word details could not be loaded.",alertClose:"Close alert",optionShow:"Show options",close:"Close",searchAction:"Search",testAction:"Test active words",recallAction:"Test memorized words",limitPlaceholder:"Enter a limit",statusFilter:"Status filter",sortOrder:"Sort order",swipeActions:"Swipe actions",fontSmall:"Small",fontNormal:"Normal",fontLarge:"Large",fontXLarge:"Extra large",showMore:"Show more ({count})",groupToday:"Today",groupYesterday:"Yesterday",groupEarlier:"Earlier",
+    levelA1:"Beginner",levelA2:"Elementary",levelB1:"Intermediate",levelB2:"Upper intermediate",levelC1:"Advanced",levelC2:"Proficient",system:"System",light:"Light",dark:"Dark",genderNeed:"Masculine–Feminine needs at least 10 nouns with a gender.",hexNeed:"Honeycomb needs at least 5 single words of at most {n} letters.",hexLevel:"Level {n}",hexNewTest:"New 5-question test",hexAccuracy:"letters right",hexClean:"questions without a mistake",hexLevelAsk:"Three rounds in a row at 90% or more. Move on to level {n}?",hexGoUp:"Move to level {n}",hexStay:"Stay on this level",hexBoard:"Letters of the word",newTest:"New 10-question test",wordLabel:"Word",chooseWord:"Choose the correct word",wrongSelected:"Incorrect answers",unlimited:"Unlimited",settingsAction:"Settings",randomAction:"Random word",openDetails:"Open details",memorizedOpenDetails:"Memorized — open details",rememberCue:"Memorized",forgetCue:"Remove memorized",archiveCue:"↓ Archive",archiveToast:"Archived",undo:"Undo",wordFallback:"Word",detailsLoadError:"Word details could not be loaded.",alertClose:"Close alert",optionShow:"Show options",close:"Close",searchAction:"Search",testAction:"Test active words",recallAction:"Test memorized words",limitPlaceholder:"Enter a limit",statusFilter:"Status filter",sortOrder:"Sort order",swipeActions:"Swipe actions",fontSmall:"Small",fontNormal:"Normal",fontLarge:"Large",fontXLarge:"Extra large",showMore:"Show more ({count})",groupToday:"Today",groupYesterday:"Yesterday",groupEarlier:"Earlier",
     addNewAction:"Add new words",wordsAdded:"{n} words added.",freeWordLimit:"The free plan includes {n} words from {band}. You can continue with another level or go Premium.",wordbaseNone:"There is no word database for this language pair yet.",wordbaseUnavailable:"The word database cannot be reached right now. Check your connection and try again.",notInWordbase:"“{word}” is not in the word database.",inYourList:"This word is already in your list.",levelUpTitle:"Congratulations!",levelUpAsk:"Congratulations! You have added every word of this level to your list. Do you want to move to the next level?",levelUpAll:"Congratulations! You have completed every level and taken all the words I have.",levelUpYes:"Yes, move up",levelUpNo:"Not now",levelUpOk:"OK",levelChanged:"Level set to {level}.",soonTag:"Soon",levelEmpty:"Nothing is ready for this level yet. You can choose another level in Settings.",
     tags:"Tags",tagAdd:"Add",tagRemove:"Remove the tag “{tag}”",tagShow:"Show the words tagged “{tag}”",tagLimit:"A word can have up to {n} tags.",tagSuggested:"Your tags",tagNoWords:"No word has the tag “{tag}”.",similarWords:"Similar words",
     studyScore:"Points",studyHeard:"You listened to its pronunciation",studyOpened:"You opened it and read the meaning",studyExplored:"You opened the example sentences or idioms",studyRead:"You listened to the example sentences or idioms",studyQuiz:"You answered it right in a test",studyDone:"Done",studyTodo:"Not yet",scoreTitle:"Points: {n} / {m}",
@@ -2718,7 +2721,7 @@ const I18N={
     recallNeed:"Hatırla testi için Ezberimde en az 10 aktif kelime gerekli.",
     clozeNeed:"Boşluk Doldurma için cümlesi olan en az 10 kelime gerekli.",writeNeed:"Kelimeyi Yaz için cümlesi olan en az 10 kelime gerekli.",writeLabel:"Boşluktaki kelimeyi yaz",writePlaceholder:"Kelimeyi yaz",sortTag:"Etiket",sortGroup:"Grup",hsNoTag:"Etiketsiz",hsCount:"{n} seçili",hsActions:"İşlemler",hsExit:"Seçimi bitir",hsArchive:"Arşive Gönder",hsTag:"Etiketle",hsMemorize:"Ezberimde Listesine Al",hsForget:"Ezberimde Listesinden Çıkar",hsTagTitle:"Seçilen kelimeleri etiketle",hsDoneArchive:"{n} kelime arşive gönderildi",hsDoneTag:"{n} kelimeye “{tag}” etiketi eklendi",hsDoneMemorize:"{n} kelime ezberimde listesine alındı",hsDoneForget:"{n} kelime ezberimde listesinden çıkarıldı",hsTagFull:"{n} kelimede etiket sınırı dolu, eklenmedi.",quizSound:"Cümleyi sesli oku",writeSpace:"Boşluk",writeHint:"İpucu: harfleri göster",writeErase:"Son harfi sil",writeCheck:"Kontrol et",writeNext:"Sonraki kelime",writeAnswerIs:"Doğrusu:",archivedWord:"Bu kelime arşivde. Ayarlar → Arşivi göster bölümünden tekrar aktif hale getirebilirsiniz.",
     dailyLimitReached:"Günlük limite ulaşıldı. Ayarlardaki limiti değiştirin.",dailyLimitPremium:"20 kelimenin üzerindeki günlük hedef Premium ile açılır.",
-    levelA1:"Başlangıç",levelA2:"Temel",levelB1:"Orta",levelB2:"Orta üstü",levelC1:"İleri",levelC2:"Uzman",system:"Sistem",light:"Açık",dark:"Koyu",genderNeed:"Eril-Dişil için cinsiyeti belli en az 10 isim gerekli.",hexNeed:"Petek için en çok {n} harfli en az 5 tek kelime gerekli.",hexLevel:"Seviye {n}",hexNewTest:"Yeni 5 soruluk test",hexAccuracy:"doğru harf",hexClean:"hatasız soru",hexLevelAsk:"Üst üste 3 testte %90 ve üstü başarı. Seviye {n} testine geçmek ister misin?",hexGoUp:"Seviye {n} testine geç",hexStay:"Bu seviyede kal",hexOtherWay:"Kelime doğru ama bu harfler başka kelimeye lazım: başka yoldan dene",hexBoard:"Kelimenin harfleri",newTest:"Yeni 10 Soruluk Test",wordLabel:"Kelime",chooseWord:"Doğru kelimeyi seç",wrongSelected:"Yanlış işaretlediklerin",unlimited:"Sınırsız",settingsAction:"Ayarlar",randomAction:"Rastgele kelime",openDetails:"Detayı aç",memorizedOpenDetails:"Ezberimde — detayı aç",rememberCue:"Ezberimde",forgetCue:"Ezberimden Çıkar",archiveCue:"↓ Arşivle",archiveToast:"Arşivlendi",undo:"Geri al",wordFallback:"Kelime",detailsLoadError:"Kelime detayı alınamadı.",alertClose:"Uyarıyı kapat",optionShow:"Seçenekleri göster",close:"Kapat",searchAction:"Ara",testAction:"Aktif kelimelerden test",recallAction:"Ezberimdeki kelimelerden test",limitPlaceholder:"Limit girin",statusFilter:"Durum filtresi",sortOrder:"Sıralama",swipeActions:"Kaydırma eylemleri",fontSmall:"Küçük",fontNormal:"Normal",fontLarge:"Büyük",fontXLarge:"Çok büyük",showMore:"Daha fazla göster ({count})",groupToday:"Bugün",groupYesterday:"Dün",groupEarlier:"Öncekiler",
+    levelA1:"Başlangıç",levelA2:"Temel",levelB1:"Orta",levelB2:"Orta üstü",levelC1:"İleri",levelC2:"Uzman",system:"Sistem",light:"Açık",dark:"Koyu",genderNeed:"Eril-Dişil için cinsiyeti belli en az 10 isim gerekli.",hexNeed:"Petek için en çok {n} harfli en az 5 tek kelime gerekli.",hexLevel:"Seviye {n}",hexNewTest:"Yeni 5 soruluk test",hexAccuracy:"doğru harf",hexClean:"hatasız soru",hexLevelAsk:"Üst üste 3 testte %90 ve üstü başarı. Seviye {n} testine geçmek ister misin?",hexGoUp:"Seviye {n} testine geç",hexStay:"Bu seviyede kal",hexBoard:"Kelimenin harfleri",newTest:"Yeni 10 Soruluk Test",wordLabel:"Kelime",chooseWord:"Doğru kelimeyi seç",wrongSelected:"Yanlış işaretlediklerin",unlimited:"Sınırsız",settingsAction:"Ayarlar",randomAction:"Rastgele kelime",openDetails:"Detayı aç",memorizedOpenDetails:"Ezberimde — detayı aç",rememberCue:"Ezberimde",forgetCue:"Ezberimden Çıkar",archiveCue:"↓ Arşivle",archiveToast:"Arşivlendi",undo:"Geri al",wordFallback:"Kelime",detailsLoadError:"Kelime detayı alınamadı.",alertClose:"Uyarıyı kapat",optionShow:"Seçenekleri göster",close:"Kapat",searchAction:"Ara",testAction:"Aktif kelimelerden test",recallAction:"Ezberimdeki kelimelerden test",limitPlaceholder:"Limit girin",statusFilter:"Durum filtresi",sortOrder:"Sıralama",swipeActions:"Kaydırma eylemleri",fontSmall:"Küçük",fontNormal:"Normal",fontLarge:"Büyük",fontXLarge:"Çok büyük",showMore:"Daha fazla göster ({count})",groupToday:"Bugün",groupYesterday:"Dün",groupEarlier:"Öncekiler",
     addNewAction:"Yeni kelime ekle",wordsAdded:"{n} kelime eklendi.",freeWordLimit:"Ücretsiz planda {band} seviyesinden {n} kelime alabilirsin. Başka bir seviyeden devam edebilir ya da Premium’a geçebilirsin.",wordbaseNone:"Bu dil çifti için kelime veritabanı henüz yok.",wordbaseUnavailable:"Kelime veritabanına şu an ulaşılamıyor. İnternet bağlantını kontrol edip tekrar dene.",notInWordbase:"“{word}” kelime veritabanında yok.",inYourList:"Bu kelime zaten listende.",levelUpTitle:"Tebrikler!",levelUpAsk:"Tebrikler! Bu seviyedeki tüm kelimeleri listene aldın, yeni seviyeye geçmek ister misin?",levelUpAll:"Tebrikler! Tüm seviyeleri tamamladın, bendeki kelimelerin hepsini çektin.",levelUpYes:"Evet, geç",levelUpNo:"Şimdi değil",levelUpOk:"Tamam",levelChanged:"Seviye {level} olarak ayarlandı.",soonTag:"Yakında",levelEmpty:"Bu seviyenin kelimeleri henüz hazırlanıyor. Ayarlar’dan başka bir seviye seçebilirsin.",
     tags:"Etiketler",tagAdd:"Ekle",tagRemove:"“{tag}” etiketini kaldır",tagShow:"“{tag}” etiketli kelimeleri göster",tagLimit:"Bir kelimeye en çok {n} etiket verilebilir.",tagSuggested:"Kullandığın etiketler",tagNoWords:"“{tag}” etiketli kelime yok.",similarWords:"Benzer kelimeler",
     studyScore:"Puan",studyHeard:"Okunuşunu dinledin",studyOpened:"Kelimeyi açıp anlamına baktın",studyExplored:"Örnek cümleleri veya deyimleri açtın",studyRead:"Örnek cümleleri veya deyimleri dinledin",studyQuiz:"Testte doğru cevapladın",studyDone:"Tamamlandı",studyTodo:"Henüz değil",scoreTitle:"Puan: {n} / {m}",
@@ -2739,7 +2742,7 @@ const I18N={
     recallNeed:"La révision nécessite au moins 10 mots mémorisés actifs.",
     clozeNeed:"Compléter la phrase nécessite au moins 10 mots avec une phrase d'exemple.",writeNeed:"Écrire le mot demande au moins 10 mots avec une phrase d'exemple.",writeLabel:"Saisissez le mot manquant",writePlaceholder:"Saisissez le mot",sortTag:"Étiquette",sortGroup:"Groupe",hsNoTag:"Sans étiquette",hsCount:"{n} sélectionnés",hsActions:"Opérations",hsExit:"Terminer la sélection",hsArchive:"Envoyer aux archives",hsTag:"Étiqueter",hsMemorize:"Ajouter aux mémorisés",hsForget:"Retirer des mémorisés",hsTagTitle:"Étiqueter les mots sélectionnés",hsDoneArchive:"{n} mots envoyés aux archives",hsDoneTag:"Étiquette « {tag} » ajoutée à {n} mots",hsDoneMemorize:"{n} mots ajoutés aux mémorisés",hsDoneForget:"{n} mots retirés des mémorisés",hsTagFull:"{n} mots ont déjà le maximum d’étiquettes et ont été ignorés.",quizSound:"Lire la phrase à voix haute",writeSpace:"Espace",writeHint:"Indice : afficher les lettres",writeErase:"Effacer la dernière lettre",writeCheck:"Vérifier",writeNext:"Mot suivant",writeAnswerIs:"Orthographe correcte :",archivedWord:"Ce mot est archivé. Réactivez-le via Réglages → Afficher l’archive.",
     dailyLimitReached:"Limite quotidienne atteinte. Modifiez-la dans Réglages.",dailyLimitPremium:"Un objectif du jour au-delà de 20 mots est réservé à Premium.",
-    levelA1:"Débutant",levelA2:"Élémentaire",levelB1:"Intermédiaire",levelB2:"Intermédiaire supérieur",levelC1:"Avancé",levelC2:"Maîtrise",system:"Système",light:"Clair",dark:"Sombre",genderNeed:"Masculin–Féminin demande au moins 10 noms avec un genre.",hexNeed:"Ruche demande au moins 5 mots simples de {n} lettres au plus.",hexLevel:"Niveau {n}",hexNewTest:"Nouveau test de 5 questions",hexAccuracy:"de lettres justes",hexClean:"questions sans faute",hexLevelAsk:"Trois séries de suite à 90 % ou plus. Passer au niveau {n} ?",hexGoUp:"Passer au niveau {n}",hexStay:"Rester à ce niveau",hexOtherWay:"Mot juste, mais ces lettres servent à un autre mot : essayez un autre chemin",hexBoard:"Lettres du mot",newTest:"Nouveau test de 10 questions",wordLabel:"Mot",chooseWord:"Choisissez le bon mot",wrongSelected:"Réponses incorrectes",unlimited:"Illimité",settingsAction:"Réglages",randomAction:"Mot aléatoire",openDetails:"Ouvrir les détails",memorizedOpenDetails:"Mémorisé — ouvrir les détails",rememberCue:"Mémorisé",forgetCue:"Retirer des mémorisés",archiveCue:"↓ Archiver",archiveToast:"Archivé",undo:"Annuler",wordFallback:"Mot",detailsLoadError:"Impossible de charger les détails du mot.",alertClose:"Fermer l’alerte",optionShow:"Afficher les options",close:"Fermer",searchAction:"Rechercher",testAction:"Tester les mots actifs",recallAction:"Tester les mots mémorisés",limitPlaceholder:"Saisir une limite",statusFilter:"Filtre de statut",sortOrder:"Ordre de tri",swipeActions:"Actions par glissement",fontSmall:"Petit",fontNormal:"Normal",fontLarge:"Grand",fontXLarge:"Très grand",showMore:"Afficher plus ({count})",groupToday:"Aujourd’hui",groupYesterday:"Hier",groupEarlier:"Plus tôt",
+    levelA1:"Débutant",levelA2:"Élémentaire",levelB1:"Intermédiaire",levelB2:"Intermédiaire supérieur",levelC1:"Avancé",levelC2:"Maîtrise",system:"Système",light:"Clair",dark:"Sombre",genderNeed:"Masculin–Féminin demande au moins 10 noms avec un genre.",hexNeed:"Ruche demande au moins 5 mots simples de {n} lettres au plus.",hexLevel:"Niveau {n}",hexNewTest:"Nouveau test de 5 questions",hexAccuracy:"de lettres justes",hexClean:"questions sans faute",hexLevelAsk:"Trois séries de suite à 90 % ou plus. Passer au niveau {n} ?",hexGoUp:"Passer au niveau {n}",hexStay:"Rester à ce niveau",hexBoard:"Lettres du mot",newTest:"Nouveau test de 10 questions",wordLabel:"Mot",chooseWord:"Choisissez le bon mot",wrongSelected:"Réponses incorrectes",unlimited:"Illimité",settingsAction:"Réglages",randomAction:"Mot aléatoire",openDetails:"Ouvrir les détails",memorizedOpenDetails:"Mémorisé — ouvrir les détails",rememberCue:"Mémorisé",forgetCue:"Retirer des mémorisés",archiveCue:"↓ Archiver",archiveToast:"Archivé",undo:"Annuler",wordFallback:"Mot",detailsLoadError:"Impossible de charger les détails du mot.",alertClose:"Fermer l’alerte",optionShow:"Afficher les options",close:"Fermer",searchAction:"Rechercher",testAction:"Tester les mots actifs",recallAction:"Tester les mots mémorisés",limitPlaceholder:"Saisir une limite",statusFilter:"Filtre de statut",sortOrder:"Ordre de tri",swipeActions:"Actions par glissement",fontSmall:"Petit",fontNormal:"Normal",fontLarge:"Grand",fontXLarge:"Très grand",showMore:"Afficher plus ({count})",groupToday:"Aujourd’hui",groupYesterday:"Hier",groupEarlier:"Plus tôt",
     addNewAction:"Ajouter de nouveaux mots",wordsAdded:"{n} mots ajoutés.",freeWordLimit:"Le plan gratuit inclut {n} mots du niveau {band}. Vous pouvez continuer avec un autre niveau ou passer à Premium.",wordbaseNone:"Il n’y a pas encore de base de mots pour cette paire de langues.",wordbaseUnavailable:"La base de mots est inaccessible pour le moment. Vérifiez votre connexion et réessayez.",notInWordbase:"« {word} » n’est pas dans la base de mots.",inYourList:"Ce mot est déjà dans votre liste.",levelUpTitle:"Félicitations !",levelUpAsk:"Félicitations ! Vous avez ajouté tous les mots de ce niveau à votre liste. Voulez-vous passer au niveau suivant ?",levelUpAll:"Félicitations ! Vous avez terminé tous les niveaux et récupéré tous les mots que j’ai.",levelUpYes:"Oui, passer",levelUpNo:"Pas maintenant",levelUpOk:"OK",levelChanged:"Niveau réglé sur {level}.",soonTag:"Bientôt",levelEmpty:"Les mots de ce niveau sont encore en préparation. Vous pouvez choisir un autre niveau dans les Réglages.",
     tags:"Étiquettes",tagAdd:"Ajouter",tagRemove:"Retirer l’étiquette « {tag} »",tagShow:"Afficher les mots avec l’étiquette « {tag} »",tagLimit:"Un mot peut avoir jusqu’à {n} étiquettes.",tagSuggested:"Vos étiquettes",tagNoWords:"Aucun mot n’a l’étiquette « {tag} ».",similarWords:"Mots semblables",
     studyScore:"Points",studyHeard:"Vous avez écouté la prononciation",studyOpened:"Vous l’avez ouvert et lu le sens",studyExplored:"Vous avez ouvert les phrases d’exemple ou les expressions",studyRead:"Vous avez écouté les phrases d’exemple ou les expressions",studyQuiz:"Vous avez bien répondu à un test",studyDone:"Fait",studyTodo:"Pas encore",scoreTitle:"Points : {n} / {m}",
@@ -2760,7 +2763,7 @@ const I18N={
     recallNeed:"Für Wiederholen werden mindestens 10 aktive gelernte Wörter benötigt.",
     clozeNeed:"Lückentext braucht mindestens 10 Wörter mit einem Beispielsatz.",writeNeed:"Wort schreiben braucht mindestens 10 Wörter mit einem Beispielsatz.",writeLabel:"Geben Sie das fehlende Wort ein",writePlaceholder:"Wort eingeben",sortTag:"Schlagwort",sortGroup:"Gruppe",hsNoTag:"Ohne Schlagwort",hsCount:"{n} ausgewählt",hsActions:"Aktionen",hsExit:"Auswahl beenden",hsArchive:"Ins Archiv senden",hsTag:"Taggen",hsMemorize:"Zu „Gelernt“ hinzufügen",hsForget:"Aus „Gelernt“ entfernen",hsTagTitle:"Ausgewählte Wörter taggen",hsDoneArchive:"{n} Wörter ins Archiv gesendet",hsDoneTag:"Tag „{tag}“ zu {n} Wörtern hinzugefügt",hsDoneMemorize:"{n} Wörter zu „Gelernt“ hinzugefügt",hsDoneForget:"{n} Wörter aus „Gelernt“ entfernt",hsTagFull:"{n} Wörter haben schon die höchste Tag-Anzahl und wurden übersprungen.",quizSound:"Satz vorlesen",writeSpace:"Leerzeichen",writeHint:"Tipp: Buchstaben zeigen",writeErase:"Letzten Buchstaben löschen",writeCheck:"Prüfen",writeNext:"Nächstes Wort",writeAnswerIs:"Richtig geschrieben:",archivedWord:"Dieses Wort ist archiviert. Reaktivieren Sie es unter Einstellungen → Archiv anzeigen.",
     dailyLimitReached:"Tageslimit erreicht. Ändern Sie es in den Einstellungen.",dailyLimitPremium:"Ein Tagesziel über 20 Wörter gibt es mit Premium.",
-    levelA1:"Anfänger",levelA2:"Grundstufe",levelB1:"Mittelstufe",levelB2:"Gehobene Mittelstufe",levelC1:"Fortgeschritten",levelC2:"Experte",system:"System",light:"Hell",dark:"Dunkel",genderNeed:"Maskulin–Feminin braucht mindestens 10 Nomen mit Geschlecht.",hexNeed:"Wabe braucht mindestens 5 einzelne Wörter mit höchstens {n} Buchstaben.",hexLevel:"Stufe {n}",hexNewTest:"Neuer Test mit 5 Fragen",hexAccuracy:"richtige Buchstaben",hexClean:"Fragen ohne Fehler",hexLevelAsk:"Drei Runden in Folge mit mindestens 90 %. Weiter zu Stufe {n}?",hexGoUp:"Zu Stufe {n}",hexStay:"Auf dieser Stufe bleiben",hexOtherWay:"Richtiges Wort, aber ein anderes braucht diese Buchstaben: anderer Weg",hexBoard:"Buchstaben des Wortes",newTest:"Neuer Test mit 10 Fragen",wordLabel:"Wort",chooseWord:"Wählen Sie das richtige Wort",wrongSelected:"Falsche Antworten",
+    levelA1:"Anfänger",levelA2:"Grundstufe",levelB1:"Mittelstufe",levelB2:"Gehobene Mittelstufe",levelC1:"Fortgeschritten",levelC2:"Experte",system:"System",light:"Hell",dark:"Dunkel",genderNeed:"Maskulin–Feminin braucht mindestens 10 Nomen mit Geschlecht.",hexNeed:"Wabe braucht mindestens 5 einzelne Wörter mit höchstens {n} Buchstaben.",hexLevel:"Stufe {n}",hexNewTest:"Neuer Test mit 5 Fragen",hexAccuracy:"richtige Buchstaben",hexClean:"Fragen ohne Fehler",hexLevelAsk:"Drei Runden in Folge mit mindestens 90 %. Weiter zu Stufe {n}?",hexGoUp:"Zu Stufe {n}",hexStay:"Auf dieser Stufe bleiben",hexBoard:"Buchstaben des Wortes",newTest:"Neuer Test mit 10 Fragen",wordLabel:"Wort",chooseWord:"Wählen Sie das richtige Wort",wrongSelected:"Falsche Antworten",
     unlimited:"Unbegrenzt",settingsAction:"Einstellungen",randomAction:"Zufälliges Wort",openDetails:"Details öffnen",memorizedOpenDetails:"Gelernt — Details öffnen",rememberCue:"Gelernt",forgetCue:"Aus Gelernt entfernen",archiveCue:"↓ Archivieren",archiveToast:"Archiviert",undo:"Rückgängig",wordFallback:"Wort",detailsLoadError:"Wortdetails konnten nicht geladen werden.",alertClose:"Warnung schließen",optionShow:"Optionen anzeigen",close:"Schließen",searchAction:"Suchen",testAction:"Aktive Wörter testen",recallAction:"Gelernte Wörter testen",limitPlaceholder:"Limit eingeben",statusFilter:"Statusfilter",sortOrder:"Sortierung",swipeActions:"Wischaktionen",fontSmall:"Klein",fontNormal:"Normal",fontLarge:"Groß",fontXLarge:"Sehr groß",showMore:"Mehr anzeigen ({count})",groupToday:"Heute",groupYesterday:"Gestern",groupEarlier:"Früher",
     addNewAction:"Neue Wörter hinzufügen",wordsAdded:"{n} Wörter hinzugefügt.",freeWordLimit:"Der kostenlose Plan enthält {n} Wörter aus {band}. Sie können mit einer anderen Stufe weitermachen oder Premium holen.",wordbaseNone:"Für dieses Sprachpaar gibt es noch keine Wortdatenbank.",wordbaseUnavailable:"Die Wortdatenbank ist gerade nicht erreichbar. Prüfen Sie die Verbindung und versuchen Sie es erneut.",notInWordbase:"„{word}“ ist nicht in der Wortdatenbank.",inYourList:"Dieses Wort ist schon in Ihrer Liste.",levelUpTitle:"Glückwunsch!",levelUpAsk:"Glückwunsch! Sie haben alle Wörter dieser Stufe in Ihre Liste aufgenommen. Möchten Sie zur nächsten Stufe wechseln?",levelUpAll:"Glückwunsch! Sie haben alle Stufen abgeschlossen und alle meine Wörter geholt.",levelUpYes:"Ja, wechseln",levelUpNo:"Jetzt nicht",levelUpOk:"OK",levelChanged:"Stufe auf {level} gestellt.",soonTag:"Bald",levelEmpty:"Die Wörter dieser Stufe werden noch vorbereitet. Wählen Sie in den Einstellungen eine andere Stufe.",
     tags:"Tags",tagAdd:"Hinzufügen",tagRemove:"Tag „{tag}“ entfernen",tagShow:"Wörter mit dem Tag „{tag}“ anzeigen",tagLimit:"Ein Wort kann bis zu {n} Tags haben.",tagSuggested:"Ihre Tags",tagNoWords:"Kein Wort hat den Tag „{tag}“.",similarWords:"Ähnliche Wörter",
@@ -2782,7 +2785,7 @@ const I18N={
     recallNeed:"Repasar necesita al menos 10 palabras memorizadas activas.",
     clozeNeed:"Completar la frase necesita al menos 10 palabras con una frase de ejemplo.",writeNeed:"Escribir la palabra necesita al menos 10 palabras con una frase de ejemplo.",writeLabel:"Escribe la palabra que falta",writePlaceholder:"Escribe la palabra",sortTag:"Etiqueta",sortGroup:"Grupo",hsNoTag:"Sin etiqueta",hsCount:"{n} seleccionadas",hsActions:"Acciones",hsExit:"Terminar la selección",hsArchive:"Enviar al archivo",hsTag:"Etiquetar",hsMemorize:"Añadir a memorizadas",hsForget:"Quitar de memorizadas",hsTagTitle:"Etiquetar las palabras seleccionadas",hsDoneArchive:"{n} palabras enviadas al archivo",hsDoneTag:"Etiqueta «{tag}» añadida a {n} palabras",hsDoneMemorize:"{n} palabras añadidas a memorizadas",hsDoneForget:"{n} palabras quitadas de memorizadas",hsTagFull:"{n} palabras ya tienen el máximo de etiquetas y se omitieron.",quizSound:"Leer la frase en voz alta",writeSpace:"Espacio",writeHint:"Pista: mostrar las letras",writeErase:"Borrar la última letra",writeCheck:"Comprobar",writeNext:"Siguiente palabra",writeAnswerIs:"Ortografía correcta:",archivedWord:"Esta palabra está archivada. Reactívala en Ajustes → Mostrar archivo.",
     dailyLimitReached:"Se alcanzó el límite diario. Cámbialo en Ajustes.",dailyLimitPremium:"Un objetivo diario de más de 20 palabras llega con Premium.",
-    levelA1:"Principiante",levelA2:"Elemental",levelB1:"Intermedio",levelB2:"Intermedio alto",levelC1:"Avanzado",levelC2:"Dominio",system:"Sistema",light:"Claro",dark:"Oscuro",genderNeed:"Masculino–Femenino necesita al menos 10 sustantivos con género.",hexNeed:"Panal necesita al menos 5 palabras simples de {n} letras como máximo.",hexLevel:"Nivel {n}",hexNewTest:"Nuevo test de 5 preguntas",hexAccuracy:"de letras correctas",hexClean:"preguntas sin fallos",hexLevelAsk:"Tres rondas seguidas con un 90 % o más. ¿Pasar al nivel {n}?",hexGoUp:"Pasar al nivel {n}",hexStay:"Seguir en este nivel",hexOtherWay:"Palabra correcta, pero otra necesita estas letras: prueba otro camino",hexBoard:"Letras de la palabra",newTest:"Nuevo test de 10 preguntas",wordLabel:"Palabra",chooseWord:"Elige la palabra correcta",wrongSelected:"Respuestas incorrectas",
+    levelA1:"Principiante",levelA2:"Elemental",levelB1:"Intermedio",levelB2:"Intermedio alto",levelC1:"Avanzado",levelC2:"Dominio",system:"Sistema",light:"Claro",dark:"Oscuro",genderNeed:"Masculino–Femenino necesita al menos 10 sustantivos con género.",hexNeed:"Panal necesita al menos 5 palabras simples de {n} letras como máximo.",hexLevel:"Nivel {n}",hexNewTest:"Nuevo test de 5 preguntas",hexAccuracy:"de letras correctas",hexClean:"preguntas sin fallos",hexLevelAsk:"Tres rondas seguidas con un 90 % o más. ¿Pasar al nivel {n}?",hexGoUp:"Pasar al nivel {n}",hexStay:"Seguir en este nivel",hexBoard:"Letras de la palabra",newTest:"Nuevo test de 10 preguntas",wordLabel:"Palabra",chooseWord:"Elige la palabra correcta",wrongSelected:"Respuestas incorrectas",
     unlimited:"Ilimitado",settingsAction:"Ajustes",randomAction:"Palabra aleatoria",openDetails:"Abrir detalles",memorizedOpenDetails:"Memorizado — abrir detalles",rememberCue:"Memorizado",forgetCue:"Quitar de memorizados",archiveCue:"↓ Archivar",archiveToast:"Archivado",undo:"Deshacer",wordFallback:"Palabra",detailsLoadError:"No se pudieron cargar los detalles de la palabra.",alertClose:"Cerrar aviso",optionShow:"Mostrar opciones",close:"Cerrar",searchAction:"Buscar",testAction:"Probar palabras activas",recallAction:"Probar palabras memorizadas",limitPlaceholder:"Introduce un límite",statusFilter:"Filtro de estado",sortOrder:"Orden",swipeActions:"Acciones de deslizamiento",fontSmall:"Pequeño",fontNormal:"Normal",fontLarge:"Grande",fontXLarge:"Muy grande",showMore:"Mostrar más ({count})",groupToday:"Hoy",groupYesterday:"Ayer",groupEarlier:"Anteriores",
     addNewAction:"Añadir palabras nuevas",wordsAdded:"{n} palabras añadidas.",freeWordLimit:"El plan gratuito incluye {n} palabras de {band}. Puedes seguir con otro nivel o pasarte a Premium.",wordbaseNone:"Todavía no hay base de palabras para este par de idiomas.",wordbaseUnavailable:"No se puede acceder a la base de palabras ahora. Comprueba la conexión e inténtalo de nuevo.",notInWordbase:"«{word}» no está en la base de palabras.",inYourList:"Esta palabra ya está en tu lista.",levelUpTitle:"¡Felicidades!",levelUpAsk:"¡Felicidades! Has añadido todas las palabras de este nivel a tu lista. ¿Quieres pasar al siguiente nivel?",levelUpAll:"¡Felicidades! Has completado todos los niveles y has conseguido todas las palabras que tengo.",levelUpYes:"Sí, pasar",levelUpNo:"Ahora no",levelUpOk:"Vale",levelChanged:"Nivel cambiado a {level}.",soonTag:"Pronto",levelEmpty:"Las palabras de este nivel aún se están preparando. Puedes elegir otro nivel en Ajustes.",
     tags:"Etiquetas",tagAdd:"Añadir",tagRemove:"Quitar la etiqueta «{tag}»",tagShow:"Mostrar las palabras con la etiqueta «{tag}»",tagLimit:"Una palabra puede tener hasta {n} etiquetas.",tagSuggested:"Tus etiquetas",tagNoWords:"Ninguna palabra tiene la etiqueta «{tag}».",similarWords:"Palabras parecidas",
@@ -2804,7 +2807,7 @@ const I18N={
     recallNeed:"Ripassa richiede almeno 10 parole memorizzate attive.",
     clozeNeed:"Completa la frase richiede almeno 10 parole con una frase di esempio.",writeNeed:"Scrivi la parola richiede almeno 10 parole con una frase di esempio.",writeLabel:"Scrivi la parola mancante",writePlaceholder:"Scrivi la parola",sortTag:"Etichetta",sortGroup:"Gruppo",hsNoTag:"Senza etichetta",hsCount:"{n} selezionate",hsActions:"Azioni",hsExit:"Termina la selezione",hsArchive:"Invia all’archivio",hsTag:"Etichetta",hsMemorize:"Aggiungi ai memorizzati",hsForget:"Rimuovi dai memorizzati",hsTagTitle:"Etichetta le parole selezionate",hsDoneArchive:"{n} parole inviate all’archivio",hsDoneTag:"Etichetta «{tag}» aggiunta a {n} parole",hsDoneMemorize:"{n} parole aggiunte ai memorizzati",hsDoneForget:"{n} parole rimosse dai memorizzati",hsTagFull:"{n} parole hanno già il massimo di etichette e sono state saltate.",quizSound:"Leggi la frase ad alta voce",writeSpace:"Spazio",writeHint:"Suggerimento: mostra le lettere",writeErase:"Cancella l’ultima lettera",writeCheck:"Controlla",writeNext:"Parola successiva",writeAnswerIs:"Ortografia corretta:",archivedWord:"Questa parola è archiviata. Riattivala da Impostazioni → Mostra archivio.",
     dailyLimitReached:"Limite giornaliero raggiunto. Modificalo nelle Impostazioni.",dailyLimitPremium:"Un obiettivo giornaliero oltre 20 parole è incluso in Premium.",
-    levelA1:"Principiante",levelA2:"Elementare",levelB1:"Intermedio",levelB2:"Intermedio superiore",levelC1:"Avanzato",levelC2:"Padronanza",system:"Sistema",light:"Chiaro",dark:"Scuro",genderNeed:"Maschile–Femminile richiede almeno 10 nomi con un genere.",hexNeed:"Alveare richiede almeno 5 parole singole di massimo {n} lettere.",hexLevel:"Livello {n}",hexNewTest:"Nuovo test di 5 domande",hexAccuracy:"di lettere giuste",hexClean:"domande senza errori",hexLevelAsk:"Tre serie di fila con almeno il 90%. Passare al livello {n}?",hexGoUp:"Passa al livello {n}",hexStay:"Resta a questo livello",hexOtherWay:"Parola giusta, ma queste lettere servono a un’altra: prova un altro percorso",hexBoard:"Lettere della parola",newTest:"Nuovo test di 10 domande",wordLabel:"Parola",chooseWord:"Scegli la parola corretta",wrongSelected:"Risposte errate",
+    levelA1:"Principiante",levelA2:"Elementare",levelB1:"Intermedio",levelB2:"Intermedio superiore",levelC1:"Avanzato",levelC2:"Padronanza",system:"Sistema",light:"Chiaro",dark:"Scuro",genderNeed:"Maschile–Femminile richiede almeno 10 nomi con un genere.",hexNeed:"Alveare richiede almeno 5 parole singole di massimo {n} lettere.",hexLevel:"Livello {n}",hexNewTest:"Nuovo test di 5 domande",hexAccuracy:"di lettere giuste",hexClean:"domande senza errori",hexLevelAsk:"Tre serie di fila con almeno il 90%. Passare al livello {n}?",hexGoUp:"Passa al livello {n}",hexStay:"Resta a questo livello",hexBoard:"Lettere della parola",newTest:"Nuovo test di 10 domande",wordLabel:"Parola",chooseWord:"Scegli la parola corretta",wrongSelected:"Risposte errate",
     unlimited:"Illimitato",settingsAction:"Impostazioni",randomAction:"Parola casuale",openDetails:"Apri dettagli",memorizedOpenDetails:"Memorizzato — apri dettagli",rememberCue:"Memorizzato",forgetCue:"Rimuovi dai memorizzati",archiveCue:"↓ Archivia",archiveToast:"Archiviato",undo:"Annulla",wordFallback:"Parola",detailsLoadError:"Impossibile caricare i dettagli della parola.",alertClose:"Chiudi avviso",optionShow:"Mostra opzioni",close:"Chiudi",searchAction:"Cerca",testAction:"Testa parole attive",recallAction:"Testa parole memorizzate",limitPlaceholder:"Inserisci un limite",statusFilter:"Filtro di stato",sortOrder:"Ordinamento",swipeActions:"Azioni di scorrimento",fontSmall:"Piccolo",fontNormal:"Normale",fontLarge:"Grande",fontXLarge:"Molto grande",showMore:"Mostra altri ({count})",groupToday:"Oggi",groupYesterday:"Ieri",groupEarlier:"Precedenti",
     addNewAction:"Aggiungi parole nuove",wordsAdded:"{n} parole aggiunte.",freeWordLimit:"Il piano gratuito include {n} parole di {band}. Puoi continuare con un altro livello o passare a Premium.",wordbaseNone:"Non c’è ancora un database di parole per questa coppia di lingue.",wordbaseUnavailable:"Il database di parole non è raggiungibile ora. Controlla la connessione e riprova.",notInWordbase:"«{word}» non è nel database di parole.",inYourList:"Questa parola è già nella tua lista.",levelUpTitle:"Complimenti!",levelUpAsk:"Complimenti! Hai aggiunto alla tua lista tutte le parole di questo livello. Vuoi passare al livello successivo?",levelUpAll:"Complimenti! Hai completato tutti i livelli e hai preso tutte le parole che ho.",levelUpYes:"Sì, passa",levelUpNo:"Non ora",levelUpOk:"OK",levelChanged:"Livello impostato su {level}.",soonTag:"Presto",levelEmpty:"Le parole di questo livello sono ancora in preparazione. Puoi scegliere un altro livello nelle Impostazioni.",
     tags:"Etichette",tagAdd:"Aggiungi",tagRemove:"Rimuovi l’etichetta «{tag}»",tagShow:"Mostra le parole con l’etichetta «{tag}»",tagLimit:"Una parola può avere fino a {n} etichette.",tagSuggested:"Le tue etichette",tagNoWords:"Nessuna parola ha l’etichetta «{tag}».",similarWords:"Parole simili",
@@ -5522,6 +5525,7 @@ function renderGenderQuestion(area){
   area.innerHTML=`<div class="card quiz-card gender-card quiz-fill">
     <div class="quiz-head-v91"><div class="quiz-count-v91">${t("wordLabel")} ${quizSession.index+1}/10</div></div>
     <div class="gender-stage"><span class="gender-word"${langAttr()}>${esc(q.word)}</span></div>
+    <div class="gender-meaning">${esc(q.meaning)}</div>
     ${renderQuizWrongBadges()}
   </div><div class="gender-row">${button("m",names[0])}${renderQuizSound()}${button("f",names[1])}</div>`;
 }
@@ -5577,75 +5581,75 @@ function getHexPool(level=readHexState().level){
 }
 // Two hexagons touch when their centres are one width apart (x in hexagon widths, rows .866 apart and shifted by half).
 const hexTouch=(a,b)=>a!==b&&Math.hypot(a.x-b.x,a.y-b.y)<1.1;
-// A random walk that visits every cell of a comb once, the comb having an irregular, rounded outline: it starts as a snake, row by row; then "backbite" moves shake the walk, and
-// the walk creeps (a cell is added at its head, one is dropped at its tail) within a rounded area a little larger than the comb, which gives the comb its shape.
-function hexTrail(total){
-  const columns=total<=30?5:total<=42?6:7;
-  let path=[];
-  for(let row=0;path.length<total;row++){
-    const line=Array.from({length:columns},(_,column)=>[column-Math.floor(row/2),row]);
-    if(row%2)line.reverse();
-    path.push(...line.slice(0,total-path.length));
+// The comb is a filled, rounded cluster with an irregular edge: the cells nearest to a centre, each distance shaken a little. No empty place is left inside it.
+const HEX_STEPS=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]];
+const hexPlace=([q,r])=>({x:q+r/2,y:r*.866});
+function hexHasHole(cells){
+  const filled=new Set(cells.map(String)),qs=cells.map(c=>c[0]),rs=cells.map(c=>c[1]);
+  const low=[Math.min(...qs)-1,Math.min(...rs)-1],high=[Math.max(...qs)+1,Math.max(...rs)+1];
+  const seen=new Set([String(low)]),queue=[low];
+  for(let i=0;i<queue.length;i++)for(const [dq,dr] of HEX_STEPS){
+    const next=[queue[i][0]+dq,queue[i][1]+dr],key=String(next);
+    if(next[0]<low[0]||next[0]>high[0]||next[1]<low[1]||next[1]>high[1]||seen.has(key)||filled.has(key))continue;
+    seen.add(key);queue.push(next);
   }
-  const steps=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]],at=([q,r])=>({x:q+r/2,y:r*.866});
-  const key=([q,r])=>q+","+r,middle=path.map(at).reduce((s,p)=>({x:s.x+p.x/total,y:s.y+p.y/total}),{x:0,y:0});
-  const wide=Math.max(2,Math.sqrt(total*.25))+.3,tall=wide*1.5;
-  const reach=cell=>{const p=at(cell);return ((p.x-middle.x)/wide)**2+((p.y-middle.y)/tall)**2;};
-  const used=new Set(path.map(key));
-  for(let move=0;move<total*400;move++){
-    if(Math.random()<.5)path.reverse();
-    const [q,r]=path[0],[dq,dr]=steps[Math.floor(Math.random()*6)],next=[q+dq,r+dr];
-    if(used.has(key(next))){                                                       // backbite: the same cells, another walk
-      const hit=path.findIndex(cell=>cell[0]===next[0]&&cell[1]===next[1]);
-      if(hit>1)path=[...path.slice(0,hit).reverse(),...path.slice(hit)];
-    }else{                                                                         // creep: another outline
-      const tail=path[path.length-1];
-      if(reach(next)>1&&reach(next)>=reach(tail))continue;
-      used.delete(key(path.pop()));used.add(key(next));path.unshift(next);
-    }
-  }
-  return path.map(at);
+  return seen.size+filled.size<(high[0]-low[0]+1)*(high[1]-low[1]+1);
 }
-// Can the words still to be found each be spelled in cells of their own? A word found along other cells than its own must not strand the others.
-function hexSolvable(cells,free,words){
-  let budget=60000;
-  const left=words.slice().sort((a,b)=>b.length-a.length),used=new Set();
-  const place=n=>{
-    if(n===left.length)return true;
-    const word=left[n];
-    const step=(cell,at)=>{
-      if(--budget<0)return true;
-      used.add(cell);
-      if(at===word.length-1?place(n+1):free.some(next=>!used.has(next)&&cells[next].letter===word[at+1]&&hexTouch(cells[cell],cells[next])&&step(next,at+1)))return true;
-      used.delete(cell);return false;
-    };
-    return free.some(cell=>!used.has(cell)&&cells[cell].letter===word[0]&&step(cell,0));
+// A walk that visits every cell of the shape once (the neighbour with the fewest ways on is taken first), or null when it is not found quickly.
+function hexWalk(near){
+  const total=near.length,used=new Set(),path=[];
+  let budget=total*30;
+  const ways=i=>near[i].reduce((sum,next)=>sum+(used.has(next)?0:1),0);
+  const step=i=>{
+    used.add(i);path.push(i);
+    if(path.length===total)return true;
+    for(const next of shuffle(near[i].filter(n=>!used.has(n))).sort((a,b)=>ways(a)-ways(b))){
+      if(--budget<0)break;
+      if(step(next))return true;
+    }
+    used.delete(i);path.pop();return false;
   };
-  return place(0);
+  const starts=shuffle(near.map((_,i)=>i)).sort((a,b)=>near[a].length-near[b].length).slice(0,6);
+  return starts.some(start=>{budget=total*30;return step(start);})?path:null;
 }
-// When letters are gone, the groups that are left move towards one another. A group moves as a whole, so every word that could be spelled still can.
-function compactHexCells(cells){
-  const left=cells.filter(c=>!c.gone);
-  if(!left.length)return;
-  const steps=[[1,0],[-1,0],[.5,.866],[-.5,.866],[.5,-.866],[-.5,-.866]];
-  const middle=left.reduce((s,c)=>({x:s.x+c.x/left.length,y:s.y+c.y/left.length}),{x:0,y:0});
-  const far=(x,y)=>(x-middle.x)**2+(y-middle.y)**2;
-  for(let pass=0,moved=true;moved&&pass<80;pass++){
-    moved=false;
-    const seen=new Set();
-    for(const start of left){
-      if(seen.has(start))continue;
-      const group=[start];seen.add(start);
-      for(let i=0;i<group.length;i++)for(const other of left)if(!seen.has(other)&&hexTouch(group[i],other)){seen.add(other);group.push(other);}
-      const now=group.reduce((s,c)=>s+far(c.x,c.y),0),own=new Set(group);
-      let best=null,least=now-.01;
-      for(const [dx,dy] of steps){
-        const then=group.reduce((s,c)=>s+far(c.x+dx,c.y+dy),0);
-        if(then<least&&group.every(c=>left.every(o=>own.has(o)||Math.hypot(c.x+dx-o.x,c.y+dy-o.y)>.9))){best=[dx,dy];least=then;}
-      }
-      if(best){group.forEach(c=>{c.x+=best[0];c.y+=best[1];});moved=true;}
+function hexTrail(total){
+  const wide=Math.max(1.6,Math.sqrt(total*.23)),tall=wide*1.45,all=[];
+  for(let r=-14;r<=14;r++)for(let q=-20;q<=20;q++)all.push([q,r]);
+  let cells=null,path=null;
+  for(let attempt=0;!path&&attempt<200;attempt++){
+    const noise=attempt<150?.45:0,scored=all.map(cell=>{const p=hexPlace(cell);return {cell,score:(p.x/wide)**2+(p.y/tall)**2+Math.random()*noise};});
+    cells=scored.sort((a,b)=>a.score-b.score).slice(0,total).map(item=>item.cell);
+    if(hexHasHole(cells))continue;
+    const places=cells.map(hexPlace),near=places.map(a=>places.map((b,i)=>hexTouch(a,b)?i:-1).filter(i=>i>=0));
+    path=hexWalk(near);
+    if(!path)continue;
+    // "backbite" moves: the same cells, a less orderly walk
+    for(let move=0;move<total*60;move++){
+      if(Math.random()<.5)path.reverse();
+      const options=near[path[0]].filter(i=>i!==path[1]);
+      if(!options.length)continue;
+      const at=path.indexOf(options[Math.floor(Math.random()*options.length)]);
+      path.splice(0,at,...path.slice(0,at).reverse());
     }
   }
+  if(path)return path.map(i=>hexPlace(cells[i]));
+  return Array.from({length:total},(_,i)=>{const row=Math.floor(i/5),column=row%2?4-i%5:i%5;return {x:column+(row%2)*.5,y:row*.866};});
+}
+// The letters that are left are laid out again as a filled comb of their own, every remaining word along touching cells: no empty places, and they can grow.
+function relayoutHexCells(q){
+  const free=q.cells.filter(c=>!c.gone);
+  if(!free.length)return;
+  const trail=hexTrail(free.length),moves=[];
+  let k=0;
+  for(const item of shuffle(q.words.filter(w=>!w.found))){
+    for(const letter of Math.random()<.5?[...item.letters].reverse():item.letters){
+      const place=trail[k++],far=c=>Math.hypot(c.x-place.x,c.y-place.y);
+      let best=-1;
+      free.forEach((c,i)=>{if(c.letter===letter&&(best<0||far(c)<far(free[best])))best=i;});
+      if(best>=0)moves.push([free.splice(best,1)[0],place]);
+    }
+  }
+  for(const [cell,place] of moves){cell.x=place.x;cell.y=place.y;}
 }
 // The part of the comb the board shows: the letters that are left, as large as the board allows.
 function hexView(cells){
@@ -5658,7 +5662,8 @@ function spreadHexBoard(q){
   const board=quizHost().querySelector(".hex-board");
   if(!board)return;
   const from=q.cells.map(c=>({x:c.x,y:c.y})),view=board.getAttribute("viewBox").split(" ").map(Number);
-  compactHexCells(q.cells);
+  q.path=[];paintHexPath(q);
+  relayoutHexCells(q);
   const to=q.cells.map(c=>({x:c.x,y:c.y})),next=hexView(q.cells),still=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const run=q.spread=(q.spread||0)+1,began=performance.now();
   const frame=now=>{
@@ -5715,8 +5720,7 @@ const hexElement=i=>quizHost().querySelector(`.hex-cell[data-hex="${i}"]`);
 function paintHexPath(q){
   quizHost().querySelectorAll(".hex-cell").forEach(g=>g.classList.toggle("sel",q.path.includes(Number(g.dataset.hex))));
   const typed=quizHost().querySelector(".hex-typed");
-  if(typed&&q.path.length)typed.classList.remove("note");
-  if(typed&&!typed.classList.contains("note"))typed.textContent=q.path.map(i=>q.cells[i].letter).join("");
+  if(typed)typed.textContent=q.path.map(i=>q.cells[i].letter).join("");
 }
 // The path grows to a touching letter; going back over the one before takes the last letter off.
 function extendHexPath(index){
@@ -5738,12 +5742,6 @@ function submitHexPath(){
   if(!word){
     session.taps+=path.length;q.mistakes++;
     window.announce?.(t("wrong"));flash();return;
-  }
-  const free=q.cells.map((c,i)=>i).filter(i=>!q.cells[i].gone&&!path.includes(i));
-  if(!hexSolvable(q.cells,free,q.words.filter(w=>!w.found&&w!==word).map(w=>w.letters))){
-    flash();
-    const note=quizHost().querySelector(".hex-typed");if(note){note.classList.add("note");note.textContent=t("hexOtherWay");}
-    window.announce?.(t("hexOtherWay"));return;                                  // the right word along cells another one needs: not counted
   }
   session.taps+=path.length;session.hits+=path.length;
   word.found=true;path.forEach(i=>{q.cells[i].gone=true;});
