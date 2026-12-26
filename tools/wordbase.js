@@ -21,7 +21,7 @@ const KEYS=new Set(['w','t','m','s','a','e','x']);
 const TYPE_LABEL='(?:isim(?: \\((?:eril|dişil|nötr|eril\\/dişil)\\))?|fiil|sıfat|zarf|edat|bağlaç|zamir|belirleyici|ünlem|sayı|kalıp)';
 const TYPE_PATTERN=new RegExp(`^${TYPE_LABEL}(?:/${TYPE_LABEL})*$`);
 // The same list for a French-speaking learner (native fr).
-const TYPE_LABEL_FR='(?:nom(?: \\((?:masculin|féminin|masculin\\/féminin)\\))?|verbe|adjectif|adverbe|préposition|postposition|conjonction|pronom|déterminant|interjection|numéral|locution)';
+const TYPE_LABEL_FR='(?:nom(?: \\((?:masculin|féminin|neutre|masculin\\/féminin)\\))?|verbe|adjectif|adverbe|préposition|postposition|conjonction|pronom|déterminant|interjection|numéral|locution)';
 const TYPE_PATTERN_FR=new RegExp(`^${TYPE_LABEL_FR}(?:/${TYPE_LABEL_FR})*$`);
 // A respelling is written with the letters of the learner's own language and ordinary punctuation: no IPA, no q, w, x.
 const RESPELLING=/^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;

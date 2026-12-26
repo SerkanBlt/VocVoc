@@ -159,6 +159,11 @@ describe('The compact form and its content rules',()=>{
     assert.equal(respell('I go to the park.'),'aï gô te ze park.');
     assert.equal(respell('The apple is green.'),'zi apel iz grine.');
   });
+  it('turns a German pronunciation in Turkish letters into one for a French reader: no nasal vowel, the final schwa is heard',()=>{
+    const {convert}=require('../tools/respell/tr-to-fr.js');
+    assert.equal(convert('gutın abınt, bite!'),'gou-teunne a-beunnt, bi-teu!');
+    assert.equal(convert('ih bin in vin.'),'ikh binne inne vinne.');
+  });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
     assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');

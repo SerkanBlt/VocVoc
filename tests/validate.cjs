@@ -179,7 +179,7 @@ describe('No AI and no API key (static guards)',()=>{
     assert(/const PACK_CACHE='vocvoc-packs-v1'/.test(wordbaseJs)&&!/vocvoc-packs/.test(sw),'the pack files live in their own cache that the worker never touches');
   });
   it('a language can be picked only when it makes a pair with words (swapping with the other box when needed); the others are visible and disabled',()=>{
-    assert(html.includes('const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr"]);'));
+    assert(html.includes('const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr"]);'));
     assert(html.includes('const patch=languageChangePatch(field,value);\n  if(current===value||!patch){syncUiDropdown(dropdownId,current);return;}'),'a language that makes no open pair cannot be chosen even by calling the function');
     assert(html.includes('VocVocData.changeLanguage(change.patch)'),'the swap is committed in one change');
     // the markup is the state for French learned with Turkish as the original language: native Turkish or (swapping) French, learned French, English or (swapping) Turkish

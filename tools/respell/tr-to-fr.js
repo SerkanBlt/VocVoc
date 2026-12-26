@@ -1,0 +1,35 @@
+/* A German pronunciation written in Turkish letters (the respelling of a de-tr source) -> the same pronunciation for a French reader, syllable by
+   syllable: "gut" -> "gout". One token for one word, punctuation kept. An n or m after a vowel is kept from being read nasal ("dan" -> "danne"),
+   and a final schwa is written "eu", because a French final e is silent. */
+'use strict';
+const {syllables}=require('./tr-to-en.js');
+const SOUND={a:'a',e:'è',i:'i',ı:'eu',o:'o',ö:'eu',u:'ou',ü:'u',â:'a',î:'i',û:'ou',A:'aï',O:'aou',Y:'oï',b:'b',c:'dj',ç:'tch',d:'d',f:'f',g:'g',ğ:'',h:'h',j:'j',k:'k',l:'l',m:'m',n:'n',p:'p',r:'r',s:'s',ş:'ch',t:'t',v:'v',w:'w',y:'y',z:'z'};
+const VOWEL=/[aeiıoöuüâîûAOY]/;
+
+function word(raw){
+  const marked=raw.toLowerCase().replace(/ay/g,'A').replace(/au/g,'O').replace(/oy/g,'Y');
+  const parts=syllables(marked);
+  return parts.map((part,p)=>{
+    const lastPart=p===parts.length-1;
+    let out='';
+    [...part].forEach((letter,i)=>{
+      const before=part[i-1]||(parts[p-1]||'').slice(-1),after=part[i+1]||(parts[p+1]||'')[0]||'';
+      let sound=SOUND[letter]??letter;
+      if(letter==='e'&&lastPart&&i===part.length-1&&parts.length>1)sound='eu';
+      else if(letter==='e'&&lastPart&&i===part.length-1)sound='é';
+      if(letter==='h'&&i>0&&VOWEL.test(part[i-1])&&!VOWEL.test(part[i+1]||''))sound='kh';          // the ich/ach sound
+      if(letter==='g'&&/^[eiü]/.test(after))sound='gu';                                               // a French g is soft before e and i
+      if(letter==='s'&&VOWEL.test(before)&&VOWEL.test(after))sound='ss';                              // a French s between vowels is z
+      out+=sound;
+      // vowel + n/m not followed by a vowel would be read as a nasal vowel
+      if((letter==='n'||letter==='m')&&VOWEL.test(part[i-1]||'')&&!VOWEL.test(after)&&after!==letter){
+        const end=lastPart&&i===part.length-1;
+        if(letter==='n')out+=end?'ne':'n';
+        else if(/[bp]/.test(after))out+='m';
+      }
+    });
+    return out;
+  }).join('-');
+}
+const convert=text=>String(text).replace(/\p{L}+/gu,word);
+module.exports={convert,word};

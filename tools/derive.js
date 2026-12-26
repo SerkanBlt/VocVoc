@@ -14,9 +14,14 @@ const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminin
   // the labels of a source written for French speakers (tr-fr)
   nom:'noun',verbe:'verb',adjectif:'adjective',adverbe:'adverb',préposition:'preposition',postposition:'postposition',conjonction:'conjunction',pronom:'pronoun',déterminant:'determiner',interjection:'interjection',numéral:'numeral',locution:'phrase'},
   // the Turkish labels of a source, for a French speaker
-  fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution'}};
+  fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (nötr)':'nom (neutre)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution'}};
 // only a source written with Turkish respellings can give an English respelling
-const RESPELL={en:convert,fr:(text,options)=>{if(!options.english)throw new Error('a French respelling is made only from an English source');return enFr(text);}};
+const RESPELL={en:convert,fr:(text,options)=>{
+  if(options.english)return enFr(text);
+  if(options.german)return trFr(text);
+  throw new Error('no French respelling for this source yet');
+}};
+const {convert:trFr}=require('./respell/tr-to-fr.js');
 const {respell:enFr}=require('./respell/en-fr.js');
 
 const srcDir=pair=>path.join(root,'wordbase',pair,'src');
