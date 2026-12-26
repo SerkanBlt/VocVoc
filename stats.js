@@ -4,8 +4,8 @@
    Days are local calendar days as "YYYY-MM-DD" strings; every date calculation works on those strings, so it does not depend on a time zone. */
 (function(root){
   const MAX_QUIZZES=300,MAX_WRONG=10,MAX_WORD=60,MAX_DAY_WORDS=200,MAX_FLIPS=1000000;
-  // The kinds of finished test, in the order they are listed everywhere (Test, Recall, Fill in the blank, Matching, Write the word).
-  const MODES=Object.freeze(['active','recall','cloze','match','write']);
+  // The kinds of finished test, in the order they are listed everywhere (Test, Recall, Fill in the blank, Matching, Write the word, Masculine or feminine, Honeycomb).
+  const MODES=Object.freeze(['active','recall','cloze','match','write','gender','hex']);
   const LEVELS=['A1','A2','B1','B2','C1','C2'];
   const KINDS=['memorized','collected','tests','perfect','recall','streak','goal','points','recallTests','matchTests','flips','level'];
   // id, what it counts, how many are needed, and the family. Badges of one family count the same thing towards a growing goal (1, 10, 50 … words) and share one card:

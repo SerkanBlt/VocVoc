@@ -58,7 +58,7 @@
       nav:'Ana gezinme',today:'Bugün',words:'Kelimeler',study:'Çalış',ai:'Yapay Zeka',stats:'İstatistik',profile:'Profil',back:'Geri',menu:'Menü',menuClose:'Menüyü kapat',addedWords:'Eklenen kelimeler',addedTapClose:'Kapatmak için dokun',orbNewWord:'Yeni Kelimeler',orbMemorized:'Ezberimde',photoAdd:'Fotoğraf ekle',photoChange:'Fotoğrafı değiştir',photoRemove:'Fotoğrafı kaldır',photoView:'Profil fotoğrafını büyüt',photoRemoveTitle:'Fotoğraf kaldırılsın mı?',photoRemoveText:'Profil fotoğrafın bu cihazdan silinir. İstersen sonra yeniden ekleyebilirsin.',photoRemoveYes:'Kaldır',photoTitle:'Profil fotoğrafı',photoHelp:'Sürükleyerek yerleştir, iki parmakla veya kaydırıcıyla yakınlaştır. Dairenin içinde kalan kısım kullanılır.',photoZoom:'Yakınlaştır',photoStage:'Fotoğraf alanı: oklarla kaydır, + ve - ile yakınlaştır',photoSave:'Kaydet',photoCancel:'Vazgeç',photoBad:'Bu dosya bir resim olarak açılamadı. En fazla 15 MB bir resim seç.',photoSaveFailed:'Fotoğraf kaydedilemedi: bu cihazda yeterli yer yok.',dayWordsLabel:'{day}, {kind}: {n} kelime. Kelimeleri göster',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} kelime',dayWordsMore:'ve {n} kelime daha',
       authTitle:'VocVoc',authSub:'Kelimelerini cihazında öğren ve tekrar et.',authName:'Görünen ad',authEmail:'E-posta',authContinue:'Devam et',authNameError:'Görünen adını yaz.',authEmailError:'Geçerli bir e-posta adresi yaz.',
       authNote:'Bilgilerin şimdilik yalnızca bu cihazda saklanır.',
-      studyTitle:'Çalış',studyMatch:'Eşleştirme',studyMatchSub:'{n} aktif kelimeyle 10 tur, her turda 4 eşleme',quizNeedMatch:'Eşleştirme için en az 10 aktif kelime gerekir. Şu an {n} var.',modeMatch:'Eşleştirme',studyTest:'Test',studyTestSub:'{n} aktif kelimeden 10 soru',studyRecall:'Hatırla',studyRecallSub:'{n} ezberlediğin kelimeyi sına',studyFlip:'Flip',studyFlipSub:'Kartları çevirerek tekrar et',studyCloze:'Boşluk Doldurma',studyClozeSub:'{n} kelimenin cümlesinden 10 soru',flipAuto:'Kart değişince kelimeyi otomatik oku',flipPlay:'Otomatik ilerle',flipSentences:"Örnek cümleleri de oku",flipPlayStop:'Otomatik ilerlemeyi durdur',flipAutoLocked:'Otomatik okuma (Premium)',flipMore:'Kelime panelini aç',
+      studyTitle:'Çalış',studyGender:"Eril-Dişil",studyGenderSub:"{n} aktif ismin cinsiyetinden 10 soru",quizNeedGender:"Eril-Dişil için cinsiyeti belli en az 10 aktif isim gerekir. Şu an {n} var.",studyHex:"Petek",studyHexSub:"Harfleri sırayla bularak 5 kelime, {n} kelime uygun",quizNeedHex:"Petek için seviyene uygun en az 5 kelime gerekir. Şu an {n} var.",modeGender:"Eril-Dişil",modeHex:"Petek",studyMatch:'Eşleştirme',studyMatchSub:'{n} aktif kelimeyle 10 tur, her turda 4 eşleme',quizNeedMatch:'Eşleştirme için en az 10 aktif kelime gerekir. Şu an {n} var.',modeMatch:'Eşleştirme',studyTest:'Test',studyTestSub:'{n} aktif kelimeden 10 soru',studyRecall:'Hatırla',studyRecallSub:'{n} ezberlediğin kelimeyi sına',studyFlip:'Flip',studyFlipSub:'Kartları çevirerek tekrar et',studyCloze:'Boşluk Doldurma',studyClozeSub:'{n} kelimenin cümlesinden 10 soru',flipAuto:'Kart değişince kelimeyi otomatik oku',flipPlay:'Otomatik ilerle',flipSentences:"Örnek cümleleri de oku",flipPlayStop:'Otomatik ilerlemeyi durdur',flipAutoLocked:'Otomatik okuma (Premium)',flipMore:'Kelime panelini aç',
       statsTitle:'İstatistikler',badgesTitle:'Rozetler',
       lockedTitle:'Premium özelliği',lockedStats:'Günlük etkinlik, test başarısı, öğrenme eğrisi ve seri gibi istatistikler Premium ile açılır.',goPremium:"Premium'a geç",
       profileTitle:'Profil',planFree:'Ücretsiz',planPremium:'Premium (simülasyon)',
@@ -93,7 +93,7 @@
       nav:'Main navigation',today:'Today',words:'Words',study:'Study',ai:'AI',stats:'Stats',profile:'Profile',back:'Back',menu:'Menu',menuClose:'Close menu',addedWords:'Added words',addedTapClose:'Tap to close',orbNewWord:'New Words',orbMemorized:'Memorized',photoAdd:'Add a photo',photoChange:'Change photo',photoRemove:'Remove photo',photoView:'Enlarge the profile photo',photoRemoveTitle:'Remove the photo?',photoRemoveText:'Your profile photo is deleted from this device. You can add it again later.',photoRemoveYes:'Remove',photoTitle:'Profile photo',photoHelp:'Drag to place it, pinch or use the slider to zoom. The part inside the circle is used.',photoZoom:'Zoom',photoStage:'Photo area: arrow keys move it, + and - zoom',photoSave:'Save',photoCancel:'Cancel',photoBad:'This file could not be opened as a picture. Choose a picture of up to 15 MB.',photoSaveFailed:'The photo could not be saved: there is not enough room on this device.',dayWordsLabel:'{day}, {kind}: {n} words. Show the words',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} words',dayWordsMore:'and {n} more',
       authTitle:'VocVoc',authSub:'Learn and review your words on your device.',authName:'Display name',authEmail:'Email',authContinue:'Continue',authNameError:'Enter your display name.',authEmailError:'Enter a valid email address.',
       authNote:'Your details are stored only on this device for now.',
-      studyTitle:'Study',studyMatch:'Matching',studyMatchSub:'10 rounds of 4 pairs from {n} active words',quizNeedMatch:'Matching needs at least 10 active words. You have {n}.',modeMatch:'Matching',studyTest:'Test',studyTestSub:'10 questions from {n} active words',studyRecall:'Recall',studyRecallSub:'Quiz yourself on {n} memorized words',studyFlip:'Flip',studyFlipSub:'Review by flipping cards',studyCloze:'Fill in the blank',studyClozeSub:'10 questions from the sentences of {n} words',flipAuto:'Read the word by itself when the card changes',flipPlay:'Auto-advance',flipSentences:"Read the example sentences too",flipPlayStop:'Stop auto-advance',flipAutoLocked:'Automatic reading (Premium)',flipMore:'Open the word panel',
+      studyTitle:'Study',studyGender:"Masculine–Feminine",studyGenderSub:"10 questions on the gender of {n} active nouns",quizNeedGender:"Masculine–Feminine needs at least 10 active nouns with a gender. You have {n}.",studyHex:"Honeycomb",studyHexSub:"Spell 5 words letter by letter, {n} words fit",quizNeedHex:"Honeycomb needs at least 5 words that fit your level. You have {n}.",modeGender:"Masculine–Feminine",modeHex:"Honeycomb",studyMatch:'Matching',studyMatchSub:'10 rounds of 4 pairs from {n} active words',quizNeedMatch:'Matching needs at least 10 active words. You have {n}.',modeMatch:'Matching',studyTest:'Test',studyTestSub:'10 questions from {n} active words',studyRecall:'Recall',studyRecallSub:'Quiz yourself on {n} memorized words',studyFlip:'Flip',studyFlipSub:'Review by flipping cards',studyCloze:'Fill in the blank',studyClozeSub:'10 questions from the sentences of {n} words',flipAuto:'Read the word by itself when the card changes',flipPlay:'Auto-advance',flipSentences:"Read the example sentences too",flipPlayStop:'Stop auto-advance',flipAutoLocked:'Automatic reading (Premium)',flipMore:'Open the word panel',
       statsTitle:'Statistics',badgesTitle:'Badges',
       lockedTitle:'Premium feature',lockedStats:'Statistics such as daily activity, test accuracy, the learning curve and streaks come with Premium.',goPremium:'Go Premium',
       profileTitle:'Profile',planFree:'Free',planPremium:'Premium (simulation)',
@@ -128,7 +128,7 @@
       nav:'Navigation principale',today:'Aujourd’hui',words:'Mots',study:'Étudier',ai:'IA',stats:'Statistiques',profile:'Profil',back:'Retour',menu:'Menu',menuClose:'Fermer le menu',addedWords:'Mots ajoutés',addedTapClose:'Touchez pour fermer',orbNewWord:'Nouveaux mots',orbMemorized:'Mémorisé',photoAdd:'Ajouter une photo',photoChange:'Changer la photo',photoRemove:'Supprimer la photo',photoView:'Agrandir la photo de profil',photoRemoveTitle:'Supprimer la photo ?',photoRemoveText:'Votre photo de profil est effacée de cet appareil. Vous pourrez la rajouter plus tard.',photoRemoveYes:'Supprimer',photoTitle:'Photo de profil',photoHelp:'Faites glisser pour la placer, pincez ou utilisez le curseur pour zoomer. La partie à l’intérieur du cercle est utilisée.',photoZoom:'Zoom',photoStage:'Zone de la photo : les flèches la déplacent, + et - zooment',photoSave:'Enregistrer',photoCancel:'Annuler',photoBad:'Ce fichier n’a pas pu être ouvert comme image. Choisissez une image de 15 Mo maximum.',photoSaveFailed:'La photo n’a pas pu être enregistrée : il n’y a pas assez de place sur cet appareil.',dayWordsLabel:'{day}, {kind} : {n} mots. Afficher les mots',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} mots',dayWordsMore:'et {n} de plus',
       authTitle:'VocVoc',authSub:'Apprenez et révisez vos mots sur votre appareil.',authName:'Nom affiché',authEmail:'E-mail',authContinue:'Continuer',authNameError:'Saisissez votre nom affiché.',authEmailError:'Saisissez une adresse e-mail valide.',
       authNote:'Vos informations ne sont pour l’instant conservées que sur cet appareil.',
-      studyTitle:'Étudier',studyMatch:'Association',studyMatchSub:'10 manches de 4 paires avec {n} mots actifs',quizNeedMatch:'L’association demande au moins 10 mots actifs. Vous en avez {n}.',modeMatch:'Association',studyTest:'Test',studyTestSub:'10 questions parmi {n} mots actifs',studyRecall:'Réviser',studyRecallSub:'Testez-vous sur {n} mots mémorisés',studyFlip:'Flip',studyFlipSub:'Révisez en retournant des cartes',studyCloze:'Texte à trous',studyClozeSub:'10 questions tirées des phrases de {n} mots',flipAuto:'Lire le mot automatiquement quand la carte change',flipPlay:'Avancer automatiquement',flipSentences:"Lire aussi les phrases d’exemple",flipPlayStop:'Arrêter l’avance automatique',flipAutoLocked:'Lecture automatique (Premium)',flipMore:'Ouvrir la fiche du mot',
+      studyTitle:'Étudier',studyGender:"Masculin–Féminin",studyGenderSub:"10 questions sur le genre de {n} noms actifs",quizNeedGender:"Masculin–Féminin demande au moins 10 noms actifs avec un genre. Vous en avez {n}.",studyHex:"Ruche",studyHexSub:"Épelez 5 mots lettre par lettre, {n} mots conviennent",quizNeedHex:"La Ruche demande au moins 5 mots de votre niveau. Vous en avez {n}.",modeGender:"Masculin–Féminin",modeHex:"Ruche",studyMatch:'Association',studyMatchSub:'10 manches de 4 paires avec {n} mots actifs',quizNeedMatch:'L’association demande au moins 10 mots actifs. Vous en avez {n}.',modeMatch:'Association',studyTest:'Test',studyTestSub:'10 questions parmi {n} mots actifs',studyRecall:'Réviser',studyRecallSub:'Testez-vous sur {n} mots mémorisés',studyFlip:'Flip',studyFlipSub:'Révisez en retournant des cartes',studyCloze:'Texte à trous',studyClozeSub:'10 questions tirées des phrases de {n} mots',flipAuto:'Lire le mot automatiquement quand la carte change',flipPlay:'Avancer automatiquement',flipSentences:"Lire aussi les phrases d’exemple",flipPlayStop:'Arrêter l’avance automatique',flipAutoLocked:'Lecture automatique (Premium)',flipMore:'Ouvrir la fiche du mot',
       statsTitle:'Statistiques',badgesTitle:'Badges',
       lockedTitle:'Fonction Premium',lockedStats:'Les statistiques comme l’activité quotidienne, la réussite aux tests, la courbe d’apprentissage et les séries sont réservées à Premium.',goPremium:'Passer à Premium',
       profileTitle:'Profil',planFree:'Gratuit',planPremium:'Premium (simulation)',
@@ -163,7 +163,7 @@
       nav:'Hauptnavigation',today:'Heute',words:'Wörter',study:'Lernen',ai:'KI',stats:'Statistik',profile:'Profil',back:'Zurück',menu:'Menü',menuClose:'Menü schließen',addedWords:'Hinzugefügte Wörter',addedTapClose:'Zum Schließen tippen',orbNewWord:'Neue Wörter',orbMemorized:'Gelernt',photoAdd:'Foto hinzufügen',photoChange:'Foto ändern',photoRemove:'Foto entfernen',photoView:'Profilfoto vergrößern',photoRemoveTitle:'Foto entfernen?',photoRemoveText:'Ihr Profilfoto wird von diesem Gerät gelöscht. Sie können es später wieder hinzufügen.',photoRemoveYes:'Entfernen',photoTitle:'Profilfoto',photoHelp:'Zum Platzieren ziehen, zum Zoomen zwei Finger oder den Regler verwenden. Der Teil im Kreis wird verwendet.',photoZoom:'Zoom',photoStage:'Fotobereich: Pfeiltasten verschieben, + und - zoomen',photoSave:'Speichern',photoCancel:'Abbrechen',photoBad:'Diese Datei konnte nicht als Bild geöffnet werden. Wählen Sie ein Bild bis 15 MB.',photoSaveFailed:'Das Foto konnte nicht gespeichert werden: Auf diesem Gerät ist nicht genug Platz.',dayWordsLabel:'{day}, {kind}: {n} Wörter. Wörter anzeigen',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} Wörter',dayWordsMore:'und {n} weitere',
       authTitle:'VocVoc',authSub:'Lernen und wiederholen Sie Ihre Wörter auf Ihrem Gerät.',authName:'Anzeigename',authEmail:'E-Mail',authContinue:'Weiter',authNameError:'Geben Sie Ihren Anzeigenamen ein.',authEmailError:'Geben Sie eine gültige E-Mail-Adresse ein.',
       authNote:'Ihre Angaben werden vorerst nur auf diesem Gerät gespeichert.',
-      studyTitle:'Lernen',studyMatch:'Zuordnen',studyMatchSub:'10 Runden mit je 4 Paaren aus {n} aktiven Wörtern',quizNeedMatch:'Zuordnen braucht mindestens 10 aktive Wörter. Sie haben {n}.',modeMatch:'Zuordnen',studyTest:'Test',studyTestSub:'10 Fragen aus {n} aktiven Wörtern',studyRecall:'Wiederholen',studyRecallSub:'Testen Sie sich an {n} gelernten Wörtern',studyFlip:'Flip',studyFlipSub:'Mit umgedrehten Karten wiederholen',studyCloze:'Lückentext',studyClozeSub:'10 Fragen aus den Sätzen von {n} Wörtern',flipAuto:'Wort beim Kartenwechsel automatisch vorlesen',flipPlay:'Automatisch weiter',flipSentences:"Auch die Beispielsätze vorlesen",flipPlayStop:'Automatisches Weiter beenden',flipAutoLocked:'Automatisches Vorlesen (Premium)',flipMore:'Wortfenster öffnen',
+      studyTitle:'Lernen',studyGender:"Maskulin–Feminin",studyGenderSub:"10 Fragen zum Geschlecht von {n} aktiven Nomen",quizNeedGender:"Maskulin–Feminin braucht mindestens 10 aktive Nomen mit Geschlecht. Sie haben {n}.",studyHex:"Wabe",studyHexSub:"5 Wörter Buchstabe für Buchstabe, {n} Wörter passen",quizNeedHex:"Die Wabe braucht mindestens 5 Wörter Ihrer Stufe. Sie haben {n}.",modeGender:"Maskulin–Feminin",modeHex:"Wabe",studyMatch:'Zuordnen',studyMatchSub:'10 Runden mit je 4 Paaren aus {n} aktiven Wörtern',quizNeedMatch:'Zuordnen braucht mindestens 10 aktive Wörter. Sie haben {n}.',modeMatch:'Zuordnen',studyTest:'Test',studyTestSub:'10 Fragen aus {n} aktiven Wörtern',studyRecall:'Wiederholen',studyRecallSub:'Testen Sie sich an {n} gelernten Wörtern',studyFlip:'Flip',studyFlipSub:'Mit umgedrehten Karten wiederholen',studyCloze:'Lückentext',studyClozeSub:'10 Fragen aus den Sätzen von {n} Wörtern',flipAuto:'Wort beim Kartenwechsel automatisch vorlesen',flipPlay:'Automatisch weiter',flipSentences:"Auch die Beispielsätze vorlesen",flipPlayStop:'Automatisches Weiter beenden',flipAutoLocked:'Automatisches Vorlesen (Premium)',flipMore:'Wortfenster öffnen',
       statsTitle:'Statistik',badgesTitle:'Abzeichen',
       lockedTitle:'Premium-Funktion',lockedStats:'Statistiken wie tägliche Aktivität, Testergebnisse, Lernkurve und Serien gibt es mit Premium.',goPremium:'Premium holen',
       profileTitle:'Profil',planFree:'Kostenlos',planPremium:'Premium (Simulation)',
@@ -198,7 +198,7 @@
       nav:'Navegación principal',today:'Hoy',words:'Palabras',study:'Estudiar',ai:'IA',stats:'Estadísticas',profile:'Perfil',back:'Atrás',menu:'Menú',menuClose:'Cerrar menú',addedWords:'Palabras añadidas',addedTapClose:'Toca para cerrar',orbNewWord:'Palabras nuevas',orbMemorized:'Memorizado',photoAdd:'Añadir foto',photoChange:'Cambiar foto',photoRemove:'Quitar foto',photoView:'Ampliar la foto de perfil',photoRemoveTitle:'¿Quitar la foto?',photoRemoveText:'Tu foto de perfil se borra de este dispositivo. Puedes volver a añadirla más tarde.',photoRemoveYes:'Quitar',photoTitle:'Foto de perfil',photoHelp:'Arrastra para colocarla; pellizca o usa el control deslizante para ampliar. Se usa la parte que queda dentro del círculo.',photoZoom:'Zoom',photoStage:'Zona de la foto: las flechas la mueven, + y - amplían',photoSave:'Guardar',photoCancel:'Cancelar',photoBad:'Este archivo no se pudo abrir como imagen. Elige una imagen de hasta 15 MB.',photoSaveFailed:'No se pudo guardar la foto: no hay espacio suficiente en este dispositivo.',dayWordsLabel:'{day}, {kind}: {n} palabras. Mostrar las palabras',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} palabras',dayWordsMore:'y {n} más',
       authTitle:'VocVoc',authSub:'Aprende y repasa tus palabras en tu dispositivo.',authName:'Nombre visible',authEmail:'Correo electrónico',authContinue:'Continuar',authNameError:'Escribe tu nombre visible.',authEmailError:'Escribe un correo electrónico válido.',
       authNote:'Por ahora tu información se guarda solo en este dispositivo.',
-      studyTitle:'Estudiar',studyMatch:'Emparejar',studyMatchSub:'10 rondas de 4 parejas con {n} palabras activas',quizNeedMatch:'Emparejar necesita al menos 10 palabras activas. Tienes {n}.',modeMatch:'Emparejar',studyTest:'Test',studyTestSub:'10 preguntas de {n} palabras activas',studyRecall:'Repasar',studyRecallSub:'Ponte a prueba con {n} palabras memorizadas',studyFlip:'Flip',studyFlipSub:'Repasa dando la vuelta a las tarjetas',studyCloze:'Rellenar huecos',studyClozeSub:'10 preguntas con las frases de {n} palabras',flipAuto:'Leer la palabra sola al cambiar de tarjeta',flipPlay:'Avanzar automáticamente',flipSentences:"Leer también las frases de ejemplo",flipPlayStop:'Detener el avance automático',flipAutoLocked:'Lectura automática (Premium)',flipMore:'Abrir el panel de la palabra',
+      studyTitle:'Estudiar',studyGender:"Masculino–Femenino",studyGenderSub:"10 preguntas sobre el género de {n} sustantivos activos",quizNeedGender:"Masculino–Femenino necesita al menos 10 sustantivos activos con género. Tienes {n}.",studyHex:"Panal",studyHexSub:"Forma 5 palabras letra a letra, {n} palabras sirven",quizNeedHex:"Panal necesita al menos 5 palabras de tu nivel. Tienes {n}.",modeGender:"Masculino–Femenino",modeHex:"Panal",studyMatch:'Emparejar',studyMatchSub:'10 rondas de 4 parejas con {n} palabras activas',quizNeedMatch:'Emparejar necesita al menos 10 palabras activas. Tienes {n}.',modeMatch:'Emparejar',studyTest:'Test',studyTestSub:'10 preguntas de {n} palabras activas',studyRecall:'Repasar',studyRecallSub:'Ponte a prueba con {n} palabras memorizadas',studyFlip:'Flip',studyFlipSub:'Repasa dando la vuelta a las tarjetas',studyCloze:'Rellenar huecos',studyClozeSub:'10 preguntas con las frases de {n} palabras',flipAuto:'Leer la palabra sola al cambiar de tarjeta',flipPlay:'Avanzar automáticamente',flipSentences:"Leer también las frases de ejemplo",flipPlayStop:'Detener el avance automático',flipAutoLocked:'Lectura automática (Premium)',flipMore:'Abrir el panel de la palabra',
       statsTitle:'Estadísticas',badgesTitle:'Insignias',
       lockedTitle:'Función Premium',lockedStats:'Las estadísticas, como la actividad diaria, el acierto en los tests, la curva de aprendizaje y las rachas, llegan con Premium.',goPremium:'Pasar a Premium',
       profileTitle:'Perfil',planFree:'Gratis',planPremium:'Premium (simulación)',
@@ -233,7 +233,7 @@
       nav:'Navigazione principale',today:'Oggi',words:'Parole',study:'Studia',ai:'IA',stats:'Statistiche',profile:'Profilo',back:'Indietro',menu:'Menu',menuClose:'Chiudi il menu',addedWords:'Parole aggiunte',addedTapClose:'Tocca per chiudere',orbNewWord:'Parole nuove',orbMemorized:'Memorizzato',photoAdd:'Aggiungi una foto',photoChange:'Cambia foto',photoRemove:'Rimuovi foto',photoView:'Ingrandisci la foto del profilo',photoRemoveTitle:'Rimuovere la foto?',photoRemoveText:'La tua foto del profilo viene eliminata da questo dispositivo. Potrai aggiungerla di nuovo più tardi.',photoRemoveYes:'Rimuovi',photoTitle:'Foto del profilo',photoHelp:'Trascina per posizionarla, pizzica o usa il cursore per ingrandire. Viene usata la parte dentro il cerchio.',photoZoom:'Zoom',photoStage:'Area della foto: le frecce la spostano, + e - ingrandiscono',photoSave:'Salva',photoCancel:'Annulla',photoBad:'Questo file non si può aprire come immagine. Scegli un’immagine fino a 15 MB.',photoSaveFailed:'Non è stato possibile salvare la foto: su questo dispositivo non c’è abbastanza spazio.',dayWordsLabel:'{day}, {kind}: {n} parole. Mostra le parole',dayWordsTitle:'{day} · {kind}',dayWordsCount:'{n} parole',dayWordsMore:'e altre {n}',
       authTitle:'VocVoc',authSub:'Impara e ripassa le tue parole sul tuo dispositivo.',authName:'Nome visualizzato',authEmail:'E-mail',authContinue:'Continua',authNameError:'Inserisci il tuo nome visualizzato.',authEmailError:'Inserisci un indirizzo e-mail valido.',
       authNote:'Per ora le tue informazioni restano solo su questo dispositivo.',
-      studyTitle:'Studia',studyMatch:'Abbina',studyMatchSub:'10 round da 4 coppie con {n} parole attive',quizNeedMatch:'Abbinare richiede almeno 10 parole attive. Ne hai {n}.',modeMatch:'Abbina',studyTest:'Test',studyTestSub:'10 domande da {n} parole attive',studyRecall:'Ripassa',studyRecallSub:'Mettiti alla prova su {n} parole memorizzate',studyFlip:'Flip',studyFlipSub:'Ripassa girando le carte',studyCloze:'Completa la frase',studyClozeSub:'10 domande dalle frasi di {n} parole',flipAuto:'Leggi la parola da sola quando cambia la carta',flipPlay:'Avanza automaticamente',flipSentences:"Leggi anche le frasi di esempio",flipPlayStop:'Ferma l’avanzamento automatico',flipAutoLocked:'Lettura automatica (Premium)',flipMore:'Apri il pannello della parola',
+      studyTitle:'Studia',studyGender:"Maschile–Femminile",studyGenderSub:"10 domande sul genere di {n} nomi attivi",quizNeedGender:"Maschile–Femminile richiede almeno 10 nomi attivi con un genere. Ne hai {n}.",studyHex:"Alveare",studyHexSub:"Componi 5 parole lettera per lettera, {n} parole adatte",quizNeedHex:"Alveare richiede almeno 5 parole del tuo livello. Ne hai {n}.",modeGender:"Maschile–Femminile",modeHex:"Alveare",studyMatch:'Abbina',studyMatchSub:'10 round da 4 coppie con {n} parole attive',quizNeedMatch:'Abbinare richiede almeno 10 parole attive. Ne hai {n}.',modeMatch:'Abbina',studyTest:'Test',studyTestSub:'10 domande da {n} parole attive',studyRecall:'Ripassa',studyRecallSub:'Mettiti alla prova su {n} parole memorizzate',studyFlip:'Flip',studyFlipSub:'Ripassa girando le carte',studyCloze:'Completa la frase',studyClozeSub:'10 domande dalle frasi di {n} parole',flipAuto:'Leggi la parola da sola quando cambia la carta',flipPlay:'Avanza automaticamente',flipSentences:"Leggi anche le frasi di esempio",flipPlayStop:'Ferma l’avanzamento automatico',flipAutoLocked:'Lettura automatica (Premium)',flipMore:'Apri il pannello della parola',
       statsTitle:'Statistiche',badgesTitle:'Badge',
       lockedTitle:'Funzione Premium',lockedStats:'Statistiche come attività giornaliera, risultati dei test, curva di apprendimento e serie sono incluse in Premium.',goPremium:'Passa a Premium',
       profileTitle:'Profilo',planFree:'Gratuito',planPremium:'Premium (simulazione)',
@@ -1277,10 +1277,10 @@
 
   /* ---------- routing ---------- */
   const TABS=['today','words','study','ai','stats','profile'];                        // the entries of the menu
-  const QUIZ_ROUTES=['test','recall','cloze','match','write'];
+  const QUIZ_ROUTES=['test','recall','cloze','match','write','gender','hex'];
   const AIS=()=>window.VocVocAIScreens;
-  const ROUTES=[...TABS,'settings','test','recall','cloze','match','write','flip','watch','premium','help','privacy','terms','about',...(AIS()?.routes||[])];
-  const TAB_OF={today:'today',words:'words',study:'study',stats:'stats',profile:'profile',settings:'settings',test:'study',recall:'study',cloze:'study',match:'study',write:'study',flip:'study',watch:'study',premium:'profile',help:'profile',privacy:'profile',terms:'profile',about:'profile',...Object.fromEntries((AIS()?.routes||[]).map(route=>[route,AIS().tabOf(route)]))};
+  const ROUTES=[...TABS,'settings','test','recall','cloze','match','write','gender','hex','flip','watch','premium','help','privacy','terms','about',...(AIS()?.routes||[])];
+  const TAB_OF={today:'today',words:'words',study:'study',stats:'stats',profile:'profile',settings:'settings',test:'study',recall:'study',cloze:'study',match:'study',write:'study',gender:'study',hex:'study',flip:'study',watch:'study',premium:'profile',help:'profile',privacy:'profile',terms:'profile',about:'profile',...Object.fromEntries((AIS()?.routes||[]).map(route=>[route,AIS().tabOf(route)]))};
   let shown=null,internalNavigations=0,screen=null,container=null,auth=null,root=null;
   const currentRoute=()=>{const route=location.hash.replace(/^#\/?/,'');return ROUTES.includes(route)?route:'today';};
   function navigate(route){
@@ -1303,6 +1303,8 @@
   }
   const clozeCount=()=>{try{return getClozePool().length;}catch(_){return 0;}};
   const matchCount=()=>{try{return getMatchPool().length;}catch(_){return 0;}};
+  const genderCount=()=>{try{return getGenderPool().length;}catch(_){return 0;}};
+  const hexCount=()=>{try{return getHexPool().length;}catch(_){return 0;}};
   // The five kinds of test, in the order of the Study page. Each has a page, a name, a glyph, a line under the name, how many words it can use and a colour of its own
   // (the same on its card and in the chart: --v2-chart-1 … 5, the first five slots of the categorical palette, always in this order).
   const TEST_KINDS=[
@@ -1310,15 +1312,18 @@
     {mode:'recall',route:'recall',glyph:'↺',name:()=>t('studyRecall'),sub:n=>fill(t('studyRecallSub'),{n}),size:()=>counts().memorized},
     {mode:'cloze',route:'cloze',glyph:'✎',name:()=>t('studyCloze'),sub:n=>fill(t('studyClozeSub'),{n}),size:clozeCount},
     {mode:'match',route:'match',glyph:'⧉',name:()=>t('studyMatch'),sub:n=>fill(t('studyMatchSub'),{n}),size:matchCount},
-    {mode:'write',route:'write',glyph:'⌨',name:()=>t('studyWrite'),sub:n=>fill(t('studyWriteSub'),{n}),size:clozeCount}
+    {mode:'write',route:'write',glyph:'⌨',name:()=>t('studyWrite'),sub:n=>fill(t('studyWriteSub'),{n}),size:clozeCount},
+    {mode:'gender',route:'gender',glyph:'⚥',name:()=>t('studyGender'),sub:n=>fill(t('studyGenderSub'),{n}),size:genderCount,offered:()=>['fr','de','es','it'].includes(getTargetLanguageCode())},
+    {mode:'hex',route:'hex',glyph:'⬡',name:()=>t('studyHex'),sub:n=>fill(t('studyHexSub'),{n}),size:hexCount,min:5}
   ];
+  const offered=kind=>!kind.offered||kind.offered();                              // Masculine or feminine exists only when the learned language has genders
   const kindColor=index=>'var(--v2-chart-'+(index+1)+')';
   // "Let's work on these today": the two ways of studying used least so far, as links. Ways that cannot be used yet (too few words) are left out when two others exist.
   // A Flip set is ten cards turned over; the others count tests taken or links of the Watch/Listen list opened.
   function suggestion(usage){
     const {active,memorized}=counts();
     const ways=[
-      ...TEST_KINDS.map(kind=>({uses:usage[kind.mode]||0,ready:kind.size()>=10,name:kind.name(),go:()=>navigate(kind.route)})),
+      ...TEST_KINDS.filter(offered).map(kind=>({uses:usage[kind.mode]||0,ready:kind.size()>=(kind.min||10),name:kind.name(),go:()=>navigate(kind.route)})),
       {uses:Math.floor((usage.flip||0)/10),ready:active+memorized>0,name:t('studyFlip'),go:()=>navigate('flip')},
       {uses:usage.watch||0,ready:true,name:t('watchTitle'),go:()=>navigate('watch')}
     ].map((way,order)=>({...way,order}));
@@ -1370,7 +1375,7 @@
           h('span',{class:'v2-study-count',title:fill(t('mixCount'),{n:tests.byMode[kind.mode]||0}),text:String(tests.byMode[kind.mode]||0)})),
         h('span',{class:'v2-study-sub',text:kind.sub(kind.size())})));
     return page(heading(t('studyTitle')),suggestion(usage),testsPanel(tests),
-      TEST_KINDS.map(testCard),
+      TEST_KINDS.filter(offered).map(testCard),
       card('⇄',t('studyFlip'),t('studyFlipSub'),()=>navigate('flip')),
       card('▶',t('watchTitle'),fill(t('watchCount'),{n:readWatch().length}),()=>navigate('watch'),'watch'),
       recentTests(tests));
@@ -1410,17 +1415,19 @@
   /* ---------- the Test as a page of its own ---------- */
   // The Test itself is the app's own (startQuiz, answerQuiz, the result card); this page only frames it and says how far it is.
   function quizScreen(route){
-    const kind={recall:{pool:getRecallQuizPool,title:'studyRecall',need:'quizNeedRecall'},cloze:{pool:getClozePool,title:'studyCloze',need:'quizNeedCloze'},match:{pool:getMatchPool,title:'studyMatch',need:'quizNeedMatch'},write:{pool:getClozePool,title:'studyWrite',need:'quizNeedWrite'}}[route]||{pool:getQuizPool,title:'studyTest',need:'quizNeedActive'};
+    const kind={recall:{pool:getRecallQuizPool,title:'studyRecall',need:'quizNeedRecall'},cloze:{pool:getClozePool,title:'studyCloze',need:'quizNeedCloze'},match:{pool:getMatchPool,title:'studyMatch',need:'quizNeedMatch'},write:{pool:getClozePool,title:'studyWrite',need:'quizNeedWrite'},gender:{pool:getGenderPool,title:'studyGender',need:'quizNeedGender'},hex:{pool:getHexPool,title:'studyHex',need:'quizNeedHex',min:5}}[route]||{pool:getQuizPool,title:'studyTest',need:'quizNeedActive'};
     const poolSize=kind.pool().length;
     const bar=h('div',{class:'v2-study-bar'},
       h('h1',{tabindex:'-1',text:t(kind.title)}),
       h('span',{id:'v2QuizCount',class:'v2-muted'}),
       h('button',{type:'button',class:'v2-close','aria-label':t('quizClose'),onclick:()=>goBack('study')},'×'));
-    if(poolSize<10)return page(bar,h('div',{class:'v2-card'},h('p',{text:fill(t(kind.need),{n:poolSize})}),
+    if(poolSize<(kind.min||10))return page(bar,h('div',{class:'v2-card'},h('p',{text:fill(t(kind.need),{n:poolSize})}),
       h('div',{class:'v2-actions'},h('button',{type:'button',class:'ui-button ui-button-secondary',onclick:()=>navigate('today')},t('backToToday')))));
-    return page(bar,
+    const quizPage=page(bar,
       h('div',{id:'v2QuizProgress',class:'v2-bar',role:'progressbar','aria-label':t('quizProgressLabel'),'aria-valuemin':'0','aria-valuemax':'10','aria-valuenow':'0'},h('span')),
       h('div',{id:'v2QuizHost'}));
+    quizPage.classList.add('v2-quiz-page');
+    return quizPage;
   }
   function updateQuizProgress(){
     const bar=document.getElementById('v2QuizProgress'),label=document.getElementById('v2QuizCount');
@@ -1429,11 +1436,36 @@
     label.textContent=done>=total?t('quizDone'):fill(t('quizProgress'),{n:done+1,total});
     bar.setAttribute('aria-valuemax',String(total));bar.setAttribute('aria-valuenow',String(done));bar.style.setProperty('--p',Math.round(done/total*100)+'%');
   }
+  // The choices of a test are as tall as the screen allows; their text grows with them. Words stay on one line; only the meanings of Matching wrap.
+  // Each choice gets the largest size at which it fits its box: a long one is smaller than its neighbours.
+  function fitQuizText(){
+    const host=document.getElementById('v2QuizHost');
+    if(!host)return;
+    const fitGroup=(items,most)=>{
+      if(!items.length)return;
+      const set=size=>items.forEach(([,text])=>text.style.setProperty('font-size',size+'px','important'));
+      set(9);
+      const rooms=items.map(([box])=>{const css=getComputedStyle(box);
+        return {width:box.clientWidth-parseFloat(css.paddingLeft)-parseFloat(css.paddingRight),height:box.clientHeight-parseFloat(css.paddingTop)-parseFloat(css.paddingBottom)};});
+      let low=9,high=Math.max(9,Math.floor(Math.min(most,...rooms.map(room=>room.height*.5))));
+      while(low<high){
+        const size=Math.ceil((low+high)/2);set(size);
+        if(items.every(([,text],i)=>text.scrollWidth<=rooms[i].width+1&&text.offsetWidth<=rooms[i].width+1&&text.offsetHeight<=rooms[i].height+1))low=size;else high=size-1;
+      }
+      set(low);
+    };
+    const pairs=(box,inner)=>[...host.querySelectorAll(box)].map(node=>[node,node.querySelector(inner)]).filter(pair=>pair[1]);
+    const fitEach=(box,inner,most)=>pairs(box,inner).forEach(pair=>fitGroup([pair],most));
+    fitEach('.quiz-option','.quiz-fit',44);
+    fitEach('.match-word','.match-text',40);
+    fitEach('.match-meaning','.match-text',30);
+    fitEach('.gender-stage','.gender-word',56);
+  }
   // After a page is drawn: start what it is for.
   function afterRender(route){
     if(QUIZ_ROUTES.includes(route)){
-      const starts={recall:[getRecallQuizPool,startRecallQuiz],cloze:[getClozePool,startClozeQuiz],match:[getMatchPool,startMatchQuiz],write:[getClozePool,startWriteQuiz]}[route]||[getQuizPool,startQuiz];
-      if(starts[0]().length>=10){starts[1]();updateQuizProgress();}
+      const starts={recall:[getRecallQuizPool,startRecallQuiz],cloze:[getClozePool,startClozeQuiz],match:[getMatchPool,startMatchQuiz],write:[getClozePool,startWriteQuiz],gender:[getGenderPool,startGenderQuiz],hex:[getHexPool,startHexQuiz]}[route]||[getQuizPool,startQuiz];
+      if(starts[0]().length>=(route==='hex'?5:10)){starts[1]();updateQuizProgress();}
     }else if(route==='flip'){
       startFlip();                                                                // the app's own Flip dialog, shown like a page
       if(!flipSession)goBack('study');                                            // nothing to flip: startFlip said why
@@ -1542,7 +1574,7 @@
       tests.last.length
         ?h('ul',{class:'v2-testlist'},tests.last.map(test=>h('li',{},
             h('span',{class:'v2-bullet v2-bullet-'+scoreBand(test.score,test.total),'aria-hidden':'true'}),
-            h('span',{class:'v2-test-day',text:formatDay(VocVocStats.localDay(test.t))}),h('span',{class:'v2-muted',text:t({recall:'modeRecall',cloze:'modeCloze',match:'modeMatch',write:'modeWrite'}[test.mode]||'modeActive')}),h('strong',{text:test.score+'/'+test.total}))))
+            h('span',{class:'v2-test-day',text:formatDay(VocVocStats.localDay(test.t))}),h('span',{class:'v2-muted',text:t({recall:'modeRecall',cloze:'modeCloze',match:'modeMatch',write:'modeWrite',gender:'modeGender',hex:'modeHex'}[test.mode]||'modeActive')}),h('strong',{text:test.score+'/'+test.total}))))
         :h('p',{class:'v2-muted',text:t('testsNone')}));
   }
   function analysisSection(stats){
@@ -1794,7 +1826,7 @@
     switch(route){
       case 'today':return todayScreen();
       case 'study':case 'flip':return studyScreen();
-      case 'test':case 'recall':case 'cloze':case 'match':case 'write':return quizScreen(route);
+      case 'test':case 'recall':case 'cloze':case 'match':case 'write':case 'gender':case 'hex':return quizScreen(route);
       case 'watch':return watchScreen();
       case 'stats':return statsScreen();
       case 'profile':return profileScreen();
@@ -1814,7 +1846,7 @@
   function pageTitle(route){
     if(route==='help'||route==='privacy'||route==='terms')return (PAGES[route][lang()]||PAGES[route].en).title;
     if(AIS()?.routes.includes(route))return AIS().title(route,aiKit());
-    return t({today:'today',words:'words',study:'studyTitle',stats:'statsTitle',profile:'profileTitle',settings:'rowSettings',premium:'premiumTitle',about:'aboutTitle',test:'studyTest',recall:'studyRecall',cloze:'studyCloze',match:'studyMatch',write:'studyWrite',flip:'studyFlip',watch:'watchTitle'}[route]||'today');
+    return t({today:'today',words:'words',study:'studyTitle',stats:'statsTitle',profile:'profileTitle',settings:'rowSettings',premium:'premiumTitle',about:'aboutTitle',test:'studyTest',recall:'studyRecall',cloze:'studyCloze',match:'studyMatch',write:'studyWrite',gender:'studyGender',hex:'studyHex',flip:'studyFlip',watch:'watchTitle'}[route]||'today');
   }
   function syncChrome(){
     const route=shown||currentRoute(),current=TAB_OF[route],name=readProfile()?.name||'';
@@ -2434,6 +2466,8 @@
     window.addEventListener('vocvoc-data-adopted',refreshDashboard);
     document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshDashboard();});
     document.addEventListener('vocvoc-quiz-rendered',updateQuizProgress);
+    document.addEventListener('vocvoc-quiz-rendered',fitQuizText);
+    window.addEventListener('resize',fitQuizText);
     document.addEventListener('vocvoc-quiz-rendered',recordFinishedTest);
     // Flip is the app's own dialog; when it is closed (its x, Escape, the back button) the address goes back with it
     const flip=document.getElementById('flipOverlay');

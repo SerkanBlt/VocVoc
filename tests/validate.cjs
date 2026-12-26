@@ -282,8 +282,8 @@ describe('Collapsible Points and Tags sections, the tag panel and the Matching t
   it('a Flip card that is turned over earns a point for its word, and the Matching test is a mode of the quiz engine with its own page, card and test kind',()=>{
     assert(/function toggleFlip\(\)\{[^]*?if\(flipSession\.flipped\)\{\s*noteStudy\(flipSession\.cards\[flipSession\.index\]\.word,"flipped"\);[^]*?new CustomEvent\("vocvoc-flipped"\)/.test(html),'a Flip card turned over: a point for its word and one more flip for the badges');
     assert(/function startMatchQuiz\(\)\{[^]*?mode:"match"/.test(html)&&/function getMatchPool\(\)/.test(html)&&html.includes('if(quizSession.mode==="match"){renderMatchRound(area);return;}'));
-    assert(/const QUIZ_ROUTES=\['test','recall','cloze','match','write'\];/.test(screensJs)&&screensJs.includes("{mode:'match',route:'match',glyph:'⧉',name:()=>t('studyMatch')")&&screensJs.includes("match:[getMatchPool,startMatchQuiz]"));
-    assert(read('stats.js').includes("['active','recall','cloze','match','write']")&&read('stats.js').includes('MODES.includes(q.mode)')&&screensJs.includes('VocVocStats.MODES.includes(quizSession.mode)'),'a finished Matching (and every other kind of test) is recorded as a test of its own kind');
+    assert(/const QUIZ_ROUTES=\['test','recall','cloze','match','write','gender','hex'\];/.test(screensJs)&&screensJs.includes("{mode:'match',route:'match',glyph:'⧉',name:()=>t('studyMatch')")&&screensJs.includes("match:[getMatchPool,startMatchQuiz]"));
+    assert(read('stats.js').includes("['active','recall','cloze','match','write','gender','hex']")&&read('stats.js').includes('MODES.includes(q.mode)')&&screensJs.includes('VocVocStats.MODES.includes(quizSession.mode)'),'a finished Matching (and every other kind of test) is recorded as a test of its own kind');
     assert(/for\(let guard=0;pairs\.length<4&&guard<400;guard\+\+\)/.test(html)&&html.includes('Array.from({length:10},()=>'),'ten rounds of four pairs');
   });
   it('the cards of the Words page: three lists (today, yesterday, earlier) each under a label, in each list the words with more points on top, the same points in the order they were pulled',()=>{
@@ -484,9 +484,9 @@ describe('New interface (prototype)',()=>{
     assert(html.includes("quizSession.mode==='write'?'startWriteQuiz()'")&&html.includes('.write-input:not([disabled])'),'"new test" and the focus know the kind');
     assert(/function writeKey\(value\)\{[^]*?normalize\("NFD"\)\.replace\(\/\\p\{M\}\/gu,""\)/.test(html),'a letter without its mark is the same letter');
     assert(html.includes('const hit=exact.exec(text);')&&html.includes('found:hit[0]')&&html.includes('found:parts?.found||d.word'),'what was taken out of the sentence is the answer');
-    assert(screensJs.includes("QUIZ_ROUTES=['test','recall','cloze','match','write']")&&screensJs.includes('write:[getClozePool,startWriteQuiz]'),'the page');
+    assert(screensJs.includes("QUIZ_ROUTES=['test','recall','cloze','match','write','gender','hex']")&&screensJs.includes('write:[getClozePool,startWriteQuiz]'),'the page');
     const kinds=[...screensJs.matchAll(/\{mode:'(\w+)',route:'(\w+)',glyph:'[^']+',name:/g)].map(match=>match[1]);
-    assert.deepEqual(kinds,['active','recall','cloze','match','write'],'the five kinds, in the order of the page, are the slots 1 to 5 of the chart');
+    assert.deepEqual(kinds,['active','recall','cloze','match','write','gender','hex'],'the seven kinds, in the order of the page, are the slots 1 to 7 of the chart');
     // the chart colours are the first five slots of the checked palette, in its fixed order (light, then dark twice: the chosen theme and the system theme)
     const css=read('screens.css'),light=['#2a78d6','#eb6834','#1baf7a','#eda100','#e87ba4'],dark=['#3987e5','#d95926','#199e70','#c98500','#d55181'];
     light.forEach((hex,index)=>assert(css.includes(`--v2-chart-${index+1}:${hex}`),`light colour ${index+1}`));

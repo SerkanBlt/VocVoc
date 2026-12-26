@@ -1,13 +1,13 @@
 /* New interface (prototype). Everything here applies only when screens.js adds body.v2 (opt-in with ?ui=v2); the default interface is untouched. */
 :root{--v2-bar-h:56px;--v2-danger:#b91c1c;--v2-orange:#c2410c;--v2-blue:#1d4ed8;--v2-green:#15803d;--v2-grad-orange:#c2410c;--v2-grad-green:#15803d;--v2-grad-purple:#6d28d9;
   --v2-curve-from:#6250d6;--v2-curve-to:#1baf7a;
-  --v2-chart-1:#2a78d6;--v2-chart-2:#eb6834;--v2-chart-3:#1baf7a;--v2-chart-4:#eda100;--v2-chart-5:#e87ba4}   /* charts: the first five slots of the categorical palette (fixed order, checked for colour-blind separation) and the colours of the memorized-words line */
+  --v2-chart-1:#2a78d6;--v2-chart-2:#eb6834;--v2-chart-3:#1baf7a;--v2-chart-4:#eda100;--v2-chart-5:#e87ba4;--v2-chart-6:#008300;--v2-chart-7:#4a3aa7}   /* charts: the first five slots of the categorical palette (fixed order, checked for colour-blind separation) and the colours of the memorized-words line */
 :root[data-theme="dark"]{--v2-danger:#f87171;--v2-orange:#fb923c;--v2-blue:#60a5fa;--v2-green:#4ade80;
   --v2-curve-from:#9085e9;--v2-curve-to:#199e70;
-  --v2-chart-1:#3987e5;--v2-chart-2:#d95926;--v2-chart-3:#199e70;--v2-chart-4:#c98500;--v2-chart-5:#d55181}
+  --v2-chart-1:#3987e5;--v2-chart-2:#d95926;--v2-chart-3:#199e70;--v2-chart-4:#c98500;--v2-chart-5:#d55181;--v2-chart-6:#008300;--v2-chart-7:#9085e9}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--v2-danger:#f87171;--v2-orange:#fb923c;--v2-blue:#60a5fa;--v2-green:#4ade80;
   --v2-curve-from:#9085e9;--v2-curve-to:#199e70;
-  --v2-chart-1:#3987e5;--v2-chart-2:#d95926;--v2-chart-3:#199e70;--v2-chart-4:#c98500;--v2-chart-5:#d55181}}
+  --v2-chart-1:#3987e5;--v2-chart-2:#d95926;--v2-chart-3:#199e70;--v2-chart-4:#c98500;--v2-chart-5:#d55181;--v2-chart-6:#008300;--v2-chart-7:#9085e9}}
 .v2-root,.v2-auth{display:none}
 body.v2 .v2-root{display:block}
 .v2-auth.v2-open{display:flex}
