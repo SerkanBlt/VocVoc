@@ -2144,7 +2144,7 @@ async function main(){
   const heights=()=>p.evaluate(()=>[...document.querySelectorAll('#v2QuizHost .match-item')].map(node=>Math.round(node.getBoundingClientRect().height)));
   const usual=await heights();assert.equal(new Set(usual).size,1,'equal tiles: '+usual);assert(usual[0]>=56&&usual[0]<=112,'the height of a round: '+usual[0]);
   await p.evaluate(()=>{quizSession.questions[0].pairs[1].meaning='Bu çok uzun bir anlam metnidir: birkaç satıra yayılır ve iki katı yüksekliği aşarsa kendi içinde kaydırılır, kaydırma çubuğu görünmez. Daha da uzatalım ki taşsın: bir iki üç dört beş altı yedi sekiz dokuz on on bir on iki on üç.';renderQuizQuestion();});
-  const tall=await heights();assert.equal(new Set(tall).size,1,'still equal tiles: '+tall);assert(tall[0]>=usual[0]&&tall[0]<=112,'twice the usual height (56) at most: '+tall);
+  const tall=await heights();assert.equal(new Set(tall).size,1,'still equal tiles: '+tall);assert(tall[0]>=usual[0]&&tall[0]<=usual[0]*2,'twice the usual height of this round at most (how high the smallest letters need depends on the fonts): '+usual+' -> '+tall);
   assert.deepEqual(await p.evaluate(()=>{const node=document.querySelector('#v2QuizHost .match-meaning[data-match-index="1"]');return [getComputedStyle(node).scrollbarWidth,node.offsetWidth-node.clientWidth<=2,getComputedStyle(node).overflowY];}),['none',true,'auto']);
   const tile=(side,index)=>p.locator(`#v2QuizHost .match-item[data-match-side="${side}"][data-match-index="${index}"]`);
   const pair=(index)=>tile('word',index).click().then(()=>tile('meaning',index).click());
