@@ -520,11 +520,11 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 /* The card to study today: an orange frame, a dot that goes round it once in 6 s and, after each turn, a balloon for a moment. */
 .v2-study-card.v2-suggested{position:relative;margin-top:14px;border-color:var(--v2-orange)}
 .v2-orbit{position:absolute;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px);overflow:visible;pointer-events:none}
-.v2-orbit rect{rx:var(--ui-panel-radius,16px);fill:none;stroke:var(--v2-orange);stroke-width:9;stroke-linecap:round;stroke-dasharray:.01 99.99;animation:v2-orbit 6s linear infinite}
-.v2-suggest-bubble{position:absolute;left:28px;top:-13px;z-index:1;padding:3px 10px;border-radius:999px;background:var(--v2-grad-orange);color:#fff;font-size:.8rem;font-weight:700;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;animation:v2-bubble 6s ease 6s infinite}
+.v2-orbit rect{rx:var(--ui-panel-radius,16px);fill:none;stroke:var(--v2-orange);stroke-width:9;stroke-linecap:round;stroke-dasharray:.01 99.99;animation:v2-orbit var(--lap) linear infinite}
+.v2-suggest-bubble{position:absolute;left:28px;top:-13px;z-index:1;padding:3px 10px;border-radius:999px;background:var(--v2-grad-orange);color:#fff;font-size:.8rem;font-weight:700;line-height:1.4;white-space:nowrap;pointer-events:none;opacity:0;transform-origin:20px 100%;animation:v2-bubble var(--lap) ease infinite}
 .v2-suggest-bubble::after{content:"";position:absolute;left:14px;top:100%;border:5px solid transparent;border-top-color:var(--v2-grad-orange);border-bottom:0}
-@keyframes v2-orbit{to{stroke-dashoffset:-100}}
-@keyframes v2-bubble{0%{opacity:0;transform:translateY(4px) scale(.9)}6%,40%{opacity:1;transform:none}48%,100%{opacity:0;transform:none}}
+@keyframes v2-orbit{from{stroke-dashoffset:var(--from,0)}to{stroke-dashoffset:calc(var(--from,0) - 100)}}
+@keyframes v2-bubble{0%{opacity:0;transform:scale(.4)}6%{opacity:1;transform:scale(1.12)}10%,55%{opacity:1;transform:scale(1)}65%,100%{opacity:0;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.v2-orbit{display:none}.v2-suggest-bubble{animation:none;opacity:1}}
 .v2-link{display:inline;margin:0;padding:2px 0;border:0;border-bottom:2px solid currentColor;background:transparent;color:var(--primary);font:inherit;font-weight:700;cursor:pointer;border-radius:2px}
 .v2-link:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
@@ -535,16 +535,16 @@ html:has(body.v2)::-webkit-scrollbar,body.v2::-webkit-scrollbar,body.v2 *::-webk
 .v2-study-count{margin-left:auto;font-weight:700;color:var(--text-muted);font-variant-numeric:tabular-nums}
 .v2-dot{flex:none;display:inline-block;width:10px;height:10px;border-radius:50%}
 .v2-donut{display:block;width:100%;height:auto}
-.v2-donut-arc{fill:none;stroke-width:16}
-.v2-donut-total{text-anchor:middle;font-size:26px;font-weight:700;fill:var(--text)}
-.v2-donut-label{text-anchor:middle;font-size:10px;fill:var(--text-muted)}
+.v2-donut-arc{stroke-linejoin:round}
+.v2-donut-total{text-anchor:middle;font-size:20px;font-weight:700;fill:var(--text)}
+.v2-donut-label{text-anchor:middle;font-size:7.5px;fill:var(--text-muted)}
 .v2-mix{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .v2-mix-ring{width:100%;max-width:440px;margin:0 auto}
 .v2-donut-arc[data-mix]{cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.v2-donut-arc[data-mix]:focus-visible{stroke-width:20}
+.v2-donut-arc[data-mix]:focus-visible{filter:brightness(1.35)}
 .v2-donut-arc,.v2-mix-legend li{transition:opacity .2s ease}
 .v2-donut-arc.v2-mix-faded,.v2-page .v2-mix-legend li.v2-mix-faded{opacity:.25}
-.v2-mix[data-picked] .v2-donut-label{font-size:8px}
+.v2-mix[data-picked] .v2-donut-label{font-size:6px}
 .v2-mix-legend{list-style:none;margin:0;padding:0}
 .v2-page .v2-mix-legend li{display:flex;align-items:center;gap:8px;margin:0;padding:6px 0;border-bottom:1px solid var(--border)}
 .v2-page .v2-mix-legend li:last-child{border-bottom:0}

@@ -1337,51 +1337,73 @@
     return [...pool].sort((a,b)=>a.uses-b.uses).slice(0,2).map(way=>way.id);             // a stable sort: among equals, the first on the page
   }
   // The frame of the suggested card: a small dot goes round it, and after every turn a little balloon says what it is for.
-  function markSuggested(card){
+  function markSuggested(card,lap){
     const NS='http://www.w3.org/2000/svg',ring=document.createElementNS(NS,'svg'),dot=document.createElementNS(NS,'rect');
     ring.setAttribute('class','v2-orbit');ring.setAttribute('aria-hidden','true');
     dot.setAttribute('width','100%');dot.setAttribute('height','100%');dot.setAttribute('pathLength','100');
     ring.append(dot);
     card.classList.add('v2-suggested');
-    card.append(ring,h('span',{class:'v2-suggest-bubble','aria-hidden':'true',text:t('studySuggest')}),h('span',{class:'sr-only',text:t('studySuggest')}));
+    card.style.setProperty('--lap',lap+'s');
+    const bubble=h('span',{class:'v2-suggest-bubble','aria-hidden':'true',text:t('studySuggest')});
+    card.append(ring,bubble,h('span',{class:'sr-only',text:t('studySuggest')}));
+    const sized=new ResizeObserver(()=>{                                            // the path starts at the left end of the top edge; measured once the card has a size
+      const width=card.clientWidth,height=card.clientHeight;if(!width||!height)return;
+      sized.disconnect();
+      const radius=Math.min(parseFloat(getComputedStyle(card).borderTopLeftRadius)||0,width/2,height/2),around=2*(width+height)-(8-2*Math.PI)*radius;
+      const x=bubble.offsetLeft+Math.random()*bubble.offsetWidth;
+      dot.style.setProperty('--from',(-Math.max(0,x-radius)/around*100).toFixed(2));
+    });
+    sized.observe(card);
     return card;
   }
-  // A ring: one arc for each kind of test, as long as its share of all the tests (a 2 px gap between arcs); the total is in the middle.
-  const DONUT_R=46,DONUT_LENGTH=2*Math.PI*DONUT_R;
+  // A ring: one rounded part for each kind of test, as wide as its share of all the tests; each shades from its colour outside to black inside. The total is in the middle.
+  const DONUT_OUT=56,DONUT_IN=34,DONUT_ROUND=4,DONUT_GAP=2.5;
+  function donutPart(from,sweep){                                                   // drawn smaller by half the round-joined outline, which gives the corners
+    const out=DONUT_OUT-DONUT_ROUND,inner=DONUT_IN+DONUT_ROUND;
+    const at=(radius,angle)=>(60+radius*Math.sin(angle)).toFixed(2)+' '+(60-radius*Math.cos(angle)).toFixed(2);
+    const edge=radius=>{const inset=(DONUT_ROUND+DONUT_GAP/2)/radius,half=Math.max(.004,sweep/2-inset),middle=from+sweep/2;return [middle-half,middle+half];};
+    const [a,b]=edge(out),[d,e]=edge(inner);
+    return 'M'+at(out,a)+'A'+out+' '+out+' 0 '+(b-a>Math.PI?1:0)+' 1 '+at(out,b)+'L'+at(inner,e)+'A'+inner+' '+inner+' 0 '+(e-d>Math.PI?1:0)+' 0 '+at(inner,d)+'Z';
+  }
+  function donutRing(){                                                             // one kind only: a whole ring, without a notch
+    return [DONUT_OUT-DONUT_ROUND,DONUT_IN+DONUT_ROUND].map(r=>'M60 '+(60-r)+'A'+r+' '+r+' 0 1 1 60 '+(60+r)+'A'+r+' '+r+' 0 1 1 60 '+(60-r)+'Z').join('');
+  }
   function mixDonut(byMode){
     const NS='http://www.w3.org/2000/svg',total=TEST_KINDS.reduce((sum,kind)=>sum+(byMode[kind.mode]||0),0);
-    const svg=document.createElementNS(NS,'svg');
+    const svg=document.createElementNS(NS,'svg'),defs=document.createElementNS(NS,'defs');
     svg.setAttribute('viewBox','0 0 120 120');svg.setAttribute('class','v2-donut');svg.setAttribute('role','group');
     svg.setAttribute('aria-label',fill(t('mixSummary'),{parts:TEST_KINDS.map(kind=>kind.name()+' '+(byMode[kind.mode]||0)).join(', ')}));
-    const ring=(color,length,offset,title)=>{
-      const circle=document.createElementNS(NS,'circle');
-      circle.setAttribute('cx','60');circle.setAttribute('cy','60');circle.setAttribute('r',String(DONUT_R));circle.setAttribute('transform','rotate(-90 60 60)');
-      circle.setAttribute('class','v2-donut-arc');circle.style.stroke=color;
-      circle.setAttribute('stroke-dasharray',length.toFixed(2)+' '+DONUT_LENGTH.toFixed(2));circle.setAttribute('stroke-dashoffset',(-offset).toFixed(2));
-      if(title){const tip=document.createElementNS(NS,'title');tip.textContent=title;circle.append(tip);}
-      return circle;
-    };
-    svg.append(ring('var(--border)',DONUT_LENGTH,0,null));                                         // the track, all there is when no test has been taken
-    let offset=0;
+    svg.append(defs);
+    const used=TEST_KINDS.filter(kind=>byMode[kind.mode]).length,least=used>1?Math.PI*2*.045:0;    // a very small share stays wide enough to see and tap
+    const shares=TEST_KINDS.map(kind=>total?(byMode[kind.mode]||0)/total*Math.PI*2:0);
+    const small=shares.filter(share=>share&&share<least).length,large=shares.reduce((sum,share)=>sum+(share>=least?share:0),0);
+    let from=0;
     TEST_KINDS.forEach((kind,index)=>{
       const value=byMode[kind.mode]||0;
       if(!value||!total)return;
-      const share=value/total*DONUT_LENGTH,gap=value===total?0:2;
-      const title=kind.name()+': '+value+' ('+Math.round(value/total*100)+'%)',arc=ring(kindColor(index),Math.max(.5,share-gap),offset+gap/2,title);
+      const sweep=used===1?Math.PI*2-.001:shares[index]<least?least:shares[index]*(Math.PI*2-small*least)/large;
+      const paint=document.createElementNS(NS,'radialGradient'),id='v2Mix'+index;
+      paint.setAttribute('id',id);paint.setAttribute('gradientUnits','userSpaceOnUse');paint.setAttribute('cx','60');paint.setAttribute('cy','60');paint.setAttribute('r',String(DONUT_OUT));
+      for(const [at,color] of [[DONUT_IN/DONUT_OUT,'#000'],[1,kindColor(index)]]){const stop=document.createElementNS(NS,'stop');stop.setAttribute('offset',at.toFixed(3));stop.style.stopColor=color;paint.append(stop);}
+      defs.append(paint);
+      const title=kind.name()+': '+value+' ('+Math.round(value/total*100)+'%)',arc=document.createElementNS(NS,'path'),tip=document.createElementNS(NS,'title');
+      arc.setAttribute('d',used===1?donutRing():donutPart(from,sweep));if(used===1)arc.setAttribute('fill-rule','evenodd');arc.setAttribute('class','v2-donut-arc');
+      arc.setAttribute('fill','url(#'+id+')');arc.setAttribute('stroke','url(#'+id+')');arc.setAttribute('stroke-width',String(DONUT_ROUND*2));
+      tip.textContent=title;arc.append(tip);
       arc.dataset.mix=String(index);arc.setAttribute('tabindex','0');arc.setAttribute('role','button');arc.setAttribute('aria-pressed','false');arc.setAttribute('aria-label',title);
       svg.append(arc);
-      offset+=share;
+      from+=sweep;
     });
     const number=document.createElementNS(NS,'text'),label=document.createElementNS(NS,'text');
     number.setAttribute('x','60');number.setAttribute('y','62');number.setAttribute('class','v2-donut-total');number.textContent=String(total);
-    label.setAttribute('x','60');label.setAttribute('y','78');label.setAttribute('class','v2-donut-label');label.textContent=t('testsCount');
-    const part=document.createElementNS(NS,'text');part.setAttribute('x','60');part.setAttribute('y','88');part.setAttribute('class','v2-donut-label v2-donut-share');
+    label.setAttribute('x','60');label.setAttribute('y','73');label.setAttribute('class','v2-donut-label');label.textContent=t('testsCount');
+    const part=document.createElementNS(NS,'text');part.setAttribute('x','60');part.setAttribute('y','82');part.setAttribute('class','v2-donut-label v2-donut-share');
     svg.append(number,label,part);
     return svg;
   }
   function studyScreen(){
     const stats=currentStats(),tests=stats.tests,usage=stats.usage;
-    const picks=suggested(usage),framed=(id,node)=>picks.includes(id)?markSuggested(node):node;
+    const picks=suggested(usage),framed=(id,node)=>picks.includes(id)?markSuggested(node,picks.indexOf(id)?7:4):node;
     const card=(glyph,title,sub,run,focusKey)=>h('button',{type:'button',class:'v2-study-card','data-v2-focus':focusKey||null,onclick:run},
       h('span',{class:'v2-study-glyph','aria-hidden':'true',text:glyph}),
       h('span',{},h('span',{class:'v2-study-title',text:title}),h('span',{class:'v2-study-sub',text:sub})));

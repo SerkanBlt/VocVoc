@@ -2090,14 +2090,13 @@ async function main(){
    // the ring: one arc for each kind that was taken, as long as its share (a 2 px gap between arcs), the total in the middle, every number and share in the legend
    const ring=await p.evaluate(()=>{
     const mix=document.querySelector('.v2-mix'),svg=mix.querySelector('svg.v2-donut'),arcs=[...svg.querySelectorAll('.v2-donut-arc')];
-    return {heading:mix.parentElement.querySelector('h2').textContent,total:svg.querySelector('.v2-donut-total').textContent,label:svg.getAttribute('aria-label'),arcs:arcs.map(arc=>[arc.style.stroke,parseFloat(arc.getAttribute('stroke-dasharray')),arc.querySelector('title')?.textContent||null]),legend:[...mix.querySelectorAll('.v2-mix-legend li')].map(li=>[li.querySelector('.v2-mix-name').textContent,li.querySelector('strong').textContent,li.querySelector('.v2-mix-share').textContent,getComputedStyle(li.querySelector('.v2-dot')).backgroundColor])};
+    return {heading:mix.parentElement.querySelector('h2').textContent,total:svg.querySelector('.v2-donut-total').textContent,label:svg.getAttribute('aria-label'),arcs:arcs.map(arc=>[arc.getAttribute('fill'),arc.getBBox().width*arc.getBBox().height,arc.querySelector('title')?.textContent||null]),legend:[...mix.querySelectorAll('.v2-mix-legend li')].map(li=>[li.querySelector('.v2-mix-name').textContent,li.querySelector('strong').textContent,li.querySelector('.v2-mix-share').textContent,getComputedStyle(li.querySelector('.v2-dot')).backgroundColor])};
    });
-   assert.deepEqual([ring.heading,ring.total,ring.arcs.length,ring.arcs.slice(1).map(arc=>arc[2])],['Test dağılımı','12',5,['Test: 6 (50%)','Hatırla: 3 (25%)','Boşluk Doldurma: 2 (17%)','Eşleştirme: 1 (8%)']]);
+   assert.deepEqual([ring.heading,ring.total,ring.arcs.length,ring.arcs.map(arc=>arc[2])],['Test dağılımı','12',4,['Test: 6 (50%)','Hatırla: 3 (25%)','Boşluk Doldurma: 2 (17%)','Eşleştirme: 1 (8%)']]);
    assert.deepEqual(ring.legend.map(row=>row.slice(0,3)),[['Test','6','50%'],['Hatırla','3','25%'],['Boşluk Doldurma','2','17%'],['Eşleştirme','1','8%'],['Kelimeyi Yaz','0','0%'],['Eril-Dişil','0','0%'],['Petek','0','0%']]);
    assert.equal(new Set(ring.legend.map(row=>row[3])).size,7,'seven colours');
    assert.match(ring.label,/Test 6, Hatırla 3, Boşluk Doldurma 2, Eşleştirme 1, Kelimeyi Yaz 0/);
-   const circumference=2*Math.PI*46;
-   assert(Math.abs(ring.arcs[1][1]-(circumference/2-2))<0.6&&ring.arcs.slice(1).every(arc=>arc[1]<circumference),'an arc is as long as its share, less the gap: '+JSON.stringify(ring.arcs.map(arc=>arc[1])));
+   assert(ring.arcs.every(arc=>/^url\(#v2Mix\d\)$/.test(arc[0]))&&ring.arcs[0][1]>ring.arcs[3][1],'each part has its own shading and the largest share is the largest: '+JSON.stringify(ring.arcs));
    // the line of memorized words is thicker and its colour changes along it
    const line=await p.evaluate(()=>{const polyline=document.querySelector('.v2-curve polyline'),stops=[...document.querySelectorAll('#v2CurveGradient stop')].map(stop=>getComputedStyle(stop).stopColor);return {width:parseFloat(getComputedStyle(polyline).strokeWidth),stroke:getComputedStyle(polyline).stroke,units:document.getElementById('v2CurveGradient').getAttribute('gradientUnits'),stops};});
    assert.deepEqual([line.width>=3,/url\(/.test(line.stroke),line.units,line.stops.length,line.stops[0]!==line.stops[1]],[true,true,'userSpaceOnUse',2,true],`${colorScheme}: ${JSON.stringify(line)}`);
