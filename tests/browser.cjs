@@ -1406,7 +1406,8 @@ async function main(){
    assert.match(await p.locator('.v2-day').last().locator('.sr-only').textContent(),/: 3 eklendi, 2 ezberlendi, 2 test$/);
    assert.equal(await p.locator('.v2-curve').getAttribute('aria-label'),'30 gün önce 0, şimdi 12 ezberlenmiş kelime.');
    assert.deepEqual(await p.locator('#v2Screen .v2-statline:not(.v2-statline-4) .v2-stat strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),['3','83%','10/10']);
-   assert.equal(await p.locator('.v2-testlist').count(),0);                                          // the latest tests are listed at the bottom of the Study page, not here
+   assert.deepEqual(await p.locator('.v2-testlist li strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),['10/10','9/10','6/10']);   // the latest tests, newest first
+   assert.deepEqual(await p.locator('.v2-testlist .v2-bullet').evaluateAll(nodes=>nodes.map(node=>node.className.replace('v2-bullet ',''))),['v2-bullet-great','v2-bullet-great','v2-bullet-fair']);
    assert.deepEqual(await p.locator('.v2-chips li').evaluateAll(nodes=>nodes.map(node=>node.textContent.replace(/\s+/g,' ').trim())),['s20 ×2','s21 ×1','s22 ×1','s23 ×1']);
    // a word you miss is a pill that opens its panel, like a chip of the History list; a word that left the list is plain text (pressing it would only start a search)
    assert.equal(await p.locator('.v2-chips li button.history-chip').count(),4);
@@ -1416,12 +1417,9 @@ async function main(){
    await p.evaluate(()=>archiveWord('s23'));await route(p,'today');await route(p,'stats');
    assert.deepEqual(await p.locator('.v2-chips li').evaluateAll(nodes=>nodes.map(node=>[node.querySelector('button')!==null,node.textContent.replace(/\s+/g,' ').trim()])),[[true,'s20 ×2'],[true,'s21 ×1'],[true,'s22 ×1'],[false,'s23 ×1']]);
    assert.match(await p.locator('#v2Screen').textContent(),/2 gün \(12 kelimeye göre\)/);
-   // the Study page: the same Tests panel on top, the latest tests at the very bottom, newest first, a bullet by score (10 and 9 green, 6 orange)
+   // the Study page holds the ways of studying only: no figures of the tests and no list of them
    await route(p,'study');
-   assert.deepEqual(await p.locator('#v2Screen .v2-statline .v2-stat strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),['3','83%','10/10']);
-   assert.equal(await p.locator('#v2Screen .v2-page').evaluate(node=>[...node.children].map(child=>child.tagName+(child.querySelector('.v2-testlist')?'-list':'')).join()),'H1,P,SECTION,BUTTON,BUTTON,BUTTON,BUTTON,BUTTON,BUTTON,BUTTON,SECTION-list');   // the line of suggestions, the figures of the tests, the five tests, then the cards of Flip and of the Watch/Listen list
-   assert.deepEqual(await p.locator('.v2-testlist li strong').evaluateAll(nodes=>nodes.map(node=>node.textContent)),['10/10','9/10','6/10']);
-   assert.deepEqual(await p.locator('.v2-testlist .v2-bullet').evaluateAll(nodes=>nodes.map(node=>node.className.replace('v2-bullet ',''))),['v2-bullet-great','v2-bullet-great','v2-bullet-fair']);
+   assert.equal(await p.locator('#v2Screen .v2-statline,#v2Screen .v2-testlist').count(),0);
    // Today shows the last seven days of the same history (the streak is on the Statistics page)
    await route(p,'today');assert.equal(await p.locator('#v2Dashboard .v2-day').count(),7);
    assert.match(await p.locator('#v2Dashboard .v2-day').last().locator('.sr-only').textContent(),/: 3 eklendi, 2 ezberlendi, 2 test$/);
@@ -1994,7 +1992,7 @@ async function main(){
   // "new test" starts another one of the same kind; the list on the Study page names it
   await p.locator('#v2QuizHost .quiz-restart-btn').click();await p.waitForSelector('#v2QuizHost .quiz-option');
   assert.equal(await p.evaluate(()=>quizSession.mode),'cloze');
-  await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('.v2-testlist li');
+  await p.evaluate(()=>{location.hash='#/stats';});await p.waitForSelector('.v2-testlist li');
   assert.deepEqual(await p.locator('.v2-testlist li').first().evaluate(item=>[item.querySelector('.v2-muted').textContent,item.querySelector('strong').textContent,item.querySelector('.v2-bullet').className]),['Boşluk','9/10','v2-bullet v2-bullet-great']);
   await c.close();
   record('Fill in the blank: a sentence of the word with a blank and its translation, four words to choose from, ten questions, recorded as a test of its own kind; too few words say so; it sits between Recall and Flip');
@@ -2197,7 +2195,7 @@ async function main(){
   // "new test" starts another one of the same kind; the list on the Study page names it
   await p.locator('#v2QuizHost .quiz-restart-btn').click();await p.waitForSelector('#v2QuizHost .match-item');
   assert.deepEqual(await p.evaluate(()=>[quizSession.mode,quizSession.index,quizSession.questions.length]),['match',0,10]);
-  await p.evaluate(()=>{location.hash='#/study';});await p.waitForSelector('.v2-testlist li');
+  await p.evaluate(()=>{location.hash='#/stats';});await p.waitForSelector('.v2-testlist li');
   assert.deepEqual(await p.locator('.v2-testlist li').first().evaluate(item=>[item.querySelector('.v2-muted').textContent,item.querySelector('strong').textContent,item.querySelector('.v2-bullet').className]),['Eşleştirme','9/10','v2-bullet v2-bullet-great']);
   await c.close();
   record('Matching: ten rounds of four words and their four meanings (no shared meaning in a round), a wrong try flashes and is listed, a right pair stays together, a pair made without a wrong try earns its word a point, mouse and keyboard, recorded as a test of its own kind; too few words say so; it sits between Fill in the blank and Flip');
@@ -3065,7 +3063,7 @@ async function main(){
   await p.goto(url+'?ui=v2#/study');await ready(p);await p.waitForSelector('#v2Screen[data-route="study"] [data-v2-focus="watch"]');
   const stored=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('VOCVOC_WATCHLIST_V1')||'null'));
   // the card sits after Flip and before the last tests, and looks like the other cards
-  assert.deepEqual(await p.evaluate(()=>{const cards=[...document.querySelectorAll('#v2Screen .v2-study-card')],watch=document.querySelector('[data-v2-focus="watch"]'),last=[...document.querySelectorAll('#v2Screen h2')].find(node=>node.textContent==='Son testler');const after=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);return [cards.indexOf(watch),cards.length,after(cards[cards.length-2],watch),after(watch,last),watch.querySelector('.v2-study-title').textContent,watch.querySelector('.v2-study-sub').textContent,watch.className===cards[cards.length-2].className];}),[6,7,true,true,'İzleme/Dinleme Listesi','0 bağlantı',true]);
+  assert.deepEqual(await p.evaluate(()=>{const cards=[...document.querySelectorAll('#v2Screen .v2-study-card')],watch=document.querySelector('[data-v2-focus="watch"]');const after=(a,b)=>!!(a.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING);return [cards.indexOf(watch),cards.length,after(cards[cards.length-2],watch),watch.querySelector('.v2-study-title').textContent,watch.querySelector('.v2-study-sub').textContent,watch.className===cards[cards.length-2].className];}),[8,9,true,'İzleme/Dinleme Listesi','0 bağlantı',true]);
   await p.locator('[data-v2-focus="watch"]').click();await p.waitForSelector('#v2Screen[data-route="watch"] .v2-watch-bar');
   // the page: Back on the left and + (new link) on the right, the list below; no form and no button at the bottom, nothing to choose first; the bar says where we are
   assert.deepEqual(await p.evaluate(()=>{const bar=document.querySelector('.v2-watch-bar'),back=bar.querySelector('.v2-back').getBoundingClientRect(),plus=document.querySelector('.v2-watch-plus').getBoundingClientRect();return [location.hash,document.querySelector('.v2-bar-title').textContent,document.querySelector('#v2Screen h1').textContent,!!document.getElementById('v2Watch'),document.getElementById('v2Screen').inert,document.querySelector('.v2-watch-empty').hidden,!!document.getElementById('v2WatchUrlIn'),!!document.querySelector('#v2Screen .v2-actions'),back.right<=plus.left,Math.abs(plus.right-bar.getBoundingClientRect().right)<=8,document.querySelector('.v2-watch-plus').getAttribute('aria-label')];}),['#/watch','İzleme/Dinleme Listesi','İzleme/Dinleme Listesi',false,false,false,false,false,true,true,'Yeni bağlantı ekle']);

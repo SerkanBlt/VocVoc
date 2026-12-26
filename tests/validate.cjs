@@ -344,8 +344,8 @@ describe('Collapsible Points and Tags sections, the tag panel and the Matching t
   });
   it('badges with a growing goal (memorized words, tests, streak days, Flip cards) are one card each: it goes quiet again with the next goal and keeps the goals reached; the saved ids did not change',()=>{
     const stats=require('../stats.js'),css=read('screens.css');
-    assert.deepEqual([...new Set(stats.BADGES.filter(badge=>badge.family!==badge.id).map(badge=>badge.family))],['memo','test','streak','flip']);
-    assert.equal(stats.groupBadges(stats.compute({words:[],quizzes:[],today:'2026-10-07'}).badges).length,17);
+    assert.deepEqual([...new Set(stats.BADGES.filter(badge=>badge.family!==badge.id).map(badge=>badge.family))],['memo','test','streak','flip','hex']);
+    assert.equal(stats.groupBadges(stats.compute({words:[],quizzes:[],today:'2026-10-07'}).badges).length,18);
     assert(screensJs.includes('VocVocStats.groupBadges(badges)')&&screensJs.includes('function tierList(card)')&&screensJs.includes('card.tiers.length>1&&card.earned.length?tierList(card):null'),'the goals reached are listed on the card');
     assert(screensJs.includes("earned:cards.filter(card=>card.earned.length).sort((a,b)=>b.lastEarnedOn.localeCompare(a.lastEarnedOn))")&&screensJs.includes("started:cards.filter(card=>!card.earned.length&&card.current.progress>0)"),'a card stays in Earned while it works towards its next goal');
     assert(screensJs.includes("{n:badges.filter(badge=>badge.earnedOn).length,m:badges.length}"),'the summary still counts every goal reached');

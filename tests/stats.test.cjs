@@ -183,10 +183,10 @@ describe('Badges',()=>{
     const card=(list,id)=>list.find(item=>item.id===id);
     it('memorized words, tests, streak days and Flip cards are one card each, with their goals in order; every other badge stands alone',()=>{
       const list=cards();
-      assert.deepEqual(['memo','test','streak','flip'].map(id=>card(list,id).tiers.map(tier=>tier.id)),[['memo1','memo10','memo50','memo100','memo500'],['test1','test10'],['streak3','streak7','streak30'],['flip10','flip30','flip50']]);
-      assert.equal(list.length,Stats.BADGES.length-4-1-2-2,'26 badges are 26 - (5-1) - (2-1) - (3-1) - (3-1) = 17 cards');
-      for(const single of list.filter(item=>!['memo','test','streak','flip'].includes(item.id)))assert.deepEqual(single.tiers.map(tier=>tier.id),[single.id]);
-      assert.equal(Stats.BADGES.filter(item=>['memo','test','streak','flip'].includes(item.family)).every(item=>/^(memo|test|streak|flip)\d+$/.test(item.id)),true,'the saved ids of the goals did not change');
+      assert.deepEqual(['memo','test','streak','flip','hex'].map(id=>card(list,id).tiers.map(tier=>tier.id)),[['memo1','memo10','memo50','memo100','memo500'],['test1','test10'],['streak3','streak7','streak30'],['flip10','flip30','flip50'],['hex2','hex3','hex4','hex5']]);
+      assert.equal(list.length,Stats.BADGES.length-4-1-2-2-3,'30 badges are 30 - (5-1) - (2-1) - (3-1) - (3-1) - (4-1) = 18 cards');
+      for(const single of list.filter(item=>!['memo','test','streak','flip','hex'].includes(item.id)))assert.deepEqual(single.tiers.map(tier=>tier.id),[single.id]);
+      assert.equal(Stats.BADGES.filter(item=>['memo','test','streak','flip','hex'].includes(item.family)).every(item=>/^(memo|test|streak|flip|hex)\d+$/.test(item.id)),true,'the saved ids of the goals did not change');
     });
     it('a card that has not reached its first goal shows that goal and no goal reached',()=>{
       const flip=card(cards({flips:4}),'flip');

@@ -7,7 +7,7 @@
   // The kinds of finished test, in the order they are listed everywhere (Test, Recall, Fill in the blank, Matching, Write the word, Masculine or feminine, Honeycomb).
   const MODES=Object.freeze(['active','recall','cloze','match','write','gender','hex']);
   const LEVELS=['A1','A2','B1','B2','C1','C2'];
-  const KINDS=['memorized','collected','tests','perfect','recall','streak','goal','points','recallTests','matchTests','flips','level'];
+  const KINDS=['memorized','collected','tests','perfect','recall','streak','goal','points','recallTests','matchTests','flips','level','hexLevel'];
   // id, what it counts, how many are needed, and the family. Badges of one family count the same thing towards a growing goal (1, 10, 50 … words) and share one card:
   // when a goal is reached the card goes quiet again with the next goal, and the goals reached stay on it (see groupBadges). The others stand alone.
   // "More than 10 Flip cards" is 11.
@@ -18,7 +18,9 @@
     ['streak3','streak',3,'streak'],['streak7','streak',7,'streak'],['streak30','streak',30,'streak'],
     ['goal1','goal',1],
     ['points10','points',10],['recall1','recallTests',1],['match1','matchTests',1],
-    ['flip10','flips',11,'flip'],['flip30','flips',31,'flip'],['flip50','flips',51,'flip']
+    ['flip10','flips',11,'flip'],['flip30','flips',31,'flip'],['flip50','flips',51,'flip'],
+    // the Honeycomb starts at level 1: the target counts the levels climbed
+    ['hex2','hexLevel',1,'hex'],['hex3','hexLevel',2,'hex'],['hex4','hexLevel',3,'hex'],['hex5','hexLevel',4,'hex']
   ].map(([id,kind,target,family=id])=>Object.freeze({id,kind,target,family})).concat(LEVELS.map(level=>Object.freeze({id:'lvl'+level,kind:'level',target:1,family:'lvl'+level,level}))));
   const KNOWN=new Set(BADGES.map(badge=>badge.id));
   const DAY=/^\d{4}-\d{2}-\d{2}$/;
@@ -36,6 +38,16 @@
   const cleanQuiz=q=>({t:q.t,mode:q.mode,score:q.score,total:q.total,wrong:(Array.isArray(q.wrong)?q.wrong:[]).filter(word=>typeof word==='string'&&word.trim()).slice(0,MAX_WRONG).map(word=>word.slice(0,MAX_WORD))});
   const zeroModes=()=>Object.fromEntries(MODES.map(mode=>[mode,0]));
   const emptyRecord=()=>({v:1,seeded:false,testsTaken:0,flips:0,watches:0,modes:zeroModes(),quizzes:[],badges:{}});
+  // The Honeycomb's state, {language:{level,streak}}: what a backup carries. Anything else is dropped.
+  function cleanHex(raw){
+    const out={};
+    if(raw&&typeof raw==='object'&&!Array.isArray(raw))for(const [language,state] of Object.entries(raw)){
+      if(!/^[a-z]{2}$/.test(language)||!state||!Number.isInteger(state.level)||state.level<1||state.level>5)continue;
+      out[language]={level:state.level,streak:Number.isInteger(state.streak)&&state.streak>0?Math.min(state.streak,99):0};
+    }
+    return out;
+  }
+  const hexLevel=state=>Math.max(1,...Object.values(cleanHex(state)).map(item=>item.level));   // the highest level reached in any language
   // Whatever is in storage: keep what is valid, drop the rest.
   function normalizeRecord(raw){
     if(!raw||typeof raw!=='object'||Array.isArray(raw))return emptyRecord();
@@ -153,6 +165,7 @@
         case 'matchTests':progress=matchTests.length;date=matchTests[badge.target-1]?dayOf(matchTests[badge.target-1].t):null;break;
         case 'flips':progress=flips;break;
         case 'level':progress=levelsDone.has(badge.level)?1:0;break;
+        case 'hexLevel':progress=Math.max(0,(input.hexLevel||1)-1);break;
       }
       const derived=progress>=badge.target?(date||today):null;                       // earned now (the date it happened, if the data still knows it)
       const earnedOn=earnedBefore[badge.id]||derived;                                // once earned, always earned
@@ -184,7 +197,7 @@
     });
   }
 
-  const api=Object.freeze({BADGES,KINDS,LEVELS,MODES,MAX_QUIZZES,localDay,addDays,compute,groupBadges,appendQuiz,appendFlip,appendWatch,normalizeRecord,withBadges});
+  const api=Object.freeze({BADGES,KINDS,LEVELS,MODES,MAX_QUIZZES,localDay,addDays,compute,groupBadges,appendQuiz,appendFlip,appendWatch,normalizeRecord,withBadges,cleanHex,hexLevel});
   root.VocVocStats=api;
   if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window!=='undefined'?window:globalThis);
