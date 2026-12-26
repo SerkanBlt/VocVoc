@@ -1,19 +1,21 @@
-/* A German or Spanish pronunciation written in Turkish letters (the respelling of a de-tr or es-tr source) -> the same pronunciation for a French reader, syllable by
+/* A German, Spanish or Italian pronunciation written in Turkish letters (the respelling of a de-tr, es-tr or it-tr source) -> the same pronunciation for a French reader, syllable by
    syllable: "gut" -> "gout". One token for one word, punctuation kept. An n or m after a vowel is kept from being read nasal ("dan" -> "danne"),
    and a final German schwa is written "eu", because a French final e is silent. Spanish (profile {spanish:true}) has no schwa: e is é in an
-   open syllable and è in a closed one, the jota (h in Turkish letters) is kh, ny is gn, u before a vowel is the French ou. */
+   open syllable and è in a closed one, the jota (h in Turkish letters) is kh, ny is gn, u before a vowel is the French ou. Italian (profile {italian:true})
+   reads like Spanish; kv (qu) is kou and cc (the double soft g) is ddj. */
 'use strict';
 const {syllables}=require('./tr-to-en.js');
-const SOUND={a:'a',e:'è',i:'i',ı:'eu',o:'o',ö:'eu',u:'ou',ü:'u',â:'a',î:'i',û:'ou',A:'aï',O:'aou',Y:'oï',b:'b',c:'dj',ç:'tch',d:'d',f:'f',g:'g',ğ:'',h:'h',j:'j',k:'k',l:'l',m:'m',n:'n',p:'p',r:'r',s:'s',ş:'ch',t:'t',v:'v',w:'w',y:'y',z:'z'};
+const SOUND={a:'a',e:'è',i:'i',ı:'eu',o:'o',ö:'eu',u:'ou',ü:'u',â:'a',î:'i',û:'ou',W:'ou',A:'aï',O:'aou',Y:'oï',b:'b',c:'dj',ç:'tch',d:'d',f:'f',g:'g',ğ:'',h:'h',j:'j',k:'k',l:'l',m:'m',n:'n',p:'p',r:'r',s:'s',ş:'ch',t:'t',v:'v',w:'w',y:'y',z:'z'};
 const VOWEL=/[aeiıoöuüâîûAOYE]/;
 
-function word(raw,{spanish=false}={}){
-  const lower=raw.toLowerCase();
+function word(raw,{spanish=false,italian=false}={}){
+  let lower=raw.toLowerCase();
+  if(italian){lower=lower.replace(/kv/g,'kW').replace(/cc/g,'dc');spanish=true;}        // W: the ou of qu, kept with its syllable
   // Spanish: ay, ey, oy are one sound only before a consonant or at the end; ny + vowel is the ñ, kept as one letter N
   const marked=spanish?lower.replace(/ny(?=[aeiou])/g,'N').replace(/ay(?![aeiou])/g,'A').replace(/ey(?![aeiou])/g,'E').replace(/oy(?![aeiou])/g,'Y').replace(/au/g,'O')
     :lower.replace(/ay/g,'A').replace(/au/g,'O').replace(/oy/g,'Y');
   const parts=syllables(marked);
-  return parts.map((part,p)=>{
+  const spelled=parts.map((part,p)=>{
     const lastPart=p===parts.length-1;
     let out='';
     [...part].forEach((letter,i)=>{
@@ -41,6 +43,8 @@ function word(raw,{spanish=false}={}){
     });
     return out;
   }).join('-');
+  // Italian doubles the n: both go with the next syllable ("an-na" would end a part in vowel + n)
+  return italian?spelled.replace(/([aiouéè])n-n/g,'$1-nn'):spelled;
 }
 const convert=(text,options)=>String(text).replace(/\p{L}+/gu,match=>word(match,options));
 module.exports={convert,word};
