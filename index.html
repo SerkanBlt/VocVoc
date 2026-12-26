@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.26">
+  <meta name="vocvoc-shell" content="1.45.27">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -891,7 +891,7 @@ input.ui-input:focus{
 #v2QuizHost>.quiz-card{flex:none}
 #v2QuizHost>.quiz-card.quiz-fill{display:flex;flex:1 0 auto;flex-direction:column;margin-bottom:0}
 #v2QuizHost>.quiz-sound{flex:none;min-height:0;height:96px;margin-top:calc((clamp(140px,30vh,280px) - 96px) / 2)}
-#v2QuizHost>.quiz-card:not(.quiz-result-card):not(.hex-card):not(.hex-stage){padding:0;border:0;background:transparent;box-shadow:none}
+#v2QuizHost>.quiz-card:not(.hex-card){padding:0;border:0;background:transparent;box-shadow:none}
 #v2QuizHost>.write-card{margin-bottom:calc((clamp(140px,30vh,280px) - 96px) / 2)}
 #v2QuizHost>.write-card+.quiz-sound{margin-top:auto}
 #v2QuizHost .quiz-fill .quiz-options{flex:1 0 auto;grid-auto-rows:1fr;align-content:stretch}
@@ -925,7 +925,7 @@ input.ui-input:focus{
 .hex-board{user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}      /* a touch changes the hexagon, never what is behind it */
 .hex-cell:focus{outline:none}
 #v2QuizHost>.hex-card{margin-bottom:10px;padding:14px 16px}
-#v2QuizHost>.hex-stage{padding:12px;margin-bottom:0}
+#v2QuizHost>.hex-stage{margin-bottom:0}
 #v2QuizHost .hex-card .quiz-head-v91{margin-bottom:0}
 .hex-words{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;width:100%;margin:0;padding:0;list-style:none;font-size:.92rem;line-height:1.3}
 .hex-words li{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
@@ -950,6 +950,7 @@ input.ui-input:focus{
 #v2QuizHost .quiz-result-body{display:flex;flex:1 1 0;min-height:240px;align-items:center;justify-content:center;container-type:size}
 #v2QuizHost .quiz-result-chart-wrap{margin:0}
 #v2QuizHost .quiz-result-chart{width:min(100cqw,100cqh - 16px)}
+#v2QuizHost .quiz-result-chart-center{background:var(--bg);border:0}
 #v2QuizHost .quiz-result-chart-center strong{font-size:14cqmin}
 #v2QuizHost .quiz-result-chart-center span{font-size:max(.8rem,5cqmin)}
 #v2QuizHost .quiz-perfect{width:100%;height:100%;margin:0}
@@ -2301,8 +2302,11 @@ body{
 .flip-close:hover{color:var(--text)}
 .flip-close:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .flip-close svg{display:block;width:28px;height:28px}
-.flip-sound{flex:1 1 auto;display:flex;align-items:center;justify-content:center;min-height:120px}
-.flip-bottom{flex:none;display:flex;justify-content:center;align-items:center;gap:24px;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+.flip-sound{display:flex;align-items:center;justify-content:center}
+.flip-bottom{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:end;column-gap:12px;margin-top:auto;padding:calc((clamp(140px,30vh,280px) - 96px) / 2) 8px 0}
+.flip-side{display:flex;align-items:flex-end;gap:8px;min-width:0}
+.flip-side-left{justify-content:flex-end}
+.flip-side-right{justify-content:flex-start}
 /* the filters sit in the row of the x, flush left like the x is flush right */
 .flip-filters{position:absolute;top:max(10px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:3;display:flex;align-items:center;justify-content:flex-start;height:44px;gap:var(--ui-panel-gap,12px);margin:0}
 .flip-filters .ui-pill{font-size:var(--font-sm);background:var(--card-bg)}
@@ -5595,6 +5599,12 @@ function hexHasHole(cells){
   }
   return seen.size+filled.size<(high[0]-low[0]+1)*(high[1]-low[1]+1);
 }
+// A ragged edge: an empty place with letters on four or more sides, or a letter that touches only one other.
+function hexRagged(cells){
+  const filled=new Set(cells.map(String)),around=([q,r])=>HEX_STEPS.map(([dq,dr])=>[q+dq,r+dr]);
+  const count=cell=>around(cell).filter(next=>filled.has(String(next))).length;
+  return cells.some(cell=>count(cell)<2||around(cell).some(next=>!filled.has(String(next))&&count(next)>=4));
+}
 // A walk that visits every cell of the shape once (the neighbour with the fewest ways on is taken first), or null when it is not found quickly.
 function hexWalk(near){
   const total=near.length,used=new Set(),path=[];
@@ -5617,9 +5627,9 @@ function hexTrail(total){
   for(let r=-14;r<=14;r++)for(let q=-20;q<=20;q++)all.push([q,r]);
   let cells=null,path=null;
   for(let attempt=0;!path&&attempt<200;attempt++){
-    const noise=attempt<150?.45:0,scored=all.map(cell=>{const p=hexPlace(cell);return {cell,score:(p.x/wide)**2+(p.y/tall)**2+Math.random()*noise};});
+    const noise=attempt<150?.2:0,scored=all.map(cell=>{const p=hexPlace(cell);return {cell,score:(p.x/wide)**2+(p.y/tall)**2+Math.random()*noise};});
     cells=scored.sort((a,b)=>a.score-b.score).slice(0,total).map(item=>item.cell);
-    if(hexHasHole(cells))continue;
+    if(hexHasHole(cells)||(attempt<150&&hexRagged(cells)))continue;
     const places=cells.map(hexPlace),near=places.map(a=>places.map((b,i)=>hexTouch(a,b)?i:-1).filter(i=>i>=0));
     path=hexWalk(near);
     if(!path)continue;
@@ -5635,21 +5645,72 @@ function hexTrail(total){
   if(path)return path.map(i=>hexPlace(cells[i]));
   return Array.from({length:total},(_,i)=>{const row=Math.floor(i/5),column=row%2?4-i%5:i%5;return {x:column+(row%2)*.5,y:row*.866};});
 }
-// The letters that are left are laid out again as a filled comb of their own, every remaining word along touching cells: no empty places, and they can grow.
+// Cells of their own for each of the words, every word along touching cells: a list of paths, or null when there is none.
+function hexAssign(cells,free,words){
+  let budget=60000;
+  const used=new Set(),paths=words.map(()=>[]),order=words.map((_,i)=>i).sort((a,b)=>words[b].length-words[a].length);
+  const place=n=>{
+    if(n===order.length)return true;
+    const word=words[order[n]],path=paths[order[n]];
+    const step=cell=>{
+      if(--budget<0)return false;
+      used.add(cell);path.push(cell);
+      if(path.length===word.length?place(n+1):free.some(next=>!used.has(next)&&cells[next].letter===word[path.length]&&hexTouch(cells[cell],cells[next])&&step(next)))return true;
+      used.delete(cell);path.pop();return false;
+    };
+    return free.some(cell=>!used.has(cell)&&cells[cell].letter===word[0]&&step(cell));
+  };
+  return place(0)?paths:null;
+}
+// Only when the words that are left cannot be spelled where they are (one was taken along cells another needed): they are laid out as a new comb.
 function relayoutHexCells(q){
-  const free=q.cells.filter(c=>!c.gone);
-  if(!free.length)return;
-  const trail=hexTrail(free.length),moves=[];
+  const free=q.cells.map((_,i)=>i).filter(i=>!q.cells[i].gone),trail=hexTrail(free.length),places=[];
   let k=0;
   for(const item of shuffle(q.words.filter(w=>!w.found))){
-    for(const letter of Math.random()<.5?[...item.letters].reverse():item.letters){
-      const place=trail[k++],far=c=>Math.hypot(c.x-place.x,c.y-place.y);
-      let best=-1;
-      free.forEach((c,i)=>{if(c.letter===letter&&(best<0||far(c)<far(free[best])))best=i;});
-      if(best>=0)moves.push([free.splice(best,1)[0],place]);
-    }
+    item.path=item.letters.map(letter=>{
+      const i=free.splice(free.findIndex(n=>q.cells[n].letter===letter),1)[0];
+      return i;
+    });
+    for(const i of item.path)places.push([q.cells[i],trail[k++]]);
   }
-  for(const [cell,place] of moves){cell.x=place.x;cell.y=place.y;}
+  for(const [cell,place] of places){cell.x=place.x;cell.y=place.y;}
+}
+// The letters that are left close up towards the middle without losing their arrangement: a whole word moves a step, or a single letter moves to a free place where it
+// still touches the letters before and after it in its word. Every word stays spelled along touching cells.
+function mergeHexCells(q){
+  const words=q.words.filter(w=>!w.found),alive=q.cells.map((_,i)=>i).filter(i=>!q.cells[i].gone);
+  if(!alive.length)return;
+  if(words.some(w=>w.path.some(i=>q.cells[i].gone))){
+    const paths=hexAssign(q.cells,alive,words.map(w=>w.letters));
+    if(!paths){relayoutHexCells(q);return;}
+    words.forEach((w,n)=>{w.path=paths[n];});
+  }
+  const middle=alive.reduce((s,i)=>({x:s.x+q.cells[i].x/alive.length,y:s.y+q.cells[i].y/alive.length}),{x:0,y:0});
+  const far=p=>(p.x-middle.x)**2+(p.y-middle.y)**2,shift=(p,[dq,dr])=>({x:p.x+dq+dr/2,y:p.y+dr*.866});
+  const vacant=(p,own)=>alive.every(i=>own.has(i)||Math.hypot(q.cells[i].x-p.x,q.cells[i].y-p.y)>.9);
+  const move=(i,p)=>{q.cells[i].x=p.x;q.cells[i].y=p.y;};
+  for(let pass=0,moved=true;moved&&pass<200;pass++){
+    moved=false;
+    for(const word of words){
+      const own=new Set(word.path),now=word.path.reduce((s,i)=>s+far(q.cells[i]),0);
+      let best=null,least=now-.01;
+      for(const step of HEX_STEPS){
+        const next=word.path.map(i=>shift(q.cells[i],step)),sum=next.reduce((s,p)=>s+far(p),0);
+        if(sum<least&&next.every(p=>vacant(p,own))){best=next;least=sum;}
+      }
+      if(best){word.path.forEach((i,n)=>move(i,best[n]));moved=true;}
+    }
+    for(const word of words)word.path.forEach((i,n)=>{
+      const ties=[word.path[n-1],word.path[n+1]].filter(t=>t!==undefined).map(t=>q.cells[t]);
+      if(!ties.length)return;
+      let best=null,least=far(q.cells[i])-.01;
+      for(const step of HEX_STEPS){
+        const p=shift(ties[0],step);
+        if(far(p)<least&&ties.every(t=>hexTouch(t,p))&&vacant(p,new Set([i]))){best=p;least=far(p);}
+      }
+      if(best){move(i,best);moved=true;}
+    });
+  }
 }
 // The part of the comb the board shows: the letters that are left, as large as the board allows.
 function hexView(cells){
@@ -5663,7 +5724,7 @@ function spreadHexBoard(q){
   if(!board)return;
   const from=q.cells.map(c=>({x:c.x,y:c.y})),view=board.getAttribute("viewBox").split(" ").map(Number);
   q.path=[];paintHexPath(q);
-  relayoutHexCells(q);
+  mergeHexCells(q);
   const to=q.cells.map(c=>({x:c.x,y:c.y})),next=hexView(q.cells),still=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
   const run=q.spread=(q.spread||0)+1,began=performance.now();
   const frame=now=>{
@@ -5679,8 +5740,9 @@ function buildHexQuestion(words){
   const lists=shuffle([...words]).map(entry=>({word:entry.word,meaning:entry.meaning,letters:hexLetters(entry.word),found:false}));
   const trail=hexTrail(lists.reduce((sum,w)=>sum+w.letters.length,0)),cells=[];
   for(const item of lists){
-    const letters=Math.random()<.5?[...item.letters].reverse():item.letters;
-    for(const letter of letters){cells.push({letter,...trail[cells.length],gone:false});}
+    const backwards=Math.random()<.5,first=cells.length;
+    for(const letter of backwards?[...item.letters].reverse():item.letters){cells.push({letter,...trail[cells.length],gone:false});}
+    item.path=item.letters.map((_,i)=>backwards?cells.length-1-i:first+i);
   }
   return {words:shuffle(lists),cells,path:[],mistakes:0};
 }

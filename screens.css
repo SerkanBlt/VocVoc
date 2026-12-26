@@ -138,7 +138,7 @@ body.v2-immersive .v2-screen{top:0}
 body.v2-immersive .v2-page{padding-top:max(18px,env(safe-area-inset-top,0px))}
 
 /* Flip is the app's own dialog; in the new interface it fills the screen like a page instead of floating over a blurred one */
-body.v2 #flipOverlay.open{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+body.v2 #flipOverlay.open{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
 #v2QuizHost .quiz-count-v91{display:none}
 
 /* Statistics and badges */
@@ -227,6 +227,7 @@ body.v2 #flipOverlay.open{background:var(--bg);-webkit-backdrop-filter:none;back
 .v2-flip-auto.v2-speak-free,.v2-flip-sentences.v2-speak-free{color:var(--text-muted)}
 .flip-bottom .v2-flip-auto,.flip-bottom .v2-flip-sentences,.flip-bottom .v2-flip-play{width:56px;height:56px}
 .flip-bottom .v2-flip-auto .v2-icon svg,.flip-bottom .v2-flip-sentences .v2-icon svg,.flip-bottom .v2-flip-play .v2-icon svg{width:28px;height:28px}
+@media(max-width:420px){.flip-bottom .v2-flip-auto,.flip-bottom .v2-flip-sentences,.flip-bottom .v2-flip-play{width:48px;height:48px}}
 .flip-panel>.v2-flip-more{position:absolute;bottom:var(--ui-panel-y);left:var(--ui-panel-x);z-index:2}
 body.v2 #historyDetails.open{z-index:610}      /* the word's panel opens above a Flip (both are overlays; the later one in the page would win otherwise) */
 body.v2 #relatedWordPopup.open{z-index:620}
@@ -693,6 +694,7 @@ body .ui-panel-close:focus-visible{outline:2px solid var(--primary);outline-offs
 #flipOverlay.flip-full.flip-menu-open .flip-sound{display:flex;position:fixed;top:112px;left:12px;z-index:6;min-height:0}
 #flipOverlay.flip-full.flip-menu-open .flip-sound .v2-speak{width:48px;height:48px;background:var(--card-bg)}
 #flipOverlay.flip-full.flip-menu-open .flip-sound .v2-speak .v2-icon svg{width:26px;height:26px}
+#flipOverlay.flip-full.flip-menu-open .flip-side{display:contents}
 #flipOverlay.flip-full.flip-menu-open .flip-bottom{display:flex;position:fixed;top:168px;left:12px;z-index:6;gap:8px;padding:0}
 #flipOverlay.flip-full.flip-menu-open .flip-bottom button{width:48px;height:48px}
 #flipOverlay.flip-full.flip-menu-open .flip-panel>.v2-flip-more{display:inline-flex;position:fixed;top:224px;bottom:auto;left:18px;background:var(--card-bg)}

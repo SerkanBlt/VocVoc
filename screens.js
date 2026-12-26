@@ -1207,8 +1207,10 @@
     // the buttons of the Flip: the word's panel on each card; under the cards the big sound button (like the one of the tests); at the bottom of the page the two smaller ones
     ['#flipOverlay .flip-panel',host=>host.append(moreButton())],
     ['#flipOverlay .flip-layout',host=>host.append(
-      h('div',{class:'flip-sound'},speakButton(()=>document.querySelector('#flipOverlay [data-flip-face="front"] .flip-word-text')?.textContent||'',{kind:'word',word:()=>flipWord()})),
-      h('div',{class:'flip-bottom'},autoReadButton(),sentencesButton(),h('div',{class:'v2-flip-stack'},playButton(),turnButton(),speedControl())))]
+      h('div',{class:'flip-bottom'},
+        h('div',{class:'flip-side flip-side-left'},autoReadButton(),sentencesButton()),
+        h('div',{class:'flip-sound'},speakButton(()=>document.querySelector('#flipOverlay [data-flip-face="front"] .flip-word-text')?.textContent||'',{kind:'word',word:()=>flipWord()})),
+        h('div',{class:'flip-side flip-side-right'},h('div',{class:'v2-flip-stack'},playButton(),turnButton(),speedControl()))))]
   ];
   function decorateSpeech(node){
     for(const [selector,decorate] of SPEECH_TARGETS){
