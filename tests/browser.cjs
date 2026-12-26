@@ -117,10 +117,10 @@ async function main(){
   assert.deepEqual(await pair(),['tr','fr','tr','fr']);
   const options=id=>page.evaluate(i=>Object.fromEntries([...document.querySelectorAll('#'+i+' .ui-dropdown-option')].map(o=>[o.dataset.value,[o.disabled,o.getAttribute('aria-disabled'),o.dataset.lock||'']])),id);
   const open=[false,null,''],closed=[true,'true','Yakında'];
-  assert.deepEqual(await options('nativeLanguageDropdown'),{tr:open,en:open,fr:open,de:closed,es:closed,it:closed});   // fr: the two languages swap (Turkish for a French speaker)
+  assert.deepEqual(await options('nativeLanguageDropdown'),{tr:open,en:open,fr:open,de:open,es:closed,it:closed});   // fr: the two languages swap (Turkish for a French speaker); de: the learned language becomes Turkish
   assert.deepEqual(await options('targetLanguageDropdown'),{fr:open,en:open,de:open,es:open,it:open,tr:open});
   // asking for a closed language does nothing, even by calling the function; the confirmation dialog stays shut
-  await page.evaluate(()=>requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','de','Deutsch'));
+  await page.evaluate(()=>requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','es','Español'));
   assert.equal(await page.evaluate(()=>getComputedStyle(document.getElementById('languageChangeOverlay')).display),'none');
   assert.deepEqual(await pair(),['tr','fr','tr','fr']);
   // an open one is chosen after the confirmation; the locks follow the new pair
@@ -128,10 +128,10 @@ async function main(){
   await page.locator('#targetLanguageDropdown .ui-dropdown-option[data-value="it"]').click();await page.locator('#languageChangeOverlay [onclick="confirmLearningLanguageChange()"]').click();
   await page.waitForFunction(()=>VocVocData.getSettings().targetLanguage==='it'&&!pendingLearningLanguageChange);await page.evaluate(()=>VocVocData.flush());
   assert.deepEqual(await pair(),['tr','it','tr','it']);
-  await page.waitForFunction(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="en"]').disabled);   // no Italian course for English speakers
+  await page.waitForFunction(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="es"]').disabled);   // no course for Spanish speakers
   assert.equal(await page.locator('#appLanguageDropdown .ui-dropdown-option:not([disabled])').count(),6);   // the interface language is still free to choose
   await page.evaluate(()=>changeAppLanguage('en'));
-  assert.equal(await page.evaluate(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="de"]').dataset.lock),'Soon');
+  assert.equal(await page.evaluate(()=>document.querySelector('#nativeLanguageDropdown .ui-dropdown-option[data-value="es"]').dataset.lock),'Soon');
   record('languages: Türkçe and Français are the defaults; only pairs with a word database can be chosen, the others are listed with a "Yakında"/"Soon" tag, the locks follow the pair, and the interface language stays free');
   await context.close();
  }

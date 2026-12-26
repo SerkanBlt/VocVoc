@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.49.9">
+  <meta name="vocvoc-shell" content="1.49.10">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2507,7 +2507,7 @@ body{
             <button type="button" class="ui-dropdown-option" data-value="tr" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','tr','Türkçe')">Türkçe</button>
             <button type="button" class="ui-dropdown-option" data-value="en" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','en','English')">English</button>
             <button type="button" class="ui-dropdown-option" data-value="fr" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','fr','Français')">Français</button>
-            <button type="button" class="ui-dropdown-option locked" data-value="de" data-lock="Soon" disabled aria-disabled="true" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','de','Deutsch')">Deutsch</button>
+            <button type="button" class="ui-dropdown-option" data-value="de" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','de','Deutsch')">Deutsch</button>
             <button type="button" class="ui-dropdown-option locked" data-value="es" data-lock="Soon" disabled aria-disabled="true" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','es','Español')">Español</button>
             <button type="button" class="ui-dropdown-option locked" data-value="it" data-lock="Soon" disabled aria-disabled="true" onclick="requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','it','Italiano')">Italiano</button>
           </div>
@@ -3416,6 +3416,8 @@ function languageChangePatch(field,value){
   const settings=VocVocData.getDb().settings,native=settings.nativeLanguage||"tr",target=settings.targetLanguage||"fr",patch={[field]:value};
   if(field==="nativeLanguage"&&value===target)patch.targetLanguage=native;
   if(field==="targetLanguage"&&value===native)patch.nativeLanguage=target;
+  // an original language with no course for the current learned language takes the learned language it does have one for
+  if(field==="nativeLanguage"&&!OPEN_PAIRS.includes((patch.targetLanguage||target)+"-"+value)){const pair=OPEN_PAIRS.find(open=>open.endsWith("-"+value));if(pair)patch.targetLanguage=pair.split("-")[0];}
   return OPEN_PAIRS.includes((patch.targetLanguage||target)+"-"+(patch.nativeLanguage||native))?patch:null;
 }
 function syncLanguageLocks(){
