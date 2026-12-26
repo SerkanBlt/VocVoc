@@ -28,7 +28,7 @@ const RESPELLING=/^[a-zA-ZçğıöşüÇĞİÖŞÜâîûÂÎÛ0-9 ,.;:!?'’\-�
 const RESPELLING_FR=/^[a-zA-ZàâäçéèêëîïôöùûüœÀÂÇÉÈÊÎÔÛ0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const FORBIDDEN_LETTER=/[qwxQWX]/;
 // And for an English-speaking learner (native en): labels in English, a respelling of plain English letters ("bohn-zhoor").
-const TYPE_LABEL_EN='(?:noun(?: \\((?:masculine|feminine|neuter|masculine\\/feminine)\\))?|verb|adjective|adverb|preposition|conjunction|pronoun|determiner|interjection|numeral|phrase)';
+const TYPE_LABEL_EN='(?:noun(?: \\((?:masculine|feminine|neuter|masculine\\/feminine)\\))?|verb|adjective|adverb|preposition|postposition|conjunction|pronoun|determiner|interjection|numeral|phrase)';
 const TYPE_PATTERN_EN=new RegExp(`^${TYPE_LABEL_EN}(?:/${TYPE_LABEL_EN})*$`);
 const RESPELLING_EN=/^[a-zA-Z0-9 ,.;:!?'’\-–—()…/"«»]+$/;
 const BATCH_FILE=/^(A1|A2|B1|B2|C1|C2)-(\d{3})\.jsonl$/;

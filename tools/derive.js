@@ -10,7 +10,9 @@ const {fillRespellings}=require('./wordbase.js');
 const root=path.resolve(__dirname,'..');
 
 // The Turkish type labels of a source, in the language of the new native
-const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminine)','isim (nötr)':'noun (neuter)','isim (eril/dişil)':'noun (masculine/feminine)',isim:'noun',fiil:'verb',sıfat:'adjective',zarf:'adverb',edat:'preposition',bağlaç:'conjunction',zamir:'pronoun',belirleyici:'determiner',ünlem:'interjection',sayı:'numeral',kalıp:'phrase'}};
+const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminine)','isim (nötr)':'noun (neuter)','isim (eril/dişil)':'noun (masculine/feminine)',isim:'noun',fiil:'verb',sıfat:'adjective',zarf:'adverb',edat:'preposition',bağlaç:'conjunction',zamir:'pronoun',belirleyici:'determiner',ünlem:'interjection',sayı:'numeral',kalıp:'phrase',
+  // the labels of a source written for French speakers (tr-fr)
+  nom:'noun',verbe:'verb',adjectif:'adjective',adverbe:'adverb',préposition:'preposition',postposition:'postposition',conjonction:'conjunction',pronom:'pronoun',déterminant:'determiner',interjection:'interjection',numéral:'numeral',locution:'phrase'}};
 // only a source written with Turkish respellings can give an English respelling
 const RESPELL={en:convert};
 
@@ -38,7 +40,7 @@ function merge(source,target,dir){
   const problems=[];let files=0,words=0;
   for(const name of fs.readdirSync(dir).filter(name=>name.endsWith('.out.jsonl')).sort()){
     const file=name.replace('.out.jsonl','.jsonl'),originals=lines(path.join(srcDir(source),file)).map(line=>{const raw=JSON.parse(line);fillRespellings(raw,source);return raw;});    // empty respellings come from the source's engine
-    const say=(text,sentence)=>RESPELL[native](text,{german:source.startsWith('de-'),spanish:source.startsWith('es-'),source:sentence});
+    const say=(text,sentence)=>source.startsWith('tr-')?RESPELL[native](sentence,{turkish:true}):RESPELL[native](text,{german:source.startsWith('de-'),spanish:source.startsWith('es-'),italian:source.startsWith('it-'),source:sentence});
     let translated;
     try{translated=lines(path.join(dir,name)).map(line=>JSON.parse(line));}catch(error){problems.push(`${name}: not valid JSON (${error.message})`);continue;}
     if(translated.length!==originals.length){problems.push(`${name}: ${translated.length} lines for ${originals.length} words`);continue;}

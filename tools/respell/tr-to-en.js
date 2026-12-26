@@ -19,7 +19,12 @@ function syllables(word){
   out.push(word.slice(start));
   return out;
 }
-function word(raw,{german=false,spanish=false,longI=true}={}){
+function word(raw,{german=false,spanish=false,italian=false,turkish=false,longI=true}={}){
+  if(turkish){      // profile {turkish:true}: the input is Turkish itself (its spelling is its pronunciation); ay, ey, oy before a consonant or at the end are one sound
+    const sounds=raw.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase().replace(/ay(?![aeıioöuü])/g,'A').replace(/ey(?![aeıioöuü])/g,'E').replace(/oy(?![aeıioöuü])/g,'Y');
+    return syllables(sounds).map(part=>[...part].map((letter,i)=>letter==='A'?(i?'igh':'eye'):letter==='E'?'ay':letter==='Y'?'oy':SOUND[letter]??letter).join('')).filter(Boolean).join('-');
+  }
+  if(italian){raw=raw.toLowerCase().replace(/kv/g,'kw');spanish=true;}      // Italian reads like the Spanish profile; qu, written kv in Turkish letters, is kw
   const glided=raw.toLowerCase().replace(/u(?=[aei])/g,'w').replace(/ü(?=i)/g,'w');   // oi "ua" -> wah, "üi" -> wee
   if(spanish){      // profile {spanish:true}: ay, ey, oy, au before a consonant or at the end are one sound; u before a vowel is a w
     const sounds=raw.toLowerCase().replace(/ay(?![aeiou])/g,'A').replace(/ey(?![aeiou])/g,'E').replace(/oy(?![aeiou])/g,'Y').replace(/au/g,'O').replace(/u(?=[aeio])/g,'w');
@@ -40,10 +45,10 @@ function word(raw,{german=false,spanish=false,longI=true}={}){
   }).join('-');
 }
 // options.source: the German sentence the pronunciation belongs to (word for word), to know which i is long
-function convert(text,{german=false,spanish=false,source}={}){
+function convert(text,{german=false,spanish=false,italian=false,turkish=false,source}={}){
   const spelled=german&&source?String(source).replace(/[’']/g,'').match(/\p{L}+/gu)||[]:[];
   const same=spelled.length===(String(text).match(/\p{L}+/gu)||[]).length;
   let at=0;
-  return String(text).replace(/\p{L}+/gu,match=>{const original=same?spelled[at++]:'';return word(match,{german,spanish,longI:!original||/ie|ih/i.test(original)});});
+  return String(text).replace(/\p{L}+/gu,match=>{const original=same?spelled[at++]:'';return word(match,{german,spanish,italian,turkish,longI:!original||/ie|ih/i.test(original)});});
 }
 module.exports={convert,word,syllables};

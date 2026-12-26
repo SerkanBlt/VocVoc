@@ -159,6 +159,8 @@ describe('The compact form and its content rules',()=>{
     assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');
     assert.equal(convert('jö vudre mua osi'),'zhuh vood-reh mwah oh-see');
     assert.equal(convert('oy ay un bueno, mi anyo',{spanish:true}),'oy eye oon bweh-noh, mee ahn-yoh');
+    assert.equal(convert('kvando, vorrey buono',{italian:true}),'kwahn-doh, vohr-ray bwoh-noh');
+    assert.equal(convert('Ayşe İstanbul\'da, değil mi?',{turkish:true}),"eye-sheh ees-tahn-bool'dah, deh-eel mee?");
   });
   it('checks synonyms and antonyms: at most four, never the word itself, never twice',()=>{
     assert.deepEqual(lint(compact('grand',{s:['énorme','vaste'],a:['petit']})).errors,[]);
