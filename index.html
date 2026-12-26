@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.45.24">
+  <meta name="vocvoc-shell" content="1.45.25">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -919,9 +919,12 @@ input.ui-input:focus{
 /* Honeycomb: the letters of a word in hexagons that touch one another. */
 .hex-board{flex:1 1 0;width:100%;min-height:300px;touch-action:manipulation;transition:opacity .5s ease}
 .hex-board.fade{opacity:0}
-.hex-board{user-select:none;-webkit-user-select:none;touch-action:none}
+.hex-board{user-select:none;-webkit-user-select:none;touch-action:none;-webkit-tap-highlight-color:transparent}      /* a touch changes the hexagon, never what is behind it */
+.hex-cell:focus{outline:none}
+#v2QuizHost>.hex-card{margin-bottom:10px}
+#v2QuizHost .hex-card .quiz-head-v91{margin-bottom:0}
 .hex-words{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;width:100%;margin:0;padding:0;list-style:none;font-size:.92rem;line-height:1.3}
-.hex-words li{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.hex-words li{min-width:0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
 .hex-words li.found{color:var(--success);font-weight:700}
 .hex-words small{color:var(--text-muted)}
 .hex-typed{align-self:center;min-height:1.6em;font-size:1.3rem;font-weight:700;letter-spacing:.08em}
@@ -939,8 +942,17 @@ input.ui-input:focus{
 .hex-cell.lit text{fill:var(--card-bg)}
 .hex-cell.wrong polygon{fill:color-mix(in srgb,var(--danger) 30%,var(--card-bg));stroke:var(--danger)}
 .hex-level{color:var(--text-muted);font-weight:700}
-.hex-result{display:grid;gap:6px;margin:14px 0;text-align:center}
-.hex-result strong{font-size:var(--font-2xl)}
+.hex-result{display:grid;gap:6px;margin:10px 0 0;text-align:center}
+#v2QuizHost>.quiz-card.quiz-result-card{display:flex;flex:1 0 auto;flex-direction:column;margin-bottom:0}
+#v2QuizHost .quiz-result-body{display:flex;flex:1 1 0;min-height:240px;align-items:center;justify-content:center;container-type:size}
+#v2QuizHost .quiz-result-chart-wrap{margin:0}
+#v2QuizHost .quiz-result-chart{width:min(100cqw,100cqh - 16px)}
+#v2QuizHost .quiz-result-chart-center strong{font-size:14cqmin}
+#v2QuizHost .quiz-result-chart-center span{font-size:max(.8rem,5cqmin)}
+#v2QuizHost .quiz-perfect{width:100%;height:100%;margin:0}
+#v2QuizHost .quiz-bravo{font-size:24cqw;white-space:nowrap}
+#v2QuizHost .quiz-perfect-sub{font-size:6cqw}
+#v2QuizHost .quiz-result-card>.quiz-restart-btn{width:100%}
 .hex-offer{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .hex-offer p{flex-basis:100%;margin:0 0 4px;text-align:center}
 @media(prefers-reduced-motion:reduce){.hex-board,.hex-cell{transition:none}}
@@ -5565,24 +5577,34 @@ function getHexPool(level=readHexState().level){
 }
 // Two hexagons touch when their centres are one width apart (x in hexagon widths, rows .866 apart and shifted by half).
 const hexTouch=(a,b)=>a!==b&&Math.hypot(a.x-b.x,a.y-b.y)<1.1;
-// A random walk through a whole comb of `total` cells that visits every cell once: it starts as a snake, row by row, and is shaken by "backbite" moves.
+// A random walk that visits every cell of a comb once, the comb having an irregular, rounded outline: it starts as a snake, row by row; then "backbite" moves shake the walk, and
+// the walk creeps (a cell is added at its head, one is dropped at its tail) within a rounded area a little larger than the comb, which gives the comb its shape.
 function hexTrail(total){
-  const columns=total<=30?5:total<=42?6:7,cells=[];
-  for(let row=0;cells.length<total;row++){
-    const line=Array.from({length:columns},(_,column)=>({x:column+(row%2)*.5,y:row*.866}));
+  const columns=total<=30?5:total<=42?6:7;
+  let path=[];
+  for(let row=0;path.length<total;row++){
+    const line=Array.from({length:columns},(_,column)=>[column-Math.floor(row/2),row]);
     if(row%2)line.reverse();
-    cells.push(...line.slice(0,total-cells.length));
+    path.push(...line.slice(0,total-path.length));
   }
-  const near=cells.map(a=>cells.map((b,i)=>hexTouch(a,b)?i:-1).filter(i=>i>=0));
-  const path=cells.map((_,i)=>i);
-  for(let move=0;move<total*60;move++){
+  const steps=[[1,0],[1,-1],[0,-1],[-1,0],[-1,1],[0,1]],at=([q,r])=>({x:q+r/2,y:r*.866});
+  const key=([q,r])=>q+","+r,middle=path.map(at).reduce((s,p)=>({x:s.x+p.x/total,y:s.y+p.y/total}),{x:0,y:0});
+  const wide=Math.max(2,Math.sqrt(total*.25))+.3,tall=wide*1.5;
+  const reach=cell=>{const p=at(cell);return ((p.x-middle.x)/wide)**2+((p.y-middle.y)/tall)**2;};
+  const used=new Set(path.map(key));
+  for(let move=0;move<total*400;move++){
     if(Math.random()<.5)path.reverse();
-    const options=near[path[0]].filter(i=>i!==path[1]);
-    if(!options.length)continue;
-    const at=path.indexOf(options[Math.floor(Math.random()*options.length)]);
-    path.splice(0,at,...path.slice(0,at).reverse());
+    const [q,r]=path[0],[dq,dr]=steps[Math.floor(Math.random()*6)],next=[q+dq,r+dr];
+    if(used.has(key(next))){                                                       // backbite: the same cells, another walk
+      const hit=path.findIndex(cell=>cell[0]===next[0]&&cell[1]===next[1]);
+      if(hit>1)path=[...path.slice(0,hit).reverse(),...path.slice(hit)];
+    }else{                                                                         // creep: another outline
+      const tail=path[path.length-1];
+      if(reach(next)>1&&reach(next)>=reach(tail))continue;
+      used.delete(key(path.pop()));used.add(key(next));path.unshift(next);
+    }
   }
-  return path.map(i=>cells[i]);
+  return path.map(at);
 }
 // Can the words still to be found each be spelled in cells of their own? A word found along other cells than its own must not strand the others.
 function hexSolvable(cells,free,words){
@@ -5600,6 +5622,53 @@ function hexSolvable(cells,free,words){
     return free.some(cell=>!used.has(cell)&&cells[cell].letter===word[0]&&step(cell,0));
   };
   return place(0);
+}
+// When letters are gone, the groups that are left move towards one another. A group moves as a whole, so every word that could be spelled still can.
+function compactHexCells(cells){
+  const left=cells.filter(c=>!c.gone);
+  if(!left.length)return;
+  const steps=[[1,0],[-1,0],[.5,.866],[-.5,.866],[.5,-.866],[-.5,-.866]];
+  const middle=left.reduce((s,c)=>({x:s.x+c.x/left.length,y:s.y+c.y/left.length}),{x:0,y:0});
+  const far=(x,y)=>(x-middle.x)**2+(y-middle.y)**2;
+  for(let pass=0,moved=true;moved&&pass<80;pass++){
+    moved=false;
+    const seen=new Set();
+    for(const start of left){
+      if(seen.has(start))continue;
+      const group=[start];seen.add(start);
+      for(let i=0;i<group.length;i++)for(const other of left)if(!seen.has(other)&&hexTouch(group[i],other)){seen.add(other);group.push(other);}
+      const now=group.reduce((s,c)=>s+far(c.x,c.y),0),own=new Set(group);
+      let best=null,least=now-.01;
+      for(const [dx,dy] of steps){
+        const then=group.reduce((s,c)=>s+far(c.x+dx,c.y+dy),0);
+        if(then<least&&group.every(c=>left.every(o=>own.has(o)||Math.hypot(c.x+dx-o.x,c.y+dy-o.y)>.9))){best=[dx,dy];least=then;}
+      }
+      if(best){group.forEach(c=>{c.x+=best[0];c.y+=best[1];});moved=true;}
+    }
+  }
+}
+// The part of the comb the board shows: the letters that are left, as large as the board allows.
+function hexView(cells){
+  const left=cells.filter(c=>!c.gone),shown=left.length?left:cells;
+  const xs=shown.map(c=>c.x*100),ys=shown.map(c=>c.y*100),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const width=Math.max(300,maxX-minX+108),height=Math.max(300,maxY-minY+120);
+  return [(minX+maxX)/2-width/2,(minY+maxY)/2-height/2,width,height];
+}
+function spreadHexBoard(q){
+  const board=quizHost().querySelector(".hex-board");
+  if(!board)return;
+  const from=q.cells.map(c=>({x:c.x,y:c.y})),view=board.getAttribute("viewBox").split(" ").map(Number);
+  compactHexCells(q.cells);
+  const to=q.cells.map(c=>({x:c.x,y:c.y})),next=hexView(q.cells),still=window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+  const run=q.spread=(q.spread||0)+1,began=performance.now();
+  const frame=now=>{
+    if(!board.isConnected||q.spread!==run)return;
+    const part=still?1:Math.min(1,Math.max(0,now-began)/600),eased=1-(1-part)**3,mix=(a,b)=>a+(b-a)*eased;
+    board.setAttribute("viewBox",view.map((value,i)=>mix(value,next[i])).join(" "));
+    board.querySelectorAll(".hex-cell").forEach(g=>{const i=Number(g.dataset.hex);g.setAttribute("transform",`translate(${mix(from[i].x,to[i].x)*100} ${mix(from[i].y,to[i].y)*100})`);});
+    if(part<1)requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
 }
 function buildHexQuestion(words){
   const lists=shuffle([...words]).map(entry=>({word:entry.word,meaning:entry.meaning,letters:hexLetters(entry.word),found:false}));
@@ -5628,18 +5697,17 @@ function startHexQuiz(){
 }
 function renderHexQuestion(area){
   const q=quizSession.questions[quizSession.index];
-  const xs=q.cells.map(c=>c.x*100),ys=q.cells.map(c=>c.y*100),minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
-  const width=Math.max(400,maxX-minX+108),height=maxY-minY+120;
   const corners=[[0,-52],[45,-26],[45,26],[0,52],[-45,26],[-45,-26]].map(p=>p.join(",")).join(" ");
   // the cells are drawn in the order of the screen (top to bottom, left to right), so that the order of the elements does not give the words away
   const order=q.cells.map((_,i)=>i).sort((a,b)=>q.cells[a].y-q.cells[b].y||q.cells[a].x-q.cells[b].x);
-  area.innerHTML=`<div class="card quiz-card hex-card quiz-fill">
+  area.innerHTML=`<div class="card quiz-card hex-card">
     <div class="quiz-head-v91">
       <div class="hex-level">${esc(t("hexLevel").replace("{n}",quizSession.level))}</div>
       <ul class="hex-words">${q.words.map((w,i)=>`<li data-hex-word="${i}"${w.found?' class="found"':""}>${w.found?`<span${langAttr()}>${esc(w.word)}</span>`:`${esc(quizPrompt(w.meaning,w.word))} <small>(${w.letters.length})</small>`}</li>`).join("")}</ul>
       <div class="hex-typed" aria-live="polite"${langAttr()}></div>
     </div>
-    <svg class="hex-board" viewBox="${(minX+maxX)/2-width/2} ${(minY+maxY)/2-height/2} ${width} ${height}" role="group" aria-label="${esc(t("hexBoard"))}"${langAttr()}>${order.map(i=>{const c=q.cells[i];
+  </div><div class="card quiz-card hex-stage quiz-fill">
+    <svg class="hex-board" viewBox="${hexView(q.cells).join(" ")}" role="group" aria-label="${esc(t("hexBoard"))}"${langAttr()}>${order.map(i=>{const c=q.cells[i];
       return `<g class="hex-cell${c.gone?" gone":""}" data-hex="${i}"${c.gone?' aria-hidden="true"':' role="button" tabindex="0"'} aria-label="${esc(c.letter)}" transform="translate(${c.x*100} ${c.y*100})"><polygon points="${corners}"></polygon><text>${esc(c.letter)}</text></g>`;}).join("")}</svg>
   </div>`;
 }
@@ -5690,7 +5758,8 @@ function submitHexPath(){
   const reading=window.VocVocSpeech?.say(spokenForm(word.word))||Promise.resolve();
   Promise.all([new Promise(resolve=>setTimeout(resolve,500)),reading]).then(()=>{
     cells.forEach(g=>g?.classList.add("gone"));
-    if(!last||quizSession!==session)return;
+    if(quizSession!==session)return;
+    if(!last){setTimeout(()=>{if(quizSession===session&&session.questions[session.index]===q)spreadHexBoard(q);},400);return;}
     setTimeout(()=>{
       if(quizSession!==session)return;
       session.index++;session.answered=false;
@@ -5745,11 +5814,10 @@ function finishHexRound(session){
   session.offer=state.streak>=3&&state.level<HEX_MAX.length;
 }
 function renderHexResult(){
-  const percent=Math.floor(100*quizSession.hits/Math.max(1,quizSession.taps)),next=quizSession.level+1;
-  return `<div class="hex-result">
-    <div class="hex-level">${esc(t("hexLevel").replace("{n}",quizSession.level))}</div>
-    <div><strong>${percent}%</strong> ${esc(t("hexAccuracy"))}</div>
-    <div>${quizSession.score}/${quizSession.questions.length} ${esc(t("hexClean"))}</div>
+  const right=quizSession.hits,wrong=Math.max(0,quizSession.taps-quizSession.hits),percent=Math.floor(100*right/Math.max(1,quizSession.taps)),next=quizSession.level+1;
+  return `${renderScore(right,wrong,`${percent}%`,esc(t("hexAccuracy")),"100%")}
+  <div class="hex-result">
+    <div class="hex-level">${esc(t("hexLevel").replace("{n}",quizSession.level))} · ${quizSession.score}/${quizSession.questions.length} ${esc(t("hexClean"))}</div>
     ${quizSession.offer?`<div class="hex-offer"><p>${esc(t("hexLevelAsk").replace("{n}",next))}</p><button type="button" class="ui-button ui-button-success" data-hex-level="up">${esc(t("hexGoUp").replace("{n}",next))}</button><button type="button" class="ui-button ui-button-secondary" data-hex-level="stay">${esc(t("hexStay"))}</button></div>`:""}
   </div>`;
 }
@@ -5792,10 +5860,9 @@ function openQuizHistoryDetail(word){
   toggleHistoryDetail(word);
 }
 
-function renderQuizResult(){
-  if(!quizSession)return "";
-  const score=Math.max(0,Math.min(10,Number(quizSession.score)||0));
-  if(score===10){
+// The end of a test: a ring as wide as the page allows, or Bravo when nothing was wrong.
+function renderScore(right,wrong,center,label,sub){
+  if(!wrong){
     // Every piece goes its own way: a random direction and distance, slowly (about 2.5 to 4.5 seconds), and turns as it goes.
     const pieces=Array.from({length:40},()=>{
       const angle=Math.random()*Math.PI*2,reach=.35+Math.random()*.65;
@@ -5803,22 +5870,26 @@ function renderQuizResult(){
       const delay=(Math.random()*.4).toFixed(2),duration=(2.5+Math.random()*2).toFixed(2),rotate=Math.floor(Math.random()*360),spin=Math.floor(180+Math.random()*540)*(Math.random()<.5?-1:1);
       return `<i style="--dx:${dx}px;--dy:${dy}px;--delay:${delay}s;--duration:${duration}s;--rotate:${rotate}deg;--spin:${spin}deg"></i>`;
     }).join("");
-    return `<div class="quiz-perfect">
+    return `<div class="quiz-result-body"><div class="quiz-perfect">
       <div class="quiz-confetti" aria-hidden="true">${pieces}</div>
       <div class="quiz-bravo">${t("bravo")}</div>
-      <div class="quiz-perfect-sub">10/10</div>
-    </div>`;
+      <div class="quiz-perfect-sub">${sub}</div>
+    </div></div>`;
   }
-  const correctPct=score*10;
-  return `<div class="quiz-result-chart-wrap">
-    <div class="quiz-result-chart" style="--score-angle:${correctPct*3.6}deg" role="img" aria-label="${score} ${t("correct")}, ${10-score} ${t("wrong")}">
-      <div class="quiz-result-chart-center"><strong>${score}/10</strong><span>${t("correct")}</span></div>
+  return `<div class="quiz-result-body"><div class="quiz-result-chart-wrap">
+    <div class="quiz-result-chart" style="--score-angle:${360*right/(right+wrong)}deg" role="img" aria-label="${right} ${t("correct")}, ${wrong} ${t("wrong")}">
+      <div class="quiz-result-chart-center"><strong>${center}</strong><span>${label}</span></div>
     </div>
-    <div class="quiz-result-legend">
-      <span><i class="legend-dot correct"></i>${score} ${t("correct")}</span>
-      <span><i class="legend-dot wrong"></i>${10-score} ${t("wrong")}</span>
-    </div>
+  </div></div>
+  <div class="quiz-result-legend">
+    <span><i class="legend-dot correct"></i>${right} ${t("correct")}</span>
+    <span><i class="legend-dot wrong"></i>${wrong} ${t("wrong")}</span>
   </div>`;
+}
+function renderQuizResult(){
+  if(!quizSession)return "";
+  const score=Math.max(0,Math.min(10,Number(quizSession.score)||0));
+  return renderScore(score,10-score,`${score}/10`,t("correct"),"10/10");
 }
 // After each question the options are replaced: keep keyboard users in the quiz instead of dropping focus to the page start.
 function focusQuizControl(){
