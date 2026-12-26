@@ -18,7 +18,7 @@ const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminin
 // only a source written with Turkish respellings can give an English respelling
 const RESPELL={en:convert,fr:(text,options)=>{
   if(options.english)return enFr(text);
-  if(options.german)return trFr(text);
+  if(options.german||options.spanish)return trFr(text,{spanish:options.spanish});
   throw new Error('no French respelling for this source yet');
 }};
 const {convert:trFr}=require('./respell/tr-to-fr.js');

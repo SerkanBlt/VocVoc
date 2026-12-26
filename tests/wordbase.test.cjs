@@ -163,6 +163,7 @@ describe('The compact form and its content rules',()=>{
     const {convert}=require('../tools/respell/tr-to-fr.js');
     assert.equal(convert('gutın abınt, bite!'),'gou-teunne a-beunnt, bi-teu!');
     assert.equal(convert('ih bin in vin.'),'ikh binne inne vinne.');
+    assert.equal(convert('el anyo pasado, baho la mesa.',{spanish:true}),'èl a-gno pa-ssa-do, ba-kho la mé-ssa.');
   });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
