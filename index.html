@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.49.24">
+  <meta name="vocvoc-shell" content="1.49.25">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -1512,6 +1512,7 @@ textarea{
 }
 
 /* Confirmation modal stays centered and uses the shared panel family. */
+#appConfirmOverlay,
 #resetConfirmOverlay{
   display:none;
   position:fixed!important;
@@ -2644,6 +2645,23 @@ body{
       <div class="ui-panel-actions">
         <button type="button" class="ui-button ui-button-secondary" id="levelUpNoBtn" onclick="closeLevelUp(false)">Not now</button>
         <button type="button" class="ui-button ui-button-success" id="levelUpYesBtn" onclick="closeLevelUp(true)">Yes, move up</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- The app's own question in place of the browser's confirm() (pwa.js: appConfirm) -->
+<div id="appConfirmOverlay" class="modal-overlay confirm-overlay" role="alertdialog" aria-modal="true" aria-labelledby="appConfirmTitle" aria-describedby="appConfirmText">
+  <div class="confirm-panel ui-panel">
+    <div class="ui-panel-header">
+      <h3 class="ui-panel-title" id="appConfirmTitle"></h3>
+      <button type="button" class="ui-panel-close" id="appConfirmClose" onclick="closeAppConfirm(false)">×</button>
+    </div>
+    <div class="ui-panel-body">
+      <p class="confirm-copy" id="appConfirmText"></p>
+      <div class="ui-panel-actions">
+        <button type="button" class="ui-button ui-button-secondary" id="appConfirmCancelBtn" onclick="closeAppConfirm(false)"></button>
+        <button type="button" class="ui-button ui-button-danger" id="appConfirmBtn" onclick="closeAppConfirm(true)"></button>
       </div>
     </div>
   </div>
@@ -4105,6 +4123,7 @@ function syncPopupScrollLock(){
     document.getElementById("relatedWordPopup"),
     document.getElementById("archiveOverlay"),
     document.getElementById("flipOverlay"),
+    document.getElementById("appConfirmOverlay"),
     document.getElementById("resetConfirmOverlay"),
     document.getElementById("languageChangeOverlay"),
     document.getElementById("levelUpOverlay")
@@ -4124,7 +4143,7 @@ function syncPopupScrollLock(){
 }
 const popupLockObserver=new MutationObserver(syncPopupScrollLock);
 document.addEventListener("DOMContentLoaded",()=>{
-  ["modalOverlay","historyDetails","relatedWordPopup","archiveOverlay","flipOverlay","resetConfirmOverlay","languageChangeOverlay","levelUpOverlay"].forEach(id=>{
+  ["modalOverlay","historyDetails","relatedWordPopup","archiveOverlay","flipOverlay","appConfirmOverlay","resetConfirmOverlay","languageChangeOverlay","levelUpOverlay"].forEach(id=>{
     const el=document.getElementById(id);
     if(el)popupLockObserver.observe(el,{attributes:true,attributeFilter:["style","class","hidden"]});
   });

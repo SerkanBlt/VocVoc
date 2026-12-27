@@ -7,6 +7,7 @@
   const DIALOGS=[
     ['modalOverlay',()=>closeModal(),null],
     ['languageChangeOverlay',()=>cancelLearningLanguageChange(),'#languageChangeCancelBtn'],
+    ['appConfirmOverlay',()=>closeAppConfirm(false),'#appConfirmCancelBtn'],
     ['resetConfirmOverlay',()=>closeResetConfirmation(),'#resetCancelBtn'],
     ['archiveOverlay',()=>closeArchive(),null],
     ['historyDetails',()=>closeHistoryDetail(),null],
