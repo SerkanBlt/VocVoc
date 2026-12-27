@@ -255,6 +255,69 @@
       ]
     },
     {
+      "id": "en-es",
+      "target": "en",
+      "native": "es",
+      "version": 1,
+      "words": 3276,
+      "levels": {
+        "A1": 745,
+        "A2": 963,
+        "B1": 1568
+      },
+      "orderBytes": 30706,
+      "chunks": [
+        {
+          "id": "A1-01",
+          "level": "A1",
+          "words": 373,
+          "bytes": 148016
+        },
+        {
+          "id": "A1-02",
+          "level": "A1",
+          "words": 372,
+          "bytes": 122740
+        },
+        {
+          "id": "A2-01",
+          "level": "A2",
+          "words": 482,
+          "bytes": 184695
+        },
+        {
+          "id": "A2-02",
+          "level": "A2",
+          "words": 481,
+          "bytes": 167214
+        },
+        {
+          "id": "B1-01",
+          "level": "B1",
+          "words": 392,
+          "bytes": 156598
+        },
+        {
+          "id": "B1-02",
+          "level": "B1",
+          "words": 392,
+          "bytes": 170955
+        },
+        {
+          "id": "B1-03",
+          "level": "B1",
+          "words": 392,
+          "bytes": 178117
+        },
+        {
+          "id": "B1-04",
+          "level": "B1",
+          "words": 392,
+          "bytes": 157962
+        }
+      ]
+    },
+    {
       "id": "en-fr",
       "target": "en",
       "native": "fr",
@@ -755,6 +818,69 @@
           "level": "B1",
           "words": 394,
           "bytes": 153005
+        }
+      ]
+    },
+    {
+      "id": "fr-es",
+      "target": "fr",
+      "native": "es",
+      "version": 1,
+      "words": 3179,
+      "levels": {
+        "A1": 695,
+        "A2": 907,
+        "B1": 1577
+      },
+      "orderBytes": 32812,
+      "chunks": [
+        {
+          "id": "A1-01",
+          "level": "A1",
+          "words": 348,
+          "bytes": 151886
+        },
+        {
+          "id": "A1-02",
+          "level": "A1",
+          "words": 347,
+          "bytes": 128274
+        },
+        {
+          "id": "A2-01",
+          "level": "A2",
+          "words": 454,
+          "bytes": 227385
+        },
+        {
+          "id": "A2-02",
+          "level": "A2",
+          "words": 453,
+          "bytes": 170505
+        },
+        {
+          "id": "B1-01",
+          "level": "B1",
+          "words": 395,
+          "bytes": 230119
+        },
+        {
+          "id": "B1-02",
+          "level": "B1",
+          "words": 394,
+          "bytes": 183863
+        },
+        {
+          "id": "B1-03",
+          "level": "B1",
+          "words": 394,
+          "bytes": 156763
+        },
+        {
+          "id": "B1-04",
+          "level": "B1",
+          "words": 394,
+          "bytes": 150510
         }
       ]
     },
