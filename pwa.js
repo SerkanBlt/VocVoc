@@ -42,10 +42,10 @@ async function withExtras(backup){
   try{const inbox=await window.VocVocAI?.listMessages?.();if(inbox)extras.inbox=inbox;}catch(error){console.warn('VocVoc could not read the inbox for the backup',error);}   // the words must not be lost for it
   return Object.keys(extras).length?{...backup,extras}:backup;
 }
-// A backup made before these were in it says nothing about them: what is there stays.
+// The statistics are always those of the file: a file without them (an old or a recovery copy) starts them afresh from its words. The rest, if absent, stays.
 async function restoreExtras(extras){
   try{
-    if(extras?.activity)window.VocVocScreens?.restoreActivity?.(extras.activity);
+    if(extras?.activity)window.VocVocScreens?.restoreActivity?.(extras.activity);else window.VocVocScreens?.resetActivity?.();
     if(extras?.watch)window.VocVocScreens?.restoreWatch?.(extras.watch);
     if(extras?.prefs)window.VocVocScreens?.restorePrefs?.(extras.prefs);
     if(extras?.mistakes)await window.VocVocAI?.restoreMistakes?.(extras.mistakes);

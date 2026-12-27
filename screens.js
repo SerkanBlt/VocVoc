@@ -411,7 +411,7 @@
   const hexState=()=>{try{return VocVocStats.cleanHex(JSON.parse(store.get(HEX_STATE_KEY)||'null'));}catch(_){return {};}};
   const exportActivity=()=>{let record;try{record=VocVocStats.normalizeRecord(JSON.parse(store.get(ACTIVITY_KEY)||'null'));}catch(_){record=VocVocStats.normalizeRecord(null);}
     const hex=hexState();return Object.keys(hex).length?{...record,hex}:record;};
-  const restoreActivity=record=>{const hex=VocVocStats.cleanHex(record?.hex);if(Object.keys(hex).length)store.set(HEX_STATE_KEY,JSON.stringify(hex));store.set(ACTIVITY_KEY,JSON.stringify(VocVocStats.normalizeRecord(record)));};
+  const restoreActivity=record=>{const hex=VocVocStats.cleanHex(record?.hex);if(Object.keys(hex).length)store.set(HEX_STATE_KEY,JSON.stringify(hex));else store.remove(HEX_STATE_KEY);store.set(ACTIVITY_KEY,JSON.stringify(VocVocStats.normalizeRecord(record)));};
   // So does the Watch/Listen list, with the record of the default links already offered (a deleted one must not come back). What is restored is checked when it is read.
   const storedList=key=>{try{const value=JSON.parse(store.get(key)||'[]');return Array.isArray(value)?value:[];}catch(_){return [];}};
   const exportWatch=()=>({items:storedList(WATCH_KEY),seen:storedList(WATCH_SEEN_KEY)});
