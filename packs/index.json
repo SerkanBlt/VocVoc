@@ -409,14 +409,15 @@
       "id": "en-es",
       "target": "en",
       "native": "es",
-      "version": 1,
-      "words": 3276,
+      "version": 2,
+      "words": 5276,
       "levels": {
         "A1": 745,
         "A2": 963,
-        "B1": 1568
+        "B1": 1568,
+        "B2": 2000
       },
-      "orderBytes": 30706,
+      "orderBytes": 53109,
       "chunks": [
         {
           "id": "A1-01",
@@ -465,6 +466,30 @@
           "level": "B1",
           "words": 392,
           "bytes": 157962
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 500,
+          "bytes": 281025
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 500,
+          "bytes": 261435
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 500,
+          "bytes": 250283
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 500,
+          "bytes": 257079
         }
       ]
     },
@@ -560,14 +585,15 @@
       "id": "en-it",
       "target": "en",
       "native": "it",
-      "version": 1,
-      "words": 3276,
+      "version": 2,
+      "words": 5276,
       "levels": {
         "A1": 745,
         "A2": 963,
-        "B1": 1568
+        "B1": 1568,
+        "B2": 2000
       },
-      "orderBytes": 30706,
+      "orderBytes": 53109,
       "chunks": [
         {
           "id": "A1-01",
@@ -616,6 +642,30 @@
           "level": "B1",
           "words": 392,
           "bytes": 157459
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 500,
+          "bytes": 282775
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 500,
+          "bytes": 264350
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 500,
+          "bytes": 251373
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 500,
+          "bytes": 257872
         }
       ]
     },

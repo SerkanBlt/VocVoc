@@ -1,4 +1,4 @@
-{"format":2,"id":"en-es","chunk":"A1-02","level":"A1","version":1,"words":[
+{"format":2,"id":"en-es","chunk":"A1-02","level":"A1","version":2,"words":[
 {"word":"doctor","type":"sustantivo","meaning":"médico; doctor","synonyms":["physician"],"examples":[{"text":"The doctor is in her office.","phonetic":"de dakter is in jer ofis.","translation":"La doctora está en su consulta."},{"text":"I need to see a doctor.","phonetic":"ai nid te si a dakter.","translation":"Necesito ver a un médico."}]},
 {"word":"head","type":"sustantivo","meaning":"cabeza","examples":[{"text":"My head hurts.","phonetic":"mai jed jerts.","translation":"Me duele la cabeza."},{"text":"He nodded his head.","phonetic":"ji naded jis jed.","translation":"Él asintió con la cabeza."}]},
 {"word":"face","type":"sustantivo","meaning":"cara; rostro","examples":[{"text":"Wash your face, please.","phonetic":"uash ior feis, plis.","translation":"Lávate la cara, por favor."},{"text":"She has a kind face.","phonetic":"shi jas a kaind feis.","translation":"Ella tiene un rostro amable."}]},
