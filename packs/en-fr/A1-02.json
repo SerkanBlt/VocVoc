@@ -1,4 +1,4 @@
-{"format":2,"id":"en-fr","chunk":"A1-02","level":"A1","version":1,"words":[
+{"format":2,"id":"en-fr","chunk":"A1-02","level":"A1","version":2,"words":[
 {"word":"doctor","type":"nom","meaning":"médecin; docteur","synonyms":["physician"],"examples":[{"text":"The doctor is in her office.","phonetic":"ze dakteur iz ine heur ofis.","translation":"Le médecin est dans son cabinet."},{"text":"I need to see a doctor.","phonetic":"aï nid te si e dakteur.","translation":"J'ai besoin de voir un médecin."}]},
 {"word":"head","type":"nom","meaning":"tête","examples":[{"text":"My head hurts.","phonetic":"maï hèd heurts.","translation":"J'ai mal à la tête."},{"text":"He nodded his head.","phonetic":"hi naded hiz hèd.","translation":"Il a hoché la tête."}]},
 {"word":"face","type":"nom","meaning":"visage; figure","examples":[{"text":"Wash your face, please.","phonetic":"ouach yor féïs, pliz.","translation":"Lave-toi le visage, s'il te plaît."},{"text":"She has a kind face.","phonetic":"chi haz e kaïnd féïs.","translation":"Elle a un visage bienveillant."}]},

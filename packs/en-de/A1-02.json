@@ -1,4 +1,4 @@
-{"format":2,"id":"en-de","chunk":"A1-02","level":"A1","version":1,"words":[
+{"format":2,"id":"en-de","chunk":"A1-02","level":"A1","version":2,"words":[
 {"word":"doctor","type":"Nomen","meaning":"Arzt; Doktor","synonyms":["physician"],"examples":[{"text":"The doctor is in her office.","phonetic":"se dakter is in hör ofis.","translation":"Die Ärztin ist in ihrer Praxis."},{"text":"I need to see a doctor.","phonetic":"ai nied te ßie e dakter.","translation":"Ich muss zum Arzt."}]},
 {"word":"head","type":"Nomen","meaning":"Kopf","examples":[{"text":"My head hurts.","phonetic":"mai hed hörts.","translation":"Mein Kopf tut weh."},{"text":"He nodded his head.","phonetic":"hie naded his hed.","translation":"Er nickte."}]},
 {"word":"face","type":"Nomen","meaning":"Gesicht","examples":[{"text":"Wash your face, please.","phonetic":"uasch jor fejs, plies.","translation":"Wasch dir bitte das Gesicht."},{"text":"She has a kind face.","phonetic":"schie häs e kaind fejs.","translation":"Sie hat ein freundliches Gesicht."}]},
