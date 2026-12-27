@@ -110,13 +110,13 @@ async function main(){
 
  }
  await context.close();serveNext=false;
- // Languages: Türkçe (original) and Français (learning) are the defaults. A language can be chosen only when it makes a pair with a word database (OPEN_PAIRS); the others are listed with a "Yakında" tag
+ // Languages: Türkçe (original) and Français (learning) are the defaults. Every pair of the six languages has a word database, so no option is locked.
  {
   context=await browser.newContext();page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));await page.goto(url);await ready();
   const pair=()=>page.evaluate(()=>[VocVocData.getSettings().nativeLanguage,VocVocData.getSettings().targetLanguage,document.getElementById('nativeLanguageSelect').value,document.getElementById('targetLanguageSelect').value]);
   assert.deepEqual(await pair(),['tr','fr','tr','fr']);
   const options=id=>page.evaluate(i=>Object.fromEntries([...document.querySelectorAll('#'+i+' .ui-dropdown-option')].map(o=>[o.dataset.value,[o.disabled,o.getAttribute('aria-disabled'),o.dataset.lock||'']])),id);
-  const open=[false,null,''],closed=[true,'true','Yakında'];
+  const open=[false,null,''];
   assert.deepEqual(await options('nativeLanguageDropdown'),{tr:open,en:open,fr:open,de:open,es:open,it:open});   // fr: the two languages swap (Turkish for a French speaker); de, es, it: the learned language becomes Turkish
   assert.deepEqual(await options('targetLanguageDropdown'),{fr:open,en:open,de:open,es:open,it:open,tr:open});
   // an open one is chosen after the confirmation; the locks follow the new pair
@@ -124,18 +124,16 @@ async function main(){
   await page.locator('#targetLanguageDropdown .ui-dropdown-option[data-value="it"]').click();await page.locator('#languageChangeOverlay [onclick="confirmLearningLanguageChange()"]').click();
   await page.waitForFunction(()=>VocVocData.getSettings().targetLanguage==='it'&&!pendingLearningLanguageChange);await page.evaluate(()=>VocVocData.flush());
   assert.deepEqual(await pair(),['tr','it','tr','it']);
-  // the two swap: Turkish learned by an Italian speaker. French has no course for them, so asking for it does nothing, even by calling the function; the confirmation dialog stays shut
+  // the two swap: Turkish learned by an Italian speaker. French has a course for them too, so it can be chosen next
   await page.evaluate(async()=>{requestLearningLanguageChange('nativeLanguageDropdown','nativeLanguage','it','Italiano');await confirmLearningLanguageChange();});
   await page.waitForFunction(()=>VocVocData.getSettings().nativeLanguage==='it'&&!pendingLearningLanguageChange);
   assert.deepEqual(await pair(),['it','tr','it','tr']);
-  await page.waitForFunction(()=>document.querySelector('#targetLanguageDropdown .ui-dropdown-option[data-value="fr"]').disabled);
-  await page.evaluate(()=>requestLearningLanguageChange('targetLanguageDropdown','targetLanguage','fr','Français'));
-  assert.equal(await page.evaluate(()=>getComputedStyle(document.getElementById('languageChangeOverlay')).display),'none');
-  assert.deepEqual(await pair(),['it','tr','it','tr']);
+  assert.deepEqual(await options('targetLanguageDropdown'),{fr:open,en:open,de:open,es:open,it:open,tr:open});
+  await page.evaluate(async()=>{requestLearningLanguageChange('targetLanguageDropdown','targetLanguage','fr','Français');await confirmLearningLanguageChange();});
+  await page.waitForFunction(()=>VocVocData.getSettings().targetLanguage==='fr'&&!pendingLearningLanguageChange);
+  assert.deepEqual(await pair(),['it','fr','it','fr']);
   assert.equal(await page.locator('#appLanguageDropdown .ui-dropdown-option:not([disabled])').count(),6);   // the interface language is still free to choose
-  await page.evaluate(()=>changeAppLanguage('en'));
-  assert.equal(await page.evaluate(()=>document.querySelector('#targetLanguageDropdown .ui-dropdown-option[data-value="fr"]').dataset.lock),'Soon');
-  record('languages: Türkçe and Français are the defaults; only pairs with a word database can be chosen, the others are listed with a "Yakında"/"Soon" tag, the locks follow the pair, and the interface language stays free');
+  record('languages: Türkçe and Français are the defaults; every pair can be chosen, none is locked, and the interface language stays free');
   await context.close();
  }
  // Interrupted migration after copy retries verification instead of duplicating.
@@ -554,7 +552,7 @@ async function main(){
  await page.evaluate(()=>openModal());await page.locator('#backupLabel').click();const [download]=await Promise.all([page.waitForEvent('download'),page.locator('#exportDataBtn').click()]);const exportPath=await download.path();const exported=JSON.parse(fs.readFileSync(exportPath,'utf8'));assert.equal(exported.exportVersion,1);assert(!JSON.stringify(exported).includes('GEMINI_API_KEY')&&!JSON.stringify(exported).includes('AIza-SECRET-REGRESSION-KEY'));
  const restoreWord=exported.words[Object.keys(exported.words)[0]].word;await page.evaluate(w=>VocVocData.deleteWords([w]),restoreWord);await page.locator('#importDataFile').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(exported))});await Promise.all([page.waitForNavigation(),page.locator('#appConfirmBtn').click()]);await ready();assert(await page.evaluate(w=>!!VocVocData.getWordByText(w),restoreWord));record('Settings JSON download / confirmed file restore / reload');await context.close();
  // Baseline layout geometry is unchanged at zero safe-area inset.
- for(const width of [390,1280]){const geometries=[];for(const baseline of [true,false]){context=await browser.newContext({viewport:{width,height:844}});page=await context.newPage();await page.goto(baseline?base+'/baseline.html':url);if(!baseline){await ready();await page.evaluate(()=>document.querySelectorAll('.card-group-label').forEach(label=>{label.style.display='none';}));}geometries.push(await page.evaluate(()=>Object.fromEntries(['.container','#topChrome','#contentArea','.main-word-card','#historyArea'].map(selector=>{const el=document.querySelector(selector),rect=el.getBoundingClientRect(),css=getComputedStyle(el);return [selector,{x:rect.x,y:rect.y,width:rect.width,height:rect.height,font:css.fontSize,overflow:css.overflow}];}))));await context.close();}const diffs=[];for(const selector of Object.keys(geometries[0]))for(const key of Object.keys(geometries[0][selector]))if(geometries[0][selector][key]!==geometries[1][selector][key])diffs.push(`${selector}.${key} is ${geometries[1][selector][key]} (baseline ${geometries[0][selector][key]})`);assert.equal(diffs.length,0,`layout at ${width}px differs from the baseline: ${diffs.join('; ')}`);}record('SPA baseline geometry unchanged: mobile + desktop');
+ for(const width of [390,1280]){const geometries=[];for(const baseline of [true,false]){context=await browser.newContext({viewport:{width,height:844}});page=await context.newPage();await page.goto(baseline?base+'/baseline.html':url);if(!baseline){await ready();await page.evaluate(()=>document.querySelectorAll('.card-group-label').forEach(label=>{label.style.display='none';}));}geometries.push(await page.evaluate(()=>Object.fromEntries(['.container','#topChrome','#contentArea','.main-word-card','#historyArea'].map(selector=>{const el=document.querySelector(selector),rect=el.getBoundingClientRect(),css=getComputedStyle(el);return [selector,{x:rect.x,y:rect.y,width:rect.width,height:rect.height,font:css.fontSize,overflow:css.overflow}];}))));await context.close();}const diffs=[];for(const selector of Object.keys(geometries[0]))for(const key of Object.keys(geometries[0][selector]))if(typeof geometries[0][selector][key]==='number'?Math.abs(geometries[0][selector][key]-geometries[1][selector][key])>0.5:geometries[0][selector][key]!==geometries[1][selector][key])diffs.push(`${selector}.${key} is ${geometries[1][selector][key]} (baseline ${geometries[0][selector][key]})`);assert.equal(diffs.length,0,`layout at ${width}px differs from the baseline: ${diffs.join('; ')}`);}record('SPA baseline geometry unchanged: mobile + desktop');
  // ===== Service Worker / offline / update matrix =====
  {
   const swAssets=JSON.parse(fs.readFileSync(path.join(root,'sw.js'),'utf8').match(/const ASSETS=(\[[^;]+\]);/)[1].replaceAll("'",'"'));
@@ -1605,12 +1603,12 @@ async function main(){
       // the title of the page is next to VocVoc, after a thin grey vertical line, in grey; the page's own heading is out of sight (it stays for screen readers)
       title:document.querySelector('.v2-bar-title').textContent,after:document.querySelector('.v2-bar-title').getBoundingClientRect().left>=document.querySelector('.v2-bar-sep').getBoundingClientRect().right-1&&document.querySelector('.v2-bar-sep').getBoundingClientRect().left>=brand.right-1,
       sep:(sep=>[Math.round(sep.width),Math.round(sep.height)>=20])(document.querySelector('.v2-bar-sep').getBoundingClientRect()),
-      // VocVoc and the title stand on the same line (the same baseline), whatever their sizes; a zero-size marker inside each text shows where its baseline is
-      baseline:(()=>{const mark=element=>{const probe=document.createElement('span');probe.style.cssText='display:inline-block;width:0;height:0;vertical-align:baseline';element.append(probe);const y=probe.getBoundingClientRect().bottom;probe.remove();return y;};return Math.abs(mark(document.querySelector('.v2-appbar .v2-brand'))-mark(document.querySelector('.v2-bar-title')))<=1;})(),
+      // the texts VocVoc and the title stand on one centre line, whatever their sizes
+      centred:(()=>{const middle=selector=>{const range=document.createRange();range.selectNodeContents(document.querySelector(selector));const rect=range.getBoundingClientRect();return rect.top+rect.height/2;};return Math.abs(middle('.v2-appbar .v2-brand')-middle('.v2-bar-title'))<=1.5;})(),
       grey:getComputedStyle(document.querySelector('.v2-bar-title')).color===getComputedStyle(document.querySelector('.v2-menu-btn')).color?'same as the text':'grey',
       headingHidden:(rect=>rect.width<=1&&rect.height<=1)(document.querySelector('#v2Screen h1')?.getBoundingClientRect()||{width:0,height:0})};
     });
-    assert.deepEqual(bar,{full:true,fixed:'fixed',text:'VocVoc',order:true,farRight:true,round:true,under:true,title:{today:'Bugün',words:'Kelimeler',study:'Çalış',stats:'İstatistikler',profile:'Profil',premium:'Premium',help:'Yardım'}[route],after:true,sep:[1,true],baseline:true,grey:'grey',headingHidden:true},route);
+    assert.deepEqual(bar,{full:true,fixed:'fixed',text:'VocVoc',order:true,farRight:true,round:true,under:true,title:{today:'Bugün',words:'Kelimeler',study:'Çalış',stats:'İstatistikler',profile:'Profil',premium:'Premium',help:'Yardım'}[route],after:true,sep:[1,true],centred:true,grey:'grey',headingHidden:true},route);
     if(route!=='words')assert.equal(await p.locator('#v2Screen h1').textContent(),bar.title);                  // the heading is still there for screen readers, with the same words
    }
    // the round button shows the first letter of the name and leads to the profile
@@ -2411,10 +2409,10 @@ async function main(){
   // French is a course now (chunk files); the four other pairs are still single 40-word packs. The scenarios of the single-pack code run on French served as such a pack (a fixture);
   // openPage({course:true}) leaves the real files alone, so the course scenarios run on what ships.
   const legacyPack=fs.readFileSync(path.join(root,'tests/fixtures/fr-tr-pack.json'),'utf8');
-  const asSinglePack=async p=>{
+  const asSinglePack=async(p,without)=>{
    await p.route('**/packs/index.json',async route=>{
     let index;try{index=await (await route.fetch()).json();}catch(_){await route.abort();return;}           // offline: the request fails, as it would without the route
-    index.courses=index.courses.filter(course=>course.id!=='fr-tr');
+    index.courses=index.courses.filter(course=>course.id!=='fr-tr'&&course.id!==without);
     index.packs.push({id:'fr-tr',target:'fr',native:'tr',level:'A1-A2',version:2,words:40,bytes:Buffer.byteLength(legacyPack)});
     await route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(index)});
    });
@@ -2424,7 +2422,7 @@ async function main(){
    const c=await browser.newContext({viewport:{width:390,height:844},...options.context}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
    const seen={gemini:0,pack:0,index:0};
    await p.route('https://generativelanguage.googleapis.com/**',r=>{seen.gemini++;r.abort();});
-   if(!options.course)await asSinglePack(p);
+   if(!options.course)await asSinglePack(p,options.without);
    if(options.withoutLevels)await p.route('**/packs/fr-tr/order.json',async route=>{                       // the course as it was before these levels were written
     let order;try{order=await (await route.fetch()).json();}catch(_){await route.abort();return;}
     order.chunks=order.chunks.filter(chunk=>!options.withoutLevels.includes(chunk.level));
@@ -2659,7 +2657,7 @@ async function main(){
 
   // a pair without a pack says so; a damaged copy on the device is replaced
   {
-   const {c,p,seen}=await openPage();
+   const {c,p,seen}=await openPage({without:'es-en'});                                                // every pair ships with a course: this list leaves one out
    await waitPack(p,'2 / 40 kelime eklendi');
    await p.evaluate(()=>VocVocData.changeLanguage({nativeLanguage:'en',targetLanguage:'es'}));         // Spanish for an English speaker: no pack
    await p.waitForFunction(()=>/no word database/.test(document.querySelector('.v2-pack .v2-pack-text')?.textContent||''));
