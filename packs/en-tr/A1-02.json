@@ -1,4 +1,4 @@
-{"format":2,"id":"en-tr","chunk":"A1-02","level":"A1","version":1,"words":[
+{"format":2,"id":"en-tr","chunk":"A1-02","level":"A1","version":2,"words":[
 {"word":"doctor","type":"isim","meaning":"doktor; hekim","synonyms":["physician"],"examples":[{"text":"The doctor is in her office.","phonetic":"zı daktır iz in hör ofis","translation":"Doktor ofisinde."},{"text":"I need to see a doctor.","phonetic":"ay nid tı si ı daktır","translation":"Bir doktora görünmem lazım."}]},
 {"word":"head","type":"isim","meaning":"baş; kafa","examples":[{"text":"My head hurts.","phonetic":"may hed hörts","translation":"Başım ağrıyor."},{"text":"He nodded his head.","phonetic":"hi nadid hiz hed","translation":"Başını salladı."}]},
 {"word":"face","type":"isim","meaning":"yüz; surat","examples":[{"text":"Wash your face, please.","phonetic":"vaş yor feys, pliz","translation":"Lütfen yüzünü yıka."},{"text":"She has a kind face.","phonetic":"şi hez ı kaynd feys","translation":"Yüzü nazik görünüyor."}]},
