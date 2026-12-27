@@ -1264,14 +1264,15 @@
       "id": "fr-es",
       "target": "fr",
       "native": "es",
-      "version": 1,
-      "words": 3179,
+      "version": 2,
+      "words": 5226,
       "levels": {
         "A1": 695,
         "A2": 907,
-        "B1": 1577
+        "B1": 1577,
+        "B2": 2047
       },
-      "orderBytes": 32812,
+      "orderBytes": 55611,
       "chunks": [
         {
           "id": "A1-01",
@@ -1320,6 +1321,36 @@
           "level": "B1",
           "words": 394,
           "bytes": 150510
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 410,
+          "bytes": 193715
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 410,
+          "bytes": 198845
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 409,
+          "bytes": 195664
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 409,
+          "bytes": 199737
+        },
+        {
+          "id": "B2-05",
+          "level": "B2",
+          "words": 409,
+          "bytes": 180888
         }
       ]
     },
@@ -1327,14 +1358,15 @@
       "id": "fr-it",
       "target": "fr",
       "native": "it",
-      "version": 1,
-      "words": 3179,
+      "version": 2,
+      "words": 5226,
       "levels": {
         "A1": 695,
         "A2": 907,
-        "B1": 1577
+        "B1": 1577,
+        "B2": 2047
       },
-      "orderBytes": 32812,
+      "orderBytes": 55611,
       "chunks": [
         {
           "id": "A1-01",
@@ -1383,6 +1415,36 @@
           "level": "B1",
           "words": 394,
           "bytes": 149350
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 410,
+          "bytes": 194069
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 410,
+          "bytes": 198951
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 409,
+          "bytes": 195898
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 409,
+          "bytes": 200013
+        },
+        {
+          "id": "B2-05",
+          "level": "B2",
+          "words": 409,
+          "bytes": 181428
         }
       ]
     },
