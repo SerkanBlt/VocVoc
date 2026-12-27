@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.49.26">
+  <meta name="vocvoc-shell" content="1.49.27">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -2603,7 +2603,7 @@ body{
         </div>
       </div>
 
-      <details id="backupControls" class="settings-row"><summary id="backupLabel">JSON backup</summary><p id="persistNotice" class="settings-hint" role="status" hidden></p><div class="ui-panel-actions"><button type="button" id="exportDataBtn" class="ui-button ui-button-secondary" onclick="exportVocVocData()">Export</button><button type="button" id="importDataBtn" class="ui-button ui-button-secondary" onclick="document.getElementById('importDataFile').click()">Import</button><button type="button" id="recoveryDataBtn" class="ui-button ui-button-secondary" onclick="exportRecoveryBackup()">↶ JSON</button><input id="importDataFile" type="file" accept="application/json,.json" hidden onchange="importVocVocData(this)"></div></details>
+      <details id="backupControls" class="settings-row"><summary id="backupLabel">JSON backup</summary><p id="persistNotice" class="settings-hint" role="status" hidden></p><div class="ui-panel-actions"><button type="button" id="exportDataBtn" class="ui-button ui-button-secondary" onclick="exportVocVocData()">Export</button><button type="button" id="importDataBtn" class="ui-button ui-button-secondary" onclick="document.getElementById('importDataFile').click()">Import</button><input id="importDataFile" type="file" accept="application/json,.json" hidden onchange="importVocVocData(this)"></div></details>
       <div class="settings-row">
         <label id="archiveShowLabel" for="archiveShowBtn">Show archive</label>
         <button type="button" id="archiveShowBtn" class="ui-button ui-button-secondary" onclick="openArchive()">Open</button>
@@ -3385,7 +3385,7 @@ const VocVocData=(()=>{
     repairMissingProgress:asynchronous(repairMissingProgress),restoreArchived:asynchronous(restoreArchived),
     // Bulk deletion (more than one word) also keeps the recovery copy; a single-word delete does not.
     deleteWords:words=>transaction(deleteWords,[words],{backup:()=>new Set((words||[]).map(String)).size>1}),addDailyUsage:asynchronous(addDailyUsage),
-    // Reset and language change delete every word: keep a recovery copy (the "↶ JSON" export) when there is data.
+    // Reset and language change delete every word: keep a recovery copy (kept in the database, no button in Settings) when there is data.
     clearProgressAndWords:()=>transaction(clearProgressAndWords,[],{backup:hasWords}),
     changeLanguage:patch=>transaction(()=>{updateSettings(patch);clearProgressAndWords();},[],{backup:hasWords}),
     saveAndTouch:(data,alias,guard)=>transaction(()=>{const id=saveWord(data,alias);if(id)touchWord(data.word);return id;},[],{guard}),

@@ -545,8 +545,8 @@ async function main(){
   await page.evaluate(w=>VocVocData.deleteWords(w),[names[1],names[2]]);
   assert.deepEqual(Object.keys(JSON.parse(await recoveryOf())).sort(),idsBefore.sort()); // copy = state right before the bulk delete
   assert.equal(Object.keys(JSON.parse(await dump()).words).length,idsBefore.length-2);
-  const [recoveryDownload]=await Promise.all([page.waitForEvent('download'),page.locator('#recoveryDataBtn').click()]);
-  const recoveryFile=fs.readFileSync(await recoveryDownload.path(),'utf8'),recovered=JSON.parse(recoveryFile);
+  assert.equal(await page.locator('#recoveryDataBtn').count(),0); // the copy stays in the database, Settings has no button for it
+  const recoveryFile=await page.evaluate(async()=>JSON.stringify(await VocVocData.recoveryExport())),recovered=JSON.parse(recoveryFile);
   assert(!recoveryFile.includes(KEY));assert.equal(recovered.exportVersion,1);assert(Object.values(recovered.words).some(w=>w.word===names[1]));
   record('API key absent from exports; bulk delete keeps a secret-free recovery copy');
   await page.evaluate(()=>{document.getElementById('backupControls').open=false;closeModal();}); // leave the UI as the next scenario expects
