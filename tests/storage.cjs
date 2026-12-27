@@ -127,6 +127,9 @@ describe('Backup files (parseBackup)',()=>{
     assert.equal(parsed.extras.inbox[0].id,'m1');assert.equal(parsed.db.extras,undefined);
     assert.equal(storage.parseBackup(text(good)).extras,null);
     assert.equal(storage.parseBackup(text({...good,extras:{watch:{items:[{id:'w1',url:'https://example.com/'}],seen:[]}}})).extras.watch.items.length,1);
+    const more=storage.parseBackup(text({...good,extras:{prefs:{VOCVOC_FLIP_SECONDS:'4'},mistakes:[{id:'e1',at:'2026-01-01T00:00:00.000Z'}]}}));
+    assert.equal(more.extras.prefs.VOCVOC_FLIP_SECONDS,'4');assert.equal(more.extras.mistakes.length,1);
+    rejects('setting is no text',text({...good,extras:{prefs:{x:1}}}));rejects('mistake log is no list',text({...good,extras:{mistakes:{}}}));
     rejects('watch list is no list',text({...good,extras:{watch:{items:{},seen:[]}}}));
     rejects('unknown extra',text({...good,extras:{secrets:{}}}));rejects('inbox is no list',text({...good,extras:{inbox:{}}}));rejects('message without id',text({...good,extras:{inbox:[{createdAt:'x'}]}}));
   });

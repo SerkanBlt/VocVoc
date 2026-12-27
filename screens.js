@@ -419,7 +419,12 @@
     store.set(WATCH_KEY,JSON.stringify((Array.isArray(watch?.items)?watch.items:[]).filter(item=>item&&typeof item.id==='string'&&typeof item.url==='string').slice(0,200)));
     store.set(WATCH_SEEN_KEY,JSON.stringify((Array.isArray(watch?.seen)?watch.seen:[]).filter(url=>typeof url==='string').slice(0,5000)));
   };
-  window.VocVocScreens=Object.freeze({TEXT,PAGES,resetActivity,exportActivity,restoreActivity,exportWatch,restoreWatch});
+  // And the choices of reading aloud and the small settings of the pages. Only these names: never a key of an AI service or the profile.
+  const PREF_KEYS=/^VOCVOC_(VOICE_V1|SPEECH_SPEED_V1|SPEECH_ARTICLE_V1|QUIZ_SOUND_V1|FLIP_SECONDS|WATCH_SORT_V1|WATCH_COLLAPSED_V1|PREF_[A-Za-z0-9_.-]+)$/;
+  const prefNames=()=>{try{return Object.keys(localStorage).filter(key=>PREF_KEYS.test(key));}catch(_){return [];}};
+  const exportPrefs=()=>Object.fromEntries(prefNames().map(key=>[key,store.get(key)]));
+  const restorePrefs=prefs=>{prefNames().forEach(key=>store.remove(key));for(const [key,value] of Object.entries(prefs||{}))if(PREF_KEYS.test(key)&&typeof value==='string')store.set(key,value);};
+  window.VocVocScreens=Object.freeze({TEXT,PAGES,resetActivity,exportActivity,restoreActivity,exportWatch,restoreWatch,exportPrefs,restorePrefs});
 
   if(!enabled)return;
 

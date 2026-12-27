@@ -83,6 +83,15 @@
     for(const m of await wrap(store.getAll()))if(set.has(m.id)){m.reported=true;store.put(m);}
     await done(tx);
   }
+  // Restoring a backup: the log becomes what the file holds (the newest MAX_MISTAKES well formed records).
+  async function restoreMistakes(items){
+    const list=(Array.isArray(items)?items:[]).filter(m=>m&&typeof m.id==='string'&&m.id&&typeof m.at==='string'&&AREAS.includes(m.area))
+      .map(m=>({id:clip(m.id,80),at:clip(m.at,40),area:m.area,said:clip(m.said,300),better:clip(m.better,300),note:clip(m.note,300),word:clip(m.word,80),reported:m.reported===true}))
+      .sort((a,b)=>b.at.localeCompare(a.at)).slice(0,MAX_MISTAKES);
+    const db=await open(),tx=db.transaction(MIS,'readwrite'),store=tx.objectStore(MIS);
+    store.clear();for(const item of list)store.put(item);
+    await done(tx);
+  }
   async function clearMistakes(){const db=await open(),tx=db.transaction(MIS,'readwrite');tx.objectStore(MIS).clear();await done(tx);}
 
   /* ---------- the user's own key ---------- */
@@ -166,7 +175,7 @@
     return message;
   }
 
-  const api=Object.freeze({AREAS,userKey,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,restoreInbox,logMistakes,listMistakes,markReported,clearMistakes,call,context,analyzeMistakes,
+  const api=Object.freeze({AREAS,userKey,addMessage,listMessages,unreadCount,markRead,removeMessage,clearInbox,restoreInbox,logMistakes,listMistakes,markReported,clearMistakes,restoreMistakes,call,context,analyzeMistakes,
     available:()=>true,connected});
   root.VocVocAI=api;
   if(typeof module!=='undefined'&&module.exports)module.exports=api;
