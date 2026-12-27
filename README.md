@@ -243,6 +243,7 @@ Dört özellik: **Sohbet odası** (kelimelerinle sesli sohbet; sonunda değerlen
 - **Yedeğin kapsamı (1.49.23):** JSON yedeğine artık seslendirme seçimleri, sayfa tercihleri (test sesi, Flip hızı, liste sıralama ve kapalı gruplar) ve yapay zeka hata günlüğü de girer; API anahtarı ve profil girmez.
 - **Geri yüklemede istatistikler (1.49.24):** yedek geri yüklenince cihazdaki eski istatistikler kalmaz; dosyadakiler gelir (dosyada yoksa kelimelerden yeniden hesaplanır).
 - **Uygulamanın kendi onay penceresi (1.49.25):** yedek geri yükleme onayı tarayıcı mesajı yerine uygulama penceresiyle sorulur.
+- **Menü ikonlarının hizası (1.49.26):** İstatistik, Bugün ve Profil ikonları yazılarıyla ortalandı.
 - **Yerel deneme:** `node tools/ai-dev-server.js` klasörü ve uç noktayı sunar; anahtarsız örnek yanıtlar (`AI_MOCK=1`) verir, `ANTHROPIC_API_KEY` verilirse gerçek servisi kullanır.
 - **Depolama:** Gelen kutusu ve hata günlüğü ayrı bir IndexedDB'dedir (`VOCVOC_INBOX`, `messages` ve `mistakes`; en çok 200 mesaj, 500 hata). Yedeğe girmez, ilerleme sıfırlamasından etkilenmez.
 - **Ses:** Konuşmayı yazıya ve yazıyı sese tarayıcının Web Speech API'si çevirir (Chrome/Android iyi; iOS Safari'de giriş sınırlı, yazarak devam edilir).
