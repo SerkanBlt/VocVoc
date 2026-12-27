@@ -1,4 +1,4 @@
-{"format":2,"id":"de-tr","chunk":"A1-02","level":"A1","version":1,"words":[
+{"format":2,"id":"de-tr","chunk":"A1-02","level":"A1","version":2,"words":[
 {"word":"Fahrkarte","type":"isim (dişil)","meaning":"bilet","examples":[{"text":"Ich kaufe eine Fahrkarte.","phonetic":"ih kaufı aynı farkartı.","translation":"Bir bilet alıyorum."},{"text":"Die Fahrkarte kostet drei Euro.","phonetic":"di farkartı kostıt dray oyro.","translation":"Bilet üç avro."}]},
 {"word":"Toilette","type":"isim (dişil)","meaning":"tuvalet","examples":[{"text":"Wo ist die Toilette, bitte?","phonetic":"vo ist di toiletı, bitı?","translation":"Tuvalet nerede, lütfen?"},{"text":"Die Toilette ist links.","phonetic":"di toiletı ist links.","translation":"Tuvalet solda."}]},
 {"word":"Butter","type":"isim (dişil)","meaning":"tereyağı","examples":[{"text":"Ich esse Brot mit Butter.","phonetic":"ih esı brot mit butır.","translation":"Tereyağlı ekmek yiyorum."},{"text":"Die Butter ist im Kühlschrank.","phonetic":"di butır ist im külşrank.","translation":"Tereyağı buzdolabında."}]},
