@@ -16,7 +16,7 @@ const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminin
   // the English labels of a source (tr-en), for a German speaker
   de:{noun:'Nomen',verb:'Verb',adjective:'Adjektiv',adverb:'Adverb',preposition:'Präposition',postposition:'Postposition',conjunction:'Konjunktion',pronoun:'Pronomen',determiner:'Determinativ',interjection:'Interjektion',numeral:'Zahlwort',phrase:'Wendung',
     // the Turkish labels of a source (en-tr)
-    'isim (eril)':'Nomen','isim (dişil)':'Nomen','isim (nötr)':'Nomen','isim (eril/dişil)':'Nomen',isim:'Nomen',fiil:'Verb',sıfat:'Adjektiv',zarf:'Adverb',edat:'Präposition',bağlaç:'Konjunktion',zamir:'Pronomen',belirleyici:'Determinativ',ünlem:'Interjektion',sayı:'Zahlwort',kalıp:'Wendung'},
+    'isim (eril)':'Nomen (maskulin)','isim (dişil)':'Nomen (feminin)','isim (nötr)':'Nomen (neutrum)','isim (eril/dişil)':'Nomen (maskulin/feminin)',isim:'Nomen',fiil:'Verb',sıfat:'Adjektiv',zarf:'Adverb',edat:'Präposition',bağlaç:'Konjunktion',zamir:'Pronomen',belirleyici:'Determinativ',ünlem:'Interjektion',sayı:'Zahlwort',kalıp:'Wendung'},
   // the English labels of a source (tr-en), for a Spanish speaker
   es:{noun:'sustantivo',verb:'verbo',adjective:'adjetivo',adverb:'adverbio',preposition:'preposición',postposition:'posposición',conjunction:'conjunción',pronoun:'pronombre',determiner:'determinante',interjection:'interjección',numeral:'numeral',phrase:'locución'},
   // the English labels of a source (tr-en), for an Italian speaker
@@ -33,7 +33,7 @@ const {convert:trFr}=require('./respell/tr-to-fr.js');
 const {respell:enFr}=require('./respell/en-fr.js');
 RESPELL.de=(text,options)=>{
   if(options.english)return enDe(text);
-  if(options.turkish)return trDe(text);
+  if(options.turkish||options.french)return trDe(text);          // a French source writes its respellings in Turkish letters
   throw new Error('no German respelling for this source yet');
 };
 const {respell:enDe}=require('./respell/en-de.js');
@@ -67,7 +67,7 @@ function merge(source,target,dir){
   const problems=[];let files=0,words=0;
   for(const name of fs.readdirSync(dir).filter(name=>name.endsWith('.out.jsonl')).sort()){
     const file=name.replace('.out.jsonl','.jsonl'),originals=lines(path.join(srcDir(source),file)).map(line=>{const raw=JSON.parse(line);fillRespellings(raw,source);return raw;});    // empty respellings come from the source's engine
-    const say=(text,sentence)=>source.startsWith('en-')&&(native==='fr'||native==='de')?RESPELL[native](sentence,{english:true}):source.startsWith('tr-')?RESPELL[native](sentence,{turkish:true}):RESPELL[native](text,{german:source.startsWith('de-'),spanish:source.startsWith('es-'),italian:source.startsWith('it-'),source:sentence});
+    const say=(text,sentence)=>source.startsWith('en-')&&(native==='fr'||native==='de')?RESPELL[native](sentence,{english:true}):source.startsWith('tr-')?RESPELL[native](sentence,{turkish:true}):RESPELL[native](text,{french:source.startsWith('fr-'),german:source.startsWith('de-'),spanish:source.startsWith('es-'),italian:source.startsWith('it-'),source:sentence});
     let translated;
     try{translated=lines(path.join(dir,name)).map(line=>JSON.parse(line));}catch(error){problems.push(`${name}: not valid JSON (${error.message})`);continue;}
     if(translated.length!==originals.length){problems.push(`${name}: ${translated.length} lines for ${originals.length} words`);continue;}

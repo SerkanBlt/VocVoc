@@ -6,7 +6,7 @@
   <!-- No network destination besides this origin: the words come from the files in packs/. Inline script/style stay allowed: the page still uses inline event handlers. -->
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src 'self' https://api.anthropic.com https://generativelanguage.googleapis.com; frame-src https://www.youtube-nocookie.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>VocVoc</title>
-  <meta name="vocvoc-shell" content="1.49.13">
+  <meta name="vocvoc-shell" content="1.49.14">
   <meta name="theme-color" content="#111111">
   <link rel="stylesheet" href="./screens.css">
   <meta name="mobile-web-app-capable" content="yes">
@@ -3410,7 +3410,7 @@ function setDropdownText(id,value,text){
 }
 // The pairs whose words are ready, named <learning>-<original>. A language can be chosen only when it makes one of these pairs; choosing the language
 // the other box already has swaps the two (learning French with Turkish as original -> choosing Turkish as learning language makes French the original).
-const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr","es-fr","it-fr","tr-de","tr-es","tr-it","en-de"]);
+const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr","es-fr","it-fr","tr-de","tr-es","tr-it","en-de","fr-de"]);
 // the settings to change for "field becomes value", or null when that would not be a pair with words
 function languageChangePatch(field,value){
   const settings=VocVocData.getDb().settings,native=settings.nativeLanguage||"tr",target=settings.targetLanguage||"fr",patch={[field]:value};
@@ -3898,13 +3898,13 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 // Language of the words being learned: lets screen readers and browsers treat them as that language.
 function langAttr(){return ` lang="${esc(getTargetLanguageCode())}"`;}
 // Languages with grammatical gender: a small circle after the word, like an apostrophe (blue = masculine, pink = feminine, both for either). The gender is read from the kind of
-// word ("isim (dişil)", "noun (masculine)"); neuter and kinds without a gender get no circle. The circle is an empty span, so the text of the word stays the word.
+// word ("isim (dişil)", "noun (masculine)", "nom (féminin)", "Nomen (maskulin)": the label is in the original language); neuter and kinds without a gender get no circle. The circle is an empty span, so the text of the word stays the word.
 const GENDER_NAMES={tr:["eril","dişil"],en:["masculine","feminine"],fr:["masculin","féminin"],de:["maskulin","feminin"],es:["masculino","femenino"],it:["maschile","femminile"]};
 function genderKinds(word,type=getHistoryWordData(word)?.type){       // [["f","dişil"]]: what the circles of a word are
   const inside=(String(type||"").match(/\(([^)]*)\)/g)||[]).join(" ");
   if(!inside)return [];
   const names=GENDER_NAMES[getAppLanguage()]||GENDER_NAMES.en;
-  return [["m",/eril|masculine/,names[0]],["f",/dişil|feminine/,names[1]]].filter(([,test])=>test.test(inside))
+  return [["m",/eril|mas[ck]ulin|maschile/,names[0]],["f",/dişil|f[eé]minin|femenino|femminile/,names[1]]].filter(([,test])=>test.test(inside))
     .map(([kind,,name])=>[kind,name]);
 }
 // Every word of an example sentence is a button that opens the word window; it looks like the rest of the sentence.
@@ -3927,12 +3927,12 @@ const FRENCH_ASPIRATE_H=/^h(?:aie|aine|alle|all(?![a-zé])|amburger|anche|andica
 const SPANISH_EL_FEMININE=/^(?:agua|águila|ala|alba|alma|ama|ancla|área|arma|asa|asma|aula|ave|habla|hacha|hada|hambre)(?![\p{L}])/u;
 function spokenForm(text,type=getHistoryWordData(text)?.type){
   const target=getTargetLanguageCode(),word=String(text||"").trim(),low=word.toLocaleLowerCase(target);
-  if(!["fr","de","es","it"].includes(target)||!/(?:^|\/)\s*(?:isim|noun)/.test(String(type||"")))return word;
+  if(!["fr","de","es","it"].includes(target)||!/(?:^|\/)\s*(?:isim|noun|nom|sustantivo|sostantivo)/i.test(String(type||"")))return word;
   if(/^(?:le |la |les |un |une |des |l['’]|der |die |das |el |los |las |il |lo |i |gli )/.test(low))return word;
   for(const [kind,list] of Object.entries(PLURAL_NOUNS[target]))if(list.toLocaleLowerCase(target).split("|").includes(low))
     return (target==="fr"?"les ":target==="de"?"die ":target==="es"?(kind==="f"?"las ":"los "):kind==="f"?"le ":/^(?:[aeiouàèéìòù]|z|s[^aeiou]|gn|ps)/.test(low)?"gli ":"i ")+word;
   const inside=(String(type).match(/\(([^)]*)\)/g)||[]).join(" ");
-  const genders=[["m",/eril|masculine/],["f",/dişil|feminine/],["n",/nötr|neuter/]].filter(([,test])=>test.test(inside)).map(([g])=>g);
+  const genders=[["m",/eril|mas[ck]ulin|maschile/],["f",/dişil|f[eé]minin|femenino|femminile/],["n",/nötr|neut/]].filter(([,test])=>test.test(inside)).map(([g])=>g);
   const article=g=>{
     if(target==="de")return {m:"der ",f:"die ",n:"das "}[g];
     if(target==="es")return g==="m"||SPANISH_EL_FEMININE.test(low)?"el ":"la ";
@@ -4458,10 +4458,10 @@ const HISTORY_GROUPED_SORTS=["az","za","tag","group"];
 // the kinds of word, in the order they are listed; the words of the list say theirs ("isim (eril)", "fiil", "sıfat" ...) and the first word of it decides
 const HISTORY_TYPE_ORDER=["noun","verb","adjective","adverb","pronoun","determiner","preposition","conjunction","numeral","interjection","phrase","other"];
 const HISTORY_TYPE_NAMES={
-  noun:["isim","nom","noun","sustantivo","nome","nomen","substantiv"],verb:["fiil","verbe","verb","verbo"],adjective:["sıfat","adjectif","adjective","adjetivo","aggettivo","adjektiv"],
-  adverb:["zarf","adverbe","adverb","adverbio","avverbio"],pronoun:["zamir","pronom","pronoun","pronombre","pronome","pronomen"],determiner:["belirleyici","déterminant","determiner","determinante","artikel"],
-  preposition:["edat","postposition","postposizione","préposition","preposition","preposición","preposizione","präposition"],conjunction:["bağlaç","conjonction","conjunction","conjunción","congiunzione","konjunktion"],
-  numeral:["sayı","nombre","numeral","number","numeral","numerale","zahl"],interjection:["ünlem","interjection","interjección","interiezione","interjektion"],phrase:["kalıp","locution","expression","phrase","expresión","espressione","ausdruck"]
+  noun:["isim","nom","noun","sustantivo","sostantivo","nome","nomen","substantiv"],verb:["fiil","verbe","verb","verbo"],adjective:["sıfat","adjectif","adjective","adjetivo","aggettivo","adjektiv"],
+  adverb:["zarf","adverbe","adverb","adverbio","avverbio"],pronoun:["zamir","pronom","pronoun","pronombre","pronome","pronomen"],determiner:["belirleyici","déterminant","determiner","determinante","artikel","determinativ"],
+  preposition:["edat","postposition","posposición","posposizione","postposizione","préposition","preposition","preposición","preposizione","präposition"],conjunction:["bağlaç","conjonction","conjunction","conjunción","congiunzione","konjunktion"],
+  numeral:["sayı","nombre","numeral","number","numeral","numerale","zahl"],interjection:["ünlem","interjection","interjección","interiezione","interjektion"],phrase:["kalıp","locution","expression","phrase","expresión","espressione","ausdruck","wendung","locución","locuzione"]
 };
 let historyTypeLookup=null;                                                        // made on first use: it needs the language settings
 const HISTORY_GROUP_LABELS={

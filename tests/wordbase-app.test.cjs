@@ -155,7 +155,7 @@ describe('The course of the app',()=>{
     assert.equal((await all.wordbase.random()).status,'found','when the level is used up a known word is shown rather than nothing');
   });
   it('tells "no words for this pair" from "cannot be reached"; after going offline it tries again',async()=>{
-    const none=makeEnv({settings:{nativeLanguage:'de'}});                                       // there is no fr-de
+    const none=makeEnv({settings:{nativeLanguage:'pt'}});                                       // there is no fr-pt: pt is not a language of the app
     assert.equal(await none.wordbase.ready(),'none');
     assert.deepEqual(await none.wordbase.find('maison'),{status:'none'});
     assert.deepEqual(await none.wordbase.random(),{status:'none'});

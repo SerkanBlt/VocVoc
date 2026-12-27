@@ -179,7 +179,7 @@ describe('No AI and no API key (static guards)',()=>{
     assert(/const PACK_CACHE='vocvoc-packs-v1'/.test(wordbaseJs)&&!/vocvoc-packs/.test(sw),'the pack files live in their own cache that the worker never touches');
   });
   it('a language can be picked only when it makes a pair with words (swapping with the other box when needed); the others are visible and disabled',()=>{
-    assert(html.includes('const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr","es-fr","it-fr","tr-de","tr-es","tr-it","en-de"]);'));
+    assert(html.includes('const OPEN_PAIRS=Object.freeze(["fr-tr","en-tr","es-tr","it-tr","de-tr","tr-fr","fr-en","de-en","es-en","it-en","tr-en","en-fr","de-fr","es-fr","it-fr","tr-de","tr-es","tr-it","en-de","fr-de"]);'));
     assert(html.includes('const patch=languageChangePatch(field,value);\n  if(current===value||!patch){syncUiDropdown(dropdownId,current);return;}'),'a language that makes no open pair cannot be chosen even by calling the function');
     assert(html.includes('VocVocData.changeLanguage(change.patch)'),'the swap is committed in one change');
     assert(html.includes('const pair=OPEN_PAIRS.find(open=>open.endsWith("-"+value));if(pair)patch.targetLanguage=pair.split("-")[0];'),'an original language without a course for the current learned language (German) moves the learned language to one it has');
@@ -786,6 +786,11 @@ describe('Gender circles',()=>{
     for(const [type,want] of [['isim (eril)','m'],['isim (dişil)','f'],['isim (eril/dişil)','mf'],['sıfat/isim (eril)','m'],['noun (masculine)','m'],['noun (feminine)','f'],['noun (masculine/feminine)','mf'],['isim (nötr)',''],['noun (neuter)',''],['fiil',''],['nom',''],['','']])
       assert.equal(kinds(g('x',type)),want,type);
   });
+  it('reads the gender from the labels of every original language',()=>{
+    const g=mark('en');
+    for(const [type,want] of [['nom (masculin)','m'],['nom (féminin)','f'],['nom (masculin/féminin)','mf'],['nom (neutre)',''],['Nomen (maskulin)','m'],['Nomen (feminin)','f'],['Nomen (maskulin/feminin)','mf'],['Nomen (neutrum)','']])
+      assert.equal(kinds(g('x',type)),want,type);
+  });
   it('takes the kind from the word when it is not given, names the gender in the interface language and adds no text',()=>{
     assert.equal(kinds(mark('tr')('maison')),'f');
     assert.equal(mark('tr')('unknown'),'');
@@ -798,6 +803,10 @@ describe('Nouns read with their article',()=>{
   const source=html.slice(html.indexOf('const PLURAL_NOUNS='),html.indexOf('\n}',html.indexOf('function spokenForm('))+2);
   const read_=target=>new Function('getTargetLanguageCode','getHistoryWordData',source+';return spokenForm;')(()=>target,()=>null);
   const check=(target,rows)=>{const say=read_(target);for(const [word,type,want] of rows)assert.equal(say(word,type),want,target+' '+word);};
+  it('adds the article also when the label is French or German',()=>{
+    check('fr',[['maison','Nomen (feminin)','la maison'],['livre','Nomen (maskulin)','le livre']]);
+    check('de',[['Haus','nom (neutre)','das Haus'],['Tisch','nom (masculin)','der Tisch']]);
+  });
   it('French: le / la, un / une where it would be l\', both genders, plural-only nouns',()=>{
     check('fr',[['père','isim (eril)','le père'],['maison','noun (feminine)','la maison'],['école','isim (dişil)','une école'],['hôtel','isim (eril)','un hôtel'],['héros','isim (eril)','le héros'],['yaourt','isim (eril)','le yaourt'],
       ['enfant','isim (eril/dişil)','un enfant, une enfant'],['vacances','isim (dişil)','les vacances'],['parler','fiil','parler'],['Ma maison est grande.',undefined,'Ma maison est grande.']]);

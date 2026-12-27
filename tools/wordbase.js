@@ -24,7 +24,7 @@ const TYPE_PATTERN=new RegExp(`^${TYPE_LABEL}(?:/${TYPE_LABEL})*$`);
 const TYPE_LABEL_FR='(?:nom(?: \\((?:masculin|féminin|neutre|masculin\\/féminin)\\))?|verbe|adjectif|adverbe|préposition|postposition|conjonction|pronom|déterminant|interjection|numéral|locution)';
 const TYPE_PATTERN_FR=new RegExp(`^${TYPE_LABEL_FR}(?:/${TYPE_LABEL_FR})*$`);
 // And for a German-speaking learner (native de).
-const TYPE_LABEL_DE='(?:Nomen|Verb|Adjektiv|Adverb|Präposition|Postposition|Konjunktion|Pronomen|Determinativ|Interjektion|Zahlwort|Wendung)';
+const TYPE_LABEL_DE='(?:Nomen(?: \\((?:maskulin|feminin|neutrum|maskulin\\/feminin)\\))?|Verb|Adjektiv|Adverb|Präposition|Postposition|Konjunktion|Pronomen|Determinativ|Interjektion|Zahlwort|Wendung)';
 const TYPE_PATTERN_DE=new RegExp(`^${TYPE_LABEL_DE}(?:/${TYPE_LABEL_DE})*$`);
 const RESPELLING_DE=/^[a-zA-ZäöüÄÖÜßı0-9 ,.;:!?'’\-–—()…/"«»]+$/;          // ı: the Turkish dotless i has no German letter
 // And for a Spanish-speaking learner (native es).

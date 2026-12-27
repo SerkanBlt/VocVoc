@@ -188,6 +188,10 @@ describe('The compact form and its content rules',()=>{
     assert.equal(respell('Stop! The apple is in a box.'),'ßtap! si äpel is in e baks.');
     assert.equal(respell('A café.'),respell('A cafe.'));
   });
+  it('gives a German reader the French course’s Turkish-letter respelling in German letters',()=>{
+    const {convert}=require('../tools/respell/tr-to-de.js');
+    assert.equal(convert('bonjur, madam'),'bon-schur, ma-dam');
+  });
   it('turns the Turkish-letter pronunciation of the French course into one for an English reader, syllable by syllable',()=>{
     const {convert}=require('../tools/respell/tr-to-en.js');
     assert.equal(convert('bonjur, koman tale vu'),'bohn-zhoor, koh-mahn tah-leh voo');
