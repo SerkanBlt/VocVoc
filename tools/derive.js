@@ -18,12 +18,16 @@ const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminin
     // the Turkish labels of a source (en-tr)
     'isim (eril)':'Nomen (maskulin)','isim (dişil)':'Nomen (feminin)','isim (nötr)':'Nomen (neutrum)','isim (eril/dişil)':'Nomen (maskulin/feminin)',isim:'Nomen',fiil:'Verb',sıfat:'Adjektiv',zarf:'Adverb',edat:'Präposition',bağlaç:'Konjunktion',zamir:'Pronomen',belirleyici:'Determinativ',ünlem:'Interjektion',sayı:'Zahlwort',kalıp:'Wendung'},
   // the English labels of a source (tr-en), for a Spanish speaker
-  es:{noun:'sustantivo',verb:'verbo',adjective:'adjetivo',adverb:'adverbio',preposition:'preposición',postposition:'posposición',conjunction:'conjunción',pronoun:'pronombre',determiner:'determinante',interjection:'interjección',numeral:'numeral',phrase:'locución'},
+  es:{noun:'sustantivo',verb:'verbo',adjective:'adjetivo',adverb:'adverbio',preposition:'preposición',postposition:'posposición',conjunction:'conjunción',pronoun:'pronombre',determiner:'determinante',interjection:'interjección',numeral:'numeral',phrase:'locución',
+    // the Turkish labels of a source (fr-tr, de-tr, es-tr, it-tr, en-tr)
+    'isim (eril)':'sustantivo (masculino)','isim (dişil)':'sustantivo (femenino)','isim (nötr)':'sustantivo (neutro)','isim (eril/dişil)':'sustantivo (masculino/femenino)','isim':'sustantivo','fiil':'verbo','sıfat':'adjetivo','zarf':'adverbio','edat':'preposición','bağlaç':'conjunción','zamir':'pronombre','belirleyici':'determinante','ünlem':'interjección','sayı':'numeral','kalıp':'locución'},
   // the English labels of a source (tr-en), for an Italian speaker
-  it:{noun:'sostantivo',verb:'verbo',adjective:'aggettivo',adverb:'avverbio',preposition:'preposizione',postposition:'posposizione',conjunction:'congiunzione',pronoun:'pronome',determiner:'determinante',interjection:'interiezione',numeral:'numerale',phrase:'locuzione'},
+  it:{noun:'sostantivo',verb:'verbo',adjective:'aggettivo',adverb:'avverbio',preposition:'preposizione',postposition:'posposizione',conjunction:'congiunzione',pronoun:'pronome',determiner:'determinante',interjection:'interiezione',numeral:'numerale',phrase:'locuzione',
+    // the Turkish labels of a source (fr-tr, de-tr, es-tr, it-tr, en-tr)
+    'isim (eril)':'sostantivo (maschile)','isim (dişil)':'sostantivo (femminile)','isim (nötr)':'sostantivo (neutro)','isim (eril/dişil)':'sostantivo (maschile/femminile)','isim':'sostantivo','fiil':'verbo','sıfat':'aggettivo','zarf':'avverbio','edat':'preposizione','bağlaç':'congiunzione','zamir':'pronome','belirleyici':'determinante','ünlem':'interiezione','sayı':'numerale','kalıp':'locuzione'},
   // the Turkish labels of a source, for a French speaker
   fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (nötr)':'nom (neutre)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution'}};
-// only a source written with Turkish respellings can give an English respelling
+// English sentences are respelled from a pronunciation table; the other languages from the Turkish letters of their source
 const RESPELL={en:convert,fr:(text,options)=>{
   if(options.english)return enFr(text);
   if(options.german||options.spanish||options.italian)return trFr(text,{spanish:options.spanish,italian:options.italian});
@@ -33,14 +37,15 @@ const {convert:trFr}=require('./respell/tr-to-fr.js');
 const {respell:enFr}=require('./respell/en-fr.js');
 RESPELL.de=(text,options)=>{
   if(options.english)return enDe(text);
-  if(options.turkish||options.french)return trDe(text);          // a French source writes its respellings in Turkish letters
+  if(options.turkish||options.french||options.spanish||options.italian)return trDe(text);          // those sources write their respellings in Turkish letters
   throw new Error('no German respelling for this source yet');
 };
 const {respell:enDe}=require('./respell/en-de.js');
 const {convert:trDe}=require('./respell/tr-to-de.js');
-RESPELL.es=(text,options)=>{if(!options.turkish)throw new Error('a Spanish respelling is made only from a Turkish source');return trEs(text);};
+const {toSpanish,toItalian}=require('./respell/en-romance.js');
+RESPELL.es=(text,options)=>options.english?toSpanish(text):trEs(text);          // every other source writes its respellings in Turkish letters
 const {convert:trEs}=require('./respell/tr-to-es.js');
-RESPELL.it=(text,options)=>{if(!options.turkish)throw new Error('an Italian respelling is made only from a Turkish source');return trIt(text);};
+RESPELL.it=(text,options)=>options.english?toItalian(text):trIt(text);
 const {convert:trIt}=require('./respell/tr-to-it.js');
 
 const srcDir=pair=>path.join(root,'wordbase',pair,'src');
@@ -67,7 +72,7 @@ function merge(source,target,dir){
   const problems=[];let files=0,words=0;
   for(const name of fs.readdirSync(dir).filter(name=>name.endsWith('.out.jsonl')).sort()){
     const file=name.replace('.out.jsonl','.jsonl'),originals=lines(path.join(srcDir(source),file)).map(line=>{const raw=JSON.parse(line);fillRespellings(raw,source);return raw;});    // empty respellings come from the source's engine
-    const say=(text,sentence)=>source.startsWith('en-')&&(native==='fr'||native==='de')?RESPELL[native](sentence,{english:true}):source.startsWith('tr-')?RESPELL[native](sentence,{turkish:true}):RESPELL[native](text,{french:source.startsWith('fr-'),german:source.startsWith('de-'),spanish:source.startsWith('es-'),italian:source.startsWith('it-'),source:sentence});
+    const say=(text,sentence)=>source.startsWith('en-')&&native!=='tr'?RESPELL[native](sentence,{english:true}):source.startsWith('tr-')?RESPELL[native](sentence,{turkish:true}):RESPELL[native](text,{french:source.startsWith('fr-'),german:source.startsWith('de-'),spanish:source.startsWith('es-'),italian:source.startsWith('it-'),source:sentence});
     let translated;
     try{translated=lines(path.join(dir,name)).map(line=>JSON.parse(line));}catch(error){problems.push(`${name}: not valid JSON (${error.message})`);continue;}
     if(translated.length!==originals.length){problems.push(`${name}: ${translated.length} lines for ${originals.length} words`);continue;}

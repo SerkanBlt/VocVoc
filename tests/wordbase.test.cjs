@@ -188,6 +188,12 @@ describe('The compact form and its content rules',()=>{
     assert.equal(respell('Stop! The apple is in a box.'),'ßtap! si äpel is in e baks.');
     assert.equal(respell('A café.'),respell('A cafe.'));
   });
+  it('respells English for a Spanish or an Italian reader: the jota for h, soft ci and gi for Italian ch and dg, the weak forms of the and to',()=>{
+    const {toSpanish,toItalian}=require('../tools/respell/en-romance.js');
+    assert.equal(toSpanish('I want to see the children.'),'ai uant te si de children.');
+    assert.equal(toSpanish('Hello, George.'),'jelou, yory.');
+    assert.equal(toItalian('Hello, George.'),"helou, giorg'.");
+  });
   it('gives a German reader the French course’s Turkish-letter respelling in German letters',()=>{
     const {convert}=require('../tools/respell/tr-to-de.js');
     assert.equal(convert('bonjur, madam'),'bon-schur, ma-dam');

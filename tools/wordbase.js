@@ -28,11 +28,11 @@ const TYPE_LABEL_DE='(?:Nomen(?: \\((?:maskulin|feminin|neutrum|maskulin\\/femin
 const TYPE_PATTERN_DE=new RegExp(`^${TYPE_LABEL_DE}(?:/${TYPE_LABEL_DE})*$`);
 const RESPELLING_DE=/^[a-zA-ZäöüÄÖÜßı0-9 ,.;:!?'’\-–—()…/"«»]+$/;          // ı: the Turkish dotless i has no German letter
 // And for a Spanish-speaking learner (native es).
-const TYPE_LABEL_ES='(?:sustantivo|verbo|adjetivo|adverbio|preposición|posposición|conjunción|pronombre|determinante|interjección|numeral|locución)';
+const TYPE_LABEL_ES='(?:sustantivo(?: \\((?:masculino|femenino|neutro|masculino\\/femenino)\\))?|verbo|adjetivo|adverbio|preposición|posposición|conjunción|pronombre|determinante|interjección|numeral|locución)';
 const TYPE_PATTERN_ES=new RegExp(`^${TYPE_LABEL_ES}(?:/${TYPE_LABEL_ES})*$`);
 const RESPELLING_ES=/^[a-zA-ZñÑáéíóúÁÉÍÓÚüÜöÖı0-9 ,.;:!¡?¿'’\-–—()…/"«»]+$/;          // ı, ö, ü: Turkish sounds with no Spanish letter
 // And for an Italian-speaking learner (native it).
-const TYPE_LABEL_IT='(?:sostantivo|verbo|aggettivo|avverbio|preposizione|posposizione|congiunzione|pronome|determinante|interiezione|numerale|locuzione)';
+const TYPE_LABEL_IT='(?:sostantivo(?: \\((?:maschile|femminile|neutro|maschile\\/femminile)\\))?|verbo|aggettivo|avverbio|preposizione|posposizione|congiunzione|pronome|determinante|interiezione|numerale|locuzione)';
 const TYPE_PATTERN_IT=new RegExp(`^${TYPE_LABEL_IT}(?:/${TYPE_LABEL_IT})*$`);
 const RESPELLING_IT=/^[a-zA-ZàèéìòùÀÈÉÌÒÙüÜöÖı0-9 ,.;:!?'’\-–—()…/"«»]+$/;          // ı, ö, ü: Turkish sounds with no Italian letter
 // A respelling is written with the letters of the learner's own language and ordinary punctuation: no IPA, no q, w, x.
