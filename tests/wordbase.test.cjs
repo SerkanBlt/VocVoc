@@ -181,6 +181,8 @@ describe('The compact form and its content rules',()=>{
     const {convert}=require('../tools/respell/tr-to-it.js');
     assert.equal(convert('Merhaba, nasılsın?'),'mer-ha-ba, na-sıl-sın?');
     assert.equal(convert('Çay, cam, üç, genç, değil, dağ, yok, şehir.'),"ciai, giam, üc', ghenc', de-il, daa, jok, she-hir.");
+    assert.equal(convert('asta manyana, senyor. il gany.',{gn:true}),'as-ta ma-gna-na, se-gnor. il gagn.');
+    assert.equal(convert('dünya'),'dün-ja');
   });
   it('respells English for a German reader: ß for a voiceless s before a vowel, w for v, u for w, the weak forms of a, the and to',()=>{
     const {respell}=require('../tools/respell/en-de.js');

@@ -45,7 +45,7 @@ const {convert:trDe}=require('./respell/tr-to-de.js');
 const {toSpanish,toItalian}=require('./respell/en-romance.js');
 RESPELL.es=(text,options)=>options.english?toSpanish(text):trEs(text);          // every other source writes its respellings in Turkish letters
 const {convert:trEs}=require('./respell/tr-to-es.js');
-RESPELL.it=(text,options)=>options.english?toItalian(text):trIt(text);
+RESPELL.it=(text,options)=>options.english?toItalian(text):trIt(text,{gn:options.spanish||options.french});
 const {convert:trIt}=require('./respell/tr-to-it.js');
 
 const srcDir=pair=>path.join(root,'wordbase',pair,'src');
