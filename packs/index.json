@@ -1858,14 +1858,15 @@
       "id": "it-de",
       "target": "it",
       "native": "de",
-      "version": 1,
-      "words": 3145,
+      "version": 2,
+      "words": 5145,
       "levels": {
         "A1": 684,
         "A2": 896,
-        "B1": 1565
+        "B1": 1565,
+        "B2": 2000
       },
-      "orderBytes": 33436,
+      "orderBytes": 58213,
       "chunks": [
         {
           "id": "A1-01",
@@ -1914,6 +1915,30 @@
           "level": "B1",
           "words": 391,
           "bytes": 187080
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 500,
+          "bytes": 271521
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 500,
+          "bytes": 262503
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 500,
+          "bytes": 274922
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 500,
+          "bytes": 272992
         }
       ]
     },
@@ -2009,14 +2034,15 @@
       "id": "it-es",
       "target": "it",
       "native": "es",
-      "version": 1,
-      "words": 3145,
+      "version": 2,
+      "words": 5145,
       "levels": {
         "A1": 684,
         "A2": 896,
-        "B1": 1565
+        "B1": 1565,
+        "B2": 2000
       },
-      "orderBytes": 33436,
+      "orderBytes": 58213,
       "chunks": [
         {
           "id": "A1-01",
@@ -2065,6 +2091,30 @@
           "level": "B1",
           "words": 391,
           "bytes": 184077
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 500,
+          "bytes": 263576
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 500,
+          "bytes": 254133
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 500,
+          "bytes": 267365
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 500,
+          "bytes": 265996
         }
       ]
     },

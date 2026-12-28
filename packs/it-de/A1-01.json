@@ -1,4 +1,4 @@
-{"format":2,"id":"it-de","chunk":"A1-01","level":"A1","version":1,"words":[
+{"format":2,"id":"it-de","chunk":"A1-01","level":"A1","version":2,"words":[
 {"word":"ciao","type":"Interjektion","meaning":"hallo; tschüss","synonyms":["salve"],"examples":[{"text":"Ciao, Marco!","phonetic":"tscha-o, mar-ko!","translation":"Hallo, Marco!"},{"text":"Ciao, ci vediamo domani!","phonetic":"tscha-o, tschi wed-ja-mo do-ma-ni!","translation":"Tschüss, wir sehen uns morgen!"}]},
 {"word":"buongiorno","type":"Interjektion","meaning":"guten Morgen; guten Tag","antonyms":["buonasera","buonanotte"],"examples":[{"text":"Buongiorno, signora.","phonetic":"bu-on-dschor-no, ßin-jo-ra.","translation":"Guten Morgen, gnädige Frau."},{"text":"Buongiorno a tutti!","phonetic":"bu-on-dschor-no a tut-ti!","translation":"Guten Morgen allerseits!"}]},
 {"word":"buonasera","type":"Interjektion","meaning":"guten Abend","antonyms":["buongiorno"],"examples":[{"text":"Buonasera, signor Rossi.","phonetic":"bu-o-na-ße-ra, ßin-jor ros-ßi.","translation":"Guten Abend, Herr Rossi."},{"text":"Buonasera e benvenuti!","phonetic":"bu-o-na-ße-ra e ben-we-nu-ti!","translation":"Guten Abend und willkommen!"}]},

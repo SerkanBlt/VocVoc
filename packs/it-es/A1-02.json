@@ -1,4 +1,4 @@
-{"format":2,"id":"it-es","chunk":"A1-02","level":"A1","version":1,"words":[
+{"format":2,"id":"it-es","chunk":"A1-02","level":"A1","version":2,"words":[
 {"word":"trovare","type":"verbo","meaning":"encontrar","antonyms":["perdere"],"examples":[{"text":"Non trovo le chiavi.","phonetic":"non tro-vo le kya-vi.","translation":"No encuentro las llaves."},{"text":"Trovo il film molto bello.","phonetic":"tro-vo il film mol-to bel-lo.","translation":"La película me parece muy bonita."}]},
 {"word":"lasciare","type":"verbo","meaning":"dejar","examples":[{"text":"Lascio la borsa a casa.","phonetic":"lash-shyo la bor-sa a ka-za.","translation":"Dejo el bolso en casa."},{"text":"Lasciami in pace!","phonetic":"lash-shya-mi in pa-che!","translation":"¡Déjame en paz!"}]},
 {"word":"arrivare","type":"verbo","meaning":"llegar","antonyms":["partire"],"examples":[{"text":"Il treno arriva alle otto.","phonetic":"il tre-no ar-ri-va al-le ot-to.","translation":"El tren llega a las ocho."},{"text":"Arrivo a casa tardi.","phonetic":"ar-ri-vo a ka-za tar-di.","translation":"Llego tarde a casa."}]},
