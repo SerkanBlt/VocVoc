@@ -1,4 +1,4 @@
-{"format":2,"id":"it-tr","chunk":"A1-01","level":"A1","version":1,"words":[
+{"format":2,"id":"it-tr","chunk":"A1-01","level":"A1","version":2,"words":[
 {"word":"ciao","type":"ünlem","meaning":"merhaba; hoşça kal (samimi)","synonyms":["salve"],"examples":[{"text":"Ciao, Marco!","phonetic":"çao, marko!","translation":"Merhaba, Marco!"},{"text":"Ciao, ci vediamo domani!","phonetic":"çao, çi vedyamo domani!","translation":"Hoşça kal, yarın görüşürüz!"}]},
 {"word":"buongiorno","type":"ünlem","meaning":"günaydın; iyi günler","antonyms":["buonasera","buonanotte"],"examples":[{"text":"Buongiorno, signora.","phonetic":"buoncorno, sinyora.","translation":"Günaydın, hanımefendi."},{"text":"Buongiorno a tutti!","phonetic":"buoncorno a tutti!","translation":"Herkese günaydın!"}]},
 {"word":"buonasera","type":"ünlem","meaning":"iyi akşamlar","antonyms":["buongiorno"],"examples":[{"text":"Buonasera, signor Rossi.","phonetic":"buonasera, sinyor rossi.","translation":"İyi akşamlar, Bay Rossi."},{"text":"Buonasera e benvenuti!","phonetic":"buonasera e benvenuti!","translation":"İyi akşamlar ve hoş geldiniz!"}]},
