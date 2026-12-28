@@ -1138,14 +1138,15 @@
       "id": "es-tr",
       "target": "es",
       "native": "tr",
-      "version": 1,
-      "words": 3287,
+      "version": 2,
+      "words": 5287,
       "levels": {
         "A1": 700,
         "A2": 950,
-        "B1": 1637
+        "B1": 1637,
+        "B2": 2000
       },
-      "orderBytes": 34522,
+      "orderBytes": 58571,
       "chunks": [
         {
           "id": "A1-01",
@@ -1194,6 +1195,30 @@
           "level": "B1",
           "words": 409,
           "bytes": 155513
+        },
+        {
+          "id": "B2-01",
+          "level": "B2",
+          "words": 500,
+          "bytes": 247156
+        },
+        {
+          "id": "B2-02",
+          "level": "B2",
+          "words": 500,
+          "bytes": 268375
+        },
+        {
+          "id": "B2-03",
+          "level": "B2",
+          "words": 500,
+          "bytes": 262722
+        },
+        {
+          "id": "B2-04",
+          "level": "B2",
+          "words": 500,
+          "bytes": 255206
         }
       ]
     },

@@ -1,4 +1,4 @@
-{"format":2,"id":"es-tr","chunk":"A2-01","level":"A2","version":1,"words":[
+{"format":2,"id":"es-tr","chunk":"A2-01","level":"A2","version":2,"words":[
 {"word":"quejarse","type":"fiil","meaning":"şikâyet etmek; yakınmak","examples":[{"text":"Siempre te quejas del tiempo.","phonetic":"syempre te kehas del tyempo.","translation":"Hep havadan şikâyet edersin."},{"text":"Los vecinos se quejan del ruido.","phonetic":"los besinos se kehan del ruido.","translation":"Komşular gürültüden şikâyet ediyor."}]},
 {"word":"irse","type":"fiil","meaning":"gitmek; ayrılmak","antonyms":["quedarse"],"examples":[{"text":"Me voy a casa ahora.","phonetic":"me boy a kasa aora.","translation":"Şimdi eve gidiyorum."},{"text":"Ella se fue sin decir nada.","phonetic":"eya se fue sin desir nada.","translation":"O, hiçbir şey demeden gitti."}]},
 {"word":"casarse","type":"fiil","meaning":"evlenmek","antonyms":["divorciarse"],"examples":[{"text":"Mi hermana se casa en mayo.","phonetic":"mi ermana se kasa en mayo.","translation":"Kız kardeşim mayısta evleniyor."},{"text":"Se casaron hace dos años.","phonetic":"se kasaron ase dos anyos.","translation":"İki yıl önce evlendiler."}]},
