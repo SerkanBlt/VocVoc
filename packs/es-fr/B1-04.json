@@ -1,4 +1,4 @@
-{"format":2,"id":"es-fr","chunk":"B1-04","level":"B1","version":1,"words":[
+{"format":2,"id":"es-fr","chunk":"B1-04","level":"B1","version":2,"words":[
 {"word":"inundar","type":"verbe","meaning":"inonder","examples":[{"text":"El río inundó el pueblo.","phonetic":"èl ri-o i-nounn-do èl pou-èb-lo.","translation":"La rivière a inondé le village."},{"text":"La lluvia inundó las calles.","phonetic":"la youb-ya i-nounn-do las ka-yès.","translation":"La pluie a inondé les rues."}]},
 {"word":"invadir","type":"verbe","meaning":"envahir","examples":[{"text":"El ejército invadió la ciudad.","phonetic":"èl é-khèr-si-to inn-bad-yo la syou-dad.","translation":"L'armée a envahi la ville."},{"text":"Los turistas invaden la playa en verano.","phonetic":"los tou-ris-tas inn-ba-dènne la pla-ya ènne bé-ra-no.","translation":"Les touristes envahissent la plage en été."}]},
 {"word":"irritar","type":"verbe","meaning":"irriter; agacer","examples":[{"text":"El humo irrita los ojos.","phonetic":"èl ou-mo i-ri-ta los o-khos.","translation":"La fumée irrite les yeux."},{"text":"Sus bromas me irritan.","phonetic":"sous bro-mas mé i-ri-tanne.","translation":"Ses blagues m'agacent."}]},
