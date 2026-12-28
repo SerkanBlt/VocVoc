@@ -1,4 +1,4 @@
-{"format":2,"id":"it-fr","chunk":"A1-01","level":"A1","version":1,"words":[
+{"format":2,"id":"it-fr","chunk":"A1-01","level":"A1","version":2,"words":[
 {"word":"ciao","type":"interjection","meaning":"salut; au revoir","synonyms":["salve"],"examples":[{"text":"Ciao, Marco!","phonetic":"tcha-o, mar-ko!","translation":"Salut, Marco !"},{"text":"Ciao, ci vediamo domani!","phonetic":"tcha-o, tchi vèd-ya-mo do-ma-ni!","translation":"Salut, on se voit demain !"}]},
 {"word":"buongiorno","type":"interjection","meaning":"bonjour; bonne journée","antonyms":["buonasera","buonanotte"],"examples":[{"text":"Buongiorno, signora.","phonetic":"bou-onn-djor-no, si-gno-ra.","translation":"Bonjour, madame."},{"text":"Buongiorno a tutti!","phonetic":"bou-onn-djor-no a tout-ti!","translation":"Bonjour à tous !"}]},
 {"word":"buonasera","type":"interjection","meaning":"bonsoir","antonyms":["buongiorno"],"examples":[{"text":"Buonasera, signor Rossi.","phonetic":"bou-o-na-ssé-ra, si-gnor ros-si.","translation":"Bonsoir, monsieur Rossi."},{"text":"Buonasera e benvenuti!","phonetic":"bou-o-na-ssé-ra é bènn-vé-nou-ti!","translation":"Bonsoir et bienvenue !"}]},
