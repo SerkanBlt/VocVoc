@@ -1,4 +1,4 @@
-{"format":2,"id":"tr-de","chunk":"A2-01","level":"A2","version":1,"words":[
+{"format":2,"id":"tr-de","chunk":"A2-01","level":"A2","version":2,"words":[
 {"word":"hâlâ","type":"Adverb","meaning":"immer noch","antonyms":["artık"],"examples":[{"text":"Hâlâ uyuyor.","phonetic":"ha-la u-ju-jor.","translation":"Er schläft immer noch."},{"text":"Hâlâ yağmur yağıyor.","phonetic":"ha-la jah-mur ja-ı-jor.","translation":"Es regnet immer noch."}]},
 {"word":"artık","type":"Adverb","meaning":"jetzt; nicht mehr; endlich","antonyms":["hâlâ"],"examples":[{"text":"Artık gitmeliyim.","phonetic":"ar-tık git-me-li-jim.","translation":"Ich muss jetzt gehen."},{"text":"Artık çocuk değil.","phonetic":"ar-tık tscho-dschuk de-il.","translation":"Er ist kein Kind mehr."}]},
 {"word":"zaten","type":"Adverb","meaning":"sowieso; schon","examples":[{"text":"Zaten yorgunum.","phonetic":"sa-ten jor-gu-num.","translation":"Ich bin sowieso müde."},{"text":"Zaten biliyordum.","phonetic":"sa-ten bi-li-jor-dum.","translation":"Ich wusste es schon."}]},

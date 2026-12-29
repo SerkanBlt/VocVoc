@@ -1,4 +1,4 @@
-{"format":2,"id":"tr-it","chunk":"A2-01","level":"A2","version":1,"words":[
+{"format":2,"id":"tr-it","chunk":"A2-01","level":"A2","version":2,"words":[
 {"word":"hâlâ","type":"avverbio","meaning":"ancora","antonyms":["artık"],"examples":[{"text":"Hâlâ uyuyor.","phonetic":"ha-la u-ju-jor.","translation":"Sta ancora dormendo."},{"text":"Hâlâ yağmur yağıyor.","phonetic":"ha-la jaa-mur ja-ı-jor.","translation":"Piove ancora."}]},
 {"word":"artık","type":"avverbio","meaning":"ormai; non più; ora","antonyms":["hâlâ"],"examples":[{"text":"Artık gitmeliyim.","phonetic":"ar-tık ghit-me-li-jim.","translation":"Ora devo proprio andare."},{"text":"Artık çocuk değil.","phonetic":"ar-tık cio-giuk de-il.","translation":"Non è più un bambino."}]},
 {"word":"zaten","type":"avverbio","meaning":"già; comunque","examples":[{"text":"Zaten yorgunum.","phonetic":"za-ten jor-gu-num.","translation":"Sono già stanco."},{"text":"Zaten biliyordum.","phonetic":"za-ten bi-li-jor-dum.","translation":"Lo sapevo già."}]},

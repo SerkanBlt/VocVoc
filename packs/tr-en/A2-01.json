@@ -1,4 +1,4 @@
-{"format":2,"id":"tr-en","chunk":"A2-01","level":"A2","version":1,"words":[
+{"format":2,"id":"tr-en","chunk":"A2-01","level":"A2","version":2,"words":[
 {"word":"hâlâ","type":"adverb","meaning":"still","antonyms":["artık"],"examples":[{"text":"Hâlâ uyuyor.","phonetic":"hah-lah oo-yoo-yohr.","translation":"He's still sleeping."},{"text":"Hâlâ yağmur yağıyor.","phonetic":"hah-lah yah-moor yah-uh-yohr.","translation":"It's still raining."}]},
 {"word":"artık","type":"adverb","meaning":"from now on; no longer; at last","antonyms":["hâlâ"],"examples":[{"text":"Artık gitmeliyim.","phonetic":"ahr-tuhk geet-meh-lee-yeem.","translation":"I have to go now."},{"text":"Artık çocuk değil.","phonetic":"ahr-tuhk choh-jook deh-eel.","translation":"He's not a child any more."}]},
 {"word":"zaten","type":"adverb","meaning":"anyway; already","examples":[{"text":"Zaten yorgunum.","phonetic":"zah-tehn yohr-goo-noom.","translation":"I'm tired as it is."},{"text":"Zaten biliyordum.","phonetic":"zah-tehn bee-lee-yohr-doom.","translation":"I already knew."}]},

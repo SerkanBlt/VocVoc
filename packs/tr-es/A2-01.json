@@ -1,4 +1,4 @@
-{"format":2,"id":"tr-es","chunk":"A2-01","level":"A2","version":1,"words":[
+{"format":2,"id":"tr-es","chunk":"A2-01","level":"A2","version":2,"words":[
 {"word":"hâlâ","type":"adverbio","meaning":"todavía; aún","antonyms":["artık"],"examples":[{"text":"Hâlâ uyuyor.","phonetic":"ja-la u-yu-yor.","translation":"Todavía está durmiendo."},{"text":"Hâlâ yağmur yağıyor.","phonetic":"ja-la yaa-mur ya-ı-yor.","translation":"Todavía está lloviendo."}]},
 {"word":"artık","type":"adverbio","meaning":"ya; en adelante; ya no","antonyms":["hâlâ"],"examples":[{"text":"Artık gitmeliyim.","phonetic":"ar-tık guit-me-li-yim.","translation":"Ya debo irme."},{"text":"Artık çocuk değil.","phonetic":"ar-tık cho-dyuk de-il.","translation":"Ya no es un niño."}]},
 {"word":"zaten","type":"adverbio","meaning":"de todos modos; ya","examples":[{"text":"Zaten yorgunum.","phonetic":"za-ten yor-gu-num.","translation":"De todos modos estoy cansado."},{"text":"Zaten biliyordum.","phonetic":"za-ten bi-li-yor-dum.","translation":"Ya lo sabía."}]},

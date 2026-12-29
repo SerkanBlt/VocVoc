@@ -1,4 +1,4 @@
-{"format":2,"id":"tr-fr","chunk":"A2-01","level":"A2","version":1,"words":[
+{"format":2,"id":"tr-fr","chunk":"A2-01","level":"A2","version":2,"words":[
 {"word":"hâlâ","type":"adverbe","meaning":"encore; toujours","antonyms":["artık"],"examples":[{"text":"Hâlâ uyuyor.","phonetic":"hala ouyouyor.","translation":"Il dort encore."},{"text":"Hâlâ yağmur yağıyor.","phonetic":"hala yamour yaîyor.","translation":"Il pleut toujours."}]},
 {"word":"artık","type":"adverbe","meaning":"désormais; ne plus; enfin","antonyms":["hâlâ"],"examples":[{"text":"Artık gitmeliyim.","phonetic":"artîk guitmèliyim.","translation":"Maintenant je dois partir."},{"text":"Artık çocuk değil.","phonetic":"artîk tchodjouk déil.","translation":"Ce n'est plus un enfant."}]},
 {"word":"zaten","type":"adverbe","meaning":"de toute façon; déjà","examples":[{"text":"Zaten yorgunum.","phonetic":"zatène yorgounoum.","translation":"De toute façon, je suis fatigué."},{"text":"Zaten biliyordum.","phonetic":"zatène biliyordoum.","translation":"Je le savais déjà."}]},

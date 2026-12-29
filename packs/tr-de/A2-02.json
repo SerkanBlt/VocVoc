@@ -1,4 +1,4 @@
-{"format":2,"id":"tr-de","chunk":"A2-02","level":"A2","version":1,"words":[
+{"format":2,"id":"tr-de","chunk":"A2-02","level":"A2","version":2,"words":[
 {"word":"elektrik","type":"Nomen","meaning":"Strom; Elektrizität","examples":[{"text":"Evde elektrik yok.","phonetic":"ew-de e-lek-trik jok.","translation":"Zu Hause gibt es keinen Strom."},{"text":"Elektrik faturası geldi.","phonetic":"e-lek-trik fa-tu-ra-ßı gel-di.","translation":"Die Stromrechnung ist gekommen."}]},
 {"word":"gaz","type":"Nomen","meaning":"Gas","examples":[{"text":"Mutfakta gaz kokusu var.","phonetic":"mut-fak-ta gas ko-ku-ßu war.","translation":"In der Küche riecht es nach Gas."},{"text":"Gazı kapatmayı unutma.","phonetic":"ga-sı ka-pat-ma-jı u-nut-ma.","translation":"Vergiss nicht, das Gas abzudrehen."}]},
 {"word":"petrol","type":"Nomen","meaning":"Erdöl; Öl","examples":[{"text":"Petrol çok pahalı.","phonetic":"pet-rol tschok pa-ha-lı.","translation":"Öl ist sehr teuer."},{"text":"Bu ülke petrol satıyor.","phonetic":"bu ül-ke pet-rol ßa-tı-jor.","translation":"Dieses Land verkauft Öl."}]},

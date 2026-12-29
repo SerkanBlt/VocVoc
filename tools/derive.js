@@ -26,10 +26,13 @@ const TYPES={en:{'isim (eril)':'noun (masculine)','isim (dişil)':'noun (feminin
     // the Turkish labels of a source (fr-tr, de-tr, es-tr, it-tr, en-tr)
     'isim (eril)':'sostantivo (maschile)','isim (dişil)':'sostantivo (femminile)','isim (nötr)':'sostantivo (neutro)','isim (eril/dişil)':'sostantivo (maschile/femminile)','isim':'sostantivo','fiil':'verbo','sıfat':'aggettivo','zarf':'avverbio','edat':'preposizione','bağlaç':'congiunzione','zamir':'pronome','belirleyici':'determinante','ünlem':'interiezione','sayı':'numerale','kalıp':'locuzione'},
   // the Turkish labels of a source, for a French speaker
-  fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (nötr)':'nom (neutre)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution'}};
+  fr:{'isim (eril)':'nom (masculin)','isim (dişil)':'nom (féminin)','isim (nötr)':'nom (neutre)','isim (eril/dişil)':'nom (masculin/féminin)',isim:'nom',fiil:'verbe',sıfat:'adjectif',zarf:'adverbe',edat:'préposition',bağlaç:'conjonction',zamir:'pronom',belirleyici:'déterminant',ünlem:'interjection',sayı:'numéral',kalıp:'locution',
+    // the English labels of a source (tr-en), for a French speaker
+    noun:'nom',verb:'verbe',adjective:'adjectif',adverb:'adverbe',preposition:'préposition',postposition:'postposition',conjunction:'conjonction',pronoun:'pronom',determiner:'déterminant',interjection:'interjection',numeral:'numéral',phrase:'locution'}};
 // English sentences are respelled from a pronunciation table; the other languages from the Turkish letters of their source
 const RESPELL={en:convert,fr:(text,options)=>{
   if(options.english)return enFr(text);
+  if(options.turkish)return require('./respell/index.js').forPair('tr-fr')(text);
   if(options.german||options.spanish||options.italian)return trFr(text,{spanish:options.spanish,italian:options.italian});
   throw new Error('no French respelling for this source yet');
 }};
